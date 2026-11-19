@@ -1,0 +1,10 @@
+[Unit]
+Description=habit-idle: backup semanal dos dados no GitHub
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=@USER@
+Environment=HABIT_IDLE_DB=@HOME@/data/habit-idle/habit-idle.db
+ExecStart=@HOME@/apps/habit-idle/backup.sh
