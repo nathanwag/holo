@@ -12,7 +12,7 @@ no binário, no serviço e no repo o nome continua `habit-idle`.
 As regras do jogo estão em **`docs/regras.md`**, e os números delas em
 `internal/game/balance.go`. Mudou um, muda o outro no mesmo commit.
 
-Direção, tema e decisões visuais em `docs/VISUAL.md`: leia antes de mexer na interface.
+Sistema visual e decisões em `DESIGN.md` (raiz): leia antes de mexer na interface.
 
 ## Stack
 
