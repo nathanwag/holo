@@ -9,7 +9,7 @@ quedas desde a última visita. `Coletar e ver missões` marca a visita e abre Ho
 - `retorno-mostrar` abre sozinho ao chegar, com saudação e resumo.
 - `retorno-coletar` coletar grava a visita e vai para Hoje.
 - `retorno-nao-repete` logo depois de coletar, abrir o app de novo vai direto para Hoje.
-- `retorno-registro` link `Ver o registro da torre` abre `#/torre`.
+- `retorno-registro` link `Ver o registro da torre` abre `#/torre` sem marcar a visita.
 
 ## How to get to it (user POV)
 
@@ -25,9 +25,11 @@ Preconditions:
 - **Coletar.** `sh $V ab find role button click --name "Coletar e ver missões"` e `sh $V ab wait --text "Missões de hoje"`.
 - **Efeito gravado.** `sh $V api state > "$EVIDENCE/retorno/02-state.json"`: `lastSeen` agora é de poucos segundos atrás.
 - **Não repete.** `sh $V ab open "$URL"` de novo: vai para Hoje (`#/`), não para o Retorno. `sh $V snap retorno/03-reaberto`.
+- **Registro.** Precisa de um Retorno ainda não coletado: `sh $V stop`, `sh $V launch --demo`, `open`, e `sh $V ab find role link click --name "Ver o registro da torre"`. URL `#/torre`, com o link do chefe (`CHEFE 10 ... pede 440 de poder`). `sh $V api state` mostra `lastSeen` inalterado (10 h atrás).
 
 ## Gotchas
 
 - Só aparece com jogo começado, mais de 2 h desde `lastSeen` e algo no registro desde então; banco vazio nunca mostra.
 - Sem `--demo` não há como chegar aqui sem esperar 2 h: relate a pré-condição que faltou em vez de forjar `lastSeen` pela API.
+- Ir pelo `Ver o registro da torre` não marca a visita: a próxima abertura mostra o Retorno de novo.
 - Qualquer `open` já consome a visita (o app chama `PUT /api/seen` ao chegar quando não mostra o Retorno).

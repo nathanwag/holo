@@ -24,6 +24,7 @@ Preconditions:
 - **Escolher.** `sh $V ab find role button click --name "Rasko VEL"`. `sh $V ab get attr '[data-id="rasko"]' aria-pressed` dá `true` e o botão final vira `Começar com Rasko`.
 - **Começar.** `sh $V ab find role button click --name "Começar com Rasko"` e `sh $V ab wait --text "Missões de hoje"`. Aparecem `ANDAR 1`, `CHEFE 10` e o card `Rasko Nv 1`. `sh $V snap inicio/02-hoje` e `sh $V shot inicio/02-hoje`.
 - **Efeito gravado.** `sh $V api backup > "$EVIDENCE/inicio/03-backup.json"`: `events` tem um `start` com `{"hero":"rasko"}`; `sh $V api state` tem `game.started` true.
+- **Redireciona.** `sh $V ab open "${URL}#/inicio"` e `sh $V ab wait --text "Missões de hoje"`: `get url` termina em `#/`.
 
 ## Gotchas
 
