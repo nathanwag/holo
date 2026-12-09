@@ -44,8 +44,9 @@ Sem detalhe de implementação além de pegadas estáveis.
 - [Hábitos](./habitos.md): criar, ver, editar, arquivar e apagar hábito.
 - [Retorno](./retorno.md): resumo "Enquanto você estava fora" e coletar.
 - [Recomeçar a torre](./recomecar.md): Ajustes zera o jogo e mantém os hábitos.
+- [Torre e chefe](./torre.md): andares, registro, tela do chefe e desafio.
+- [Heróis](./herois.md): recrutar depois do chefe, esquadrão e compra de pontos.
+- [Itens](./itens.md): equipar, tirar, refinar e vender pelos slots do herói.
 
-Ainda sem roteiro (acrescente quando mexer nelas): Torre (`#/torre`), Chefe
-(`#/chefe`, desafio), Heróis (`#/herois`, recrutar e esquadrão; recrutar exige
-andar 10+), Itens (`#/itens`, equipar, vender, refinar), virada do dia e
+Ainda sem roteiro (acrescente quando mexer nelas): virada do dia e
 exportar/importar backup em Ajustes.
