@@ -45,6 +45,9 @@ func Export(d *sql.DB) (any, error) {
 	if b.Habits, err = db.Habits(d); err != nil {
 		return nil, err
 	}
+	if b.Habits == nil {
+		b.Habits = []core.Habit{}
+	}
 	log, err := db.CheckLog(d)
 	if err != nil {
 		return nil, err

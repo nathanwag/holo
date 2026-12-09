@@ -23,7 +23,7 @@ Preconditions:
 - **Abrir Ajustes.** `sh $V ab find role link click --name "Ajustes"` e `sh $V ab wait --text "Recomeçar a torre"`.
 - **Cancelar.** `sh $V ab find role button click --name "Recomeçar a torre do zero"` e `sh $V ab dialog dismiss`. A tela continua em Ajustes; `api state` ainda tem `game.started` true.
 - **Confirmar.** Clique de novo e `sh $V ab dialog accept`; `sh $V ab wait --text "Escolha seu herói"`; `get url` termina em `#/inicio`. `sh $V snap recomecar/01-inicio` e `sh $V shot recomecar/01-inicio`.
-- **Efeito gravado.** `sh $V api backup > "$EVIDENCE/recomecar/02-backup.json"`: mesmos `habits` e `checks` de antes (no demo: 6 e 68), `events` vazio (`[]` ou `null`); `api state` com `game.started` false.
+- **Efeito gravado.** `sh $V api backup > "$EVIDENCE/recomecar/02-backup.json"`: mesmos `habits` e `checks` de antes (no demo: 6 e 68), `events` vazio (`[]`); `api state` com `game.started` false.
 
 ## Gotchas
 

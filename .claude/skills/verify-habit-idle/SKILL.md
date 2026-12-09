@@ -75,8 +75,6 @@ Armadilhas gerais:
 - O snapshot não mostra `aria-pressed`: leia com `get attr`.
 - `confirm()` (apagar hábito, recomeçar a torre, importar backup) trava a
   página até `sh $V ab dialog accept` (ou `dismiss`).
-- Listas vazias saem como `null` no `api backup` (`"habits": null`): conte
-  com `len(x or [])`.
 - Hoje e Torre se redesenham a cada 30 s e o fôlego cai em tempo real: refs
   envelhecem; compare fôlego como "subiu/está explorando", não por igualdade.
 - O seed `demo` deixa a última visita 10 h atrás: o primeiro `open` cai em

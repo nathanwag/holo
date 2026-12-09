@@ -51,3 +51,16 @@ func TestBackupInvalidoNaoApagaNada(t *testing.T) {
 		t.Fatal("apagou")
 	}
 }
+
+func TestBackupSemHabitosExportaListasVaziasNaoNull(t *testing.T) {
+	a := newApp(t, "2026-11-19 08:00")
+	var raw map[string]json.RawMessage
+	if code := a.do("GET", "/api/backup", nil, &raw); code != 200 {
+		t.Fatalf("export = %d", code)
+	}
+	for _, k := range []string{"habits", "checks", "events"} {
+		if string(raw[k]) != "[]" {
+			t.Errorf("%s = %s, quer []", k, raw[k])
+		}
+	}
+}

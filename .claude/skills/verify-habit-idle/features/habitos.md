@@ -43,4 +43,3 @@ Preconditions:
 - O formulário guarda rascunho entre re-renders; sair sem salvar pelo `Voltar` descarta.
 - Hábito semanal mostra a sequência em semanas (`0 sem`); diário em dias (`0d`).
 - Editar no mesmo dia em que o hábito foi criado substitui a versão do dia em vez de criar outra: `versions` continua com um item.
-- Sem hábitos, `api habits` dá `[]` mas `api backup` dá `"habits": null`; trate `null` como lista vazia ao contar.

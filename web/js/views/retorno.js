@@ -62,11 +62,13 @@ export async function view(ctx) {
       </div>
       <div class="stack" style="margin-top:auto;padding-bottom:16px">
         <button type="button" class="btn" data-click="collect">Coletar e ver missões</button>
-        <a href="#/torre" class="small" style="text-align:center;padding:8px">Ver o registro da torre</a>
+        <a href="#/torre" class="small" style="text-align:center;padding:8px" data-click="registro">Ver o registro da torre</a>
       </div>
     </div>`,
     actions: {
       async collect() { await api.put('seen'); ctx.go('#/'); },
+      // Sair pelo registro também conta como visto, senão o resumo volta na próxima abertura.
+      async registro(el, ev) { ev.preventDefault(); await api.put('seen'); ctx.go('#/torre'); },
     },
   };
 }
