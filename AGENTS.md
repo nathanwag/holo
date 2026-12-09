@@ -87,3 +87,9 @@ equip, unequip, sell, refine), `PUT /api/seen`, `DELETE /api/game`
 ## Telas (`web/`)
 
 Como as telas são montadas (rotas, `view(ctx)`, eventos, retorno, sprites, cena de batalha, CSS): `docs/ARQUITETURA.md`. Leia antes de mexer em `web/`.
+
+## Verificar o app rodando
+
+Subir uma instância descartável e dirigir a tela com prova (prints, árvore de
+acessibilidade, estado da API): `.claude/skills/verify-habit-idle/SKILL.md`
+(mapa de features em `features/`). Nunca verifique no servidor.

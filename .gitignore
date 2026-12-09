@@ -1,5 +1,8 @@
-# Config local do Claude Code — nao faz parte do projeto.
-.claude/
+# Config local do Claude Code fica fora; as skills do projeto entram.
+# .verify/: instâncias e provas da skill verify-habit-idle.
+.claude/*
+!.claude/skills/
+.verify/
 
 data/
 bin/
