@@ -28,7 +28,7 @@ export function top(title, backTo, extra = '') {
   return html`<header class="top"><a class="back" href="${backTo}" aria-label="Voltar">${icons.back}</a><h1>${title}</h1>${extra}</header>`;
 }
 
-const TABS = [['#/', 'Hoje'], ['#/torre', 'Torre'], ['#/herois', 'Heróis'], ['#/habitos', 'Hábitos'], ['#/ajustes', 'Ajustes']];
+const TABS = [['#/', 'Hoje'], ['#/album', 'Álbum'], ['#/habitos', 'Hábitos'], ['#/ajustes', 'Ajustes']];
 
 export function nav(current) {
   return html`<nav class="nav" aria-label="Principal">${TABS.map(([href, label]) =>
@@ -44,7 +44,6 @@ export function toast(msg) {
   setTimeout(() => el.remove(), 2200);
 }
 
-export const EFFORTS = [[60, 'leve'], [120, 'médio'], [180, 'pesado']];
 export const WEEKDAYS = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
 export const WEEKDAY_NAMES = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
 
@@ -55,4 +54,3 @@ export function scheduleText(s) {
   return s.days.map((d) => names[d]).join(', ');
 }
 
-export const hours = (min) => `${min / 60}h`;

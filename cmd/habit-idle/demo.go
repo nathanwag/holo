@@ -40,7 +40,7 @@ func demo(d *sql.DB, now time.Time) error {
 	for day := first; day <= today; day = core.AddDays(day, 1) {
 		for i, h := range hs {
 			s, _ := h.AsOf(day)
-			if !core.IsScheduled(s, day) || (s.Kind == core.Weekly && r.Float64() < 0.7) || r.Float64() < 0.2 {
+			if !core.IsScheduled(s, day) || (s.Kind == core.Weekly && r.Float64() < 0.7) || r.Float64() < 0.04 {
 				continue
 			}
 			at := cal.Start(day).Add(time.Duration(2+i*2+r.IntN(3)) * time.Hour)
@@ -51,6 +51,13 @@ func demo(d *sql.DB, now time.Time) error {
 				return err
 			}
 		}
+	}
+	// A coleção começa no primeiro dia: a primeira abertura resolve os 20 dias.
+	if err := db.SetSetting(d, "cardsStart", first); err != nil {
+		return err
+	}
+	if err := db.SetSetting(d, "resolvedThrough", core.AddDays(first, -1)); err != nil {
+		return err
 	}
 	fmt.Printf("demo: %d hábitos, hábitos desde %s\n", len(hs), first)
 	return nil

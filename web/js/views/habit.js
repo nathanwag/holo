@@ -1,5 +1,5 @@
 import { api } from '../api.js';
-import { html, top, scheduleText, hours } from '../ui.js';
+import { html, top, scheduleText } from '../ui.js';
 
 const MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 
@@ -28,7 +28,6 @@ export async function view(ctx) {
       </div>
       <div class="card" style="padding:2px 12px">
         <div class="row" style="padding:0"><span class="muted" style="flex:1">Frequência</span><span>${scheduleText(d.current.schedule)}</span></div>
-        <div class="row" style="padding:0"><span class="muted" style="flex:1">Fôlego por check</span><span class="pf" style="color:var(--good)">+${hours(d.habit.effort)}</span></div>
         ${d.current.archived ? html`<div class="row" style="padding:0"><span class="muted" style="flex:1">Situação</span><span>arquivado</span></div>` : ''}
       </div>
     </div>`,

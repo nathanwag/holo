@@ -231,3 +231,4 @@ a.row:hover{background:var(--surface2);color:var(--text)}
 .foes .done{background:var(--accent)}
 .foes .now{background:var(--bad)}
 @media (prefers-reduced-motion:reduce){.scn.go,.fh,.fh *,.foe,.foe .fb,.shk,.arw,.orb,.slash,.burst,.dmg{animation:none!important}.arw,.orb,.slash,.burst,.dmg{opacity:0}}
+.tcg{display:block;width:100%;max-width:var(--w,none);height:auto;aspect-ratio:245/342;border-radius:6px;background:var(--line);object-fit:contain}
