@@ -1,5 +1,11 @@
 package cards
 
+import (
+	"sort"
+	"strconv"
+	"strings"
+)
+
 // Tier: faixa de raridade. As raridades do TCGdex têm nomes diferentes em cada
 // época; TierOf junta todas em cinco faixas para os pesos do sorteio.
 type Tier int
@@ -81,4 +87,37 @@ func TierOf(rarity string) (Tier, bool) {
 		return t, true
 	}
 	return Rare, true
+}
+
+// SetCards: as cartas do set na ordem do número impresso nelas: números
+// primeiro, depois os prefixados (SV2, TG01…), cada grupo em ordem numérica.
+func (c *Catalog) SetCards(set string) []Card {
+	var out []Card
+	for _, card := range c.Cards {
+		if card.Set == set {
+			out = append(out, card)
+		}
+	}
+	sort.SliceStable(out, func(i, j int) bool {
+		pi, ni := splitNumber(strings.TrimPrefix(out[i].ID, set+"-"))
+		pj, nj := splitNumber(strings.TrimPrefix(out[j].ID, set+"-"))
+		if pi != pj {
+			return pi < pj
+		}
+		return ni < nj
+	})
+	return out
+}
+
+// splitNumber separa "TG01" em ("TG", 1); sem número no fim, n é -1.
+func splitNumber(s string) (string, int) {
+	i := len(s)
+	for i > 0 && s[i-1] >= '0' && s[i-1] <= '9' {
+		i--
+	}
+	n, err := strconv.Atoi(s[i:])
+	if err != nil {
+		n = -1
+	}
+	return s[:i], n
 }

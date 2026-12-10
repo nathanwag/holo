@@ -1,38 +1,50 @@
 import { api } from '../api.js';
 import { html, top } from '../ui.js';
-import { cardImg, TIERS } from '../cards.js';
+import { cardImg, TIERS, SHINY } from '../cards.js';
 
-const WHY = { day: 'Dia', week: 'Semana', dup: 'Repetidas' };
+const BACK = { day: 'DIA', week: 'SEMANA', dup: 'REPETIDAS' };
+const date = (d) => `${d.slice(8, 10)}/${d.slice(5, 7)}`;
 
-function line(p) {
-  const when = `${WHY[p.kind]} ${p.day.slice(8, 10)}/${p.day.slice(5, 7)}`;
-  if (p.delta > 0) {
-    return html`<div class="card" style="padding:12px;display:flex;gap:12px;align-items:center">
-      ${cardImg(p.card, 'high', 120)}
-      <div><div class="label">${p.kind === 'dup' ? '3 REPETIDAS VIRARAM PACOTE' : 'GANHOU'}</div>
-        <div class="pf" style="font-size:18px">${p.card.name}</div>
-        <div class="small muted">${TIERS[p.card.tier]} · ${when}</div></div></div>`;
-  }
-  if (p.kind === 'dup') {
-    return html`<p class="small muted" style="margin:0">${when}: ${-p.delta} cópias de ${p.card?.name ?? p.card} trocadas.</p>`;
-  }
-  return html`<div class="card" style="padding:12px;display:flex;gap:12px;align-items:center;border-color:var(--bad)">
-    ${p.card ? html`<span style="filter:grayscale(1);opacity:.6">${cardImg(p.card, 'low', 64)}</span>` : ''}
-    <div><div class="label" style="color:var(--bad)">${p.kind === 'week' ? 'META DA SEMANA NÃO BATIDA' : 'DIA INCOMPLETO'}</div>
-      <div>${p.card ? html`Perdeu <b>${p.card.name}</b>` : 'Sem carta para perder'}</div>
-      <div class="small muted">${when} · sequência zerada</div></div></div>`;
+function pack(p) {
+  const holo = p.kind === 'week' || p.card.tier >= SHINY;
+  return html`<div>
+    <button type="button" class="flip ${holo ? 'holo' : ''}" data-click="flip" aria-pressed="false" aria-label="Abrir carta: ${BACK[p.kind].toLowerCase()} ${date(p.day)}">
+      <span class="in"><span class="back-face" aria-hidden="true">${BACK[p.kind]}</span><span class="face">${cardImg(p.card, 'high')}</span></span>
+    </button>
+    <p class="flip-cap" aria-live="polite" data-cap="${p.card.name} · ${TIERS[p.card.tier]}">${BACK[p.kind].toLowerCase()} ${date(p.day)}</p>
+  </div>`;
+}
+
+function loss(p) {
+  const why = p.kind === 'week' ? `A meta da semana até ${date(p.day)} não bateu.` : `O dia ${date(p.day)} ficou incompleto. A sequência voltou a zero.`;
+  return html`<div class="loss">
+    ${p.card ? cardImg(p.card, 'low', 'lost') : ''}
+    <div><b>${p.card ? `−1 ${p.card.name}` : 'Nada para perder'}</b><small>${why}</small></div></div>`;
 }
 
 export async function view(ctx) {
   const s = await api.get('state');
   if (!s.unseen.length) { ctx.go('#/'); return { html: '' }; }
+  const gains = s.unseen.filter((p) => p.delta > 0 && p.card);
+  const losses = s.unseen.filter((p) => p.delta <= 0 && p.kind !== 'dup');
+  const traded = s.unseen.filter((p) => p.delta < 0 && p.kind === 'dup');
+  const title = gains.length ? `${gains.length} ${gains.length === 1 ? 'carta nova' : 'cartas novas'}` : 'Sem carta nova';
   return {
     html: html`${top('Virada', '#/')}
-    <div class="content pad stack" style="padding-top:14px">
-      ${s.unseen.map(line)}
-      <button type="button" class="btn" data-click="done">Guardar no álbum</button>
+    <div class="content pad stack" style="padding-top:12px">
+      <div class="stage"><h2>${title}</h2><p>${gains.length ? 'Toque para abrir.' : 'Nenhum dia fechou completo.'}</p>
+        ${gains.length ? html`<div class="duo">${gains.map(pack)}</div>` : ''}</div>
+      ${traded.map((p) => html`<p class="small muted" style="margin:0">3 repetidas de ${p.card?.name ?? p.card} viraram um pacote.</p>`)}
+      ${losses.map(loss)}
+      <button type="button" class="btn" data-click="done">Pra coleção</button>
     </div>`,
     actions: {
+      flip(el) {
+        if (el.getAttribute('aria-pressed') === 'true') return;
+        el.setAttribute('aria-pressed', 'true');
+        const cap = el.nextElementSibling;
+        cap.textContent = cap.dataset.cap;
+      },
       async done() {
         await api.put('seen');
         ctx.go('#/');

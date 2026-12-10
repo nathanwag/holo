@@ -11,11 +11,14 @@
   se o `/api/state` tem `unseen`: as cartas ganhas e perdidas que o jogador
   ainda não viu. "Guardar no álbum" faz `PUT /api/seen`.
 - Cartas: `js/cards.js` (`cardImg`) aponta para `api/cards/{id}/{low|high}`;
-  o servidor baixa do TCGdex na primeira vez. Telas da coleção: Hoje (bloco da
-  Pokédex), Virada e Álbum (`#/album`, `#/album?set=<id>`).
-- Ícone do app: `go run ./scripts/icon` gera `web/assets/icons/*.png` (o
-  Rasko na porta da torre, pixel art 36×36 ampliado).
-- Sprites 0x72 em `web/assets/sprites`: sobra do jogo de torre, sem uso nas
-  telas atuais. Ficam até o usuário decidir o visual novo.
-- Cores e componentes do Apollo em `css/app.css`; fontes em `web/assets/fonts`
-  (nada carregado de fora). Input com 16px para o Safari não dar zoom.
+  o servidor baixa do TCGdex na primeira vez. Telas da coleção: Hoje (vitrine
+  da Pokédex com o leque das 3 últimas cartas, hábitos do dia em blocos que se
+  marcam no toque, semanais com anel), Virada (cartas viradas que abrem no
+  toque, perdas embaixo) e Coleção (`#/album`; `#/album?set=<id>` mostra o set
+  inteiro em 3 colunas, bolso vazio com o número da carta).
+- Ícone do app: `go run ./scripts/icon` gera `web/assets/icons/*.png` a partir
+  de `web/assets/sprites/rasko.png` (pixel art da época da torre; ainda não
+  trocado para o visual novo).
+- Cores e componentes da B · Vitrine (`DESIGN.md`) em `css/app.css`; Chakra
+  Petch em `web/assets/fonts` (nada carregado de fora). Input com 16px para o
+  Safari não dar zoom.

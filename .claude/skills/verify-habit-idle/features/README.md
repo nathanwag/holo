@@ -39,9 +39,9 @@ Sem detalhe de implementação além de pegadas estáveis.
 
 ## Features
 
-- [Hoje](./hoje.md): marcar e desmarcar hábito, bloco da Pokédex, diários e semanais.
-- [Virada](./virada.md): cartas ganhas e perdidas desde a última abertura e `Guardar no álbum`.
-- [Álbum](./album.md): Pokédex, sets e cartas de um set.
+- [Hoje](./hoje.md): marcar e desmarcar hábito, vitrine da Pokédex, diários e semanais.
+- [Virada](./virada.md): cartas ganhas (abrir no toque) e perdidas desde a última abertura e `Pra coleção`.
+- [Coleção](./album.md): Pokédex, últimas cartas, sets e um set inteiro.
 - [Hábitos](./habitos.md): criar, ver, editar, arquivar e apagar hábito.
 - [Recomeçar a coleção](./recomecar.md): Ajustes zera as cartas e mantém os hábitos.
 

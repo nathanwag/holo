@@ -184,10 +184,8 @@ func (s *srv) setPage(w http.ResponseWriter, id string, sum cards.Summary) {
 			continue
 		}
 		slots := []slot{}
-		for _, c := range s.Catalog.Cards {
-			if c.Set == id {
-				slots = append(slots, slot{Card: c, Number: strings.TrimPrefix(c.ID, id+"-"), Count: sum.Owned[c.ID]})
-			}
+		for _, c := range s.Catalog.SetCards(id) {
+			slots = append(slots, slot{Card: c, Number: strings.TrimPrefix(c.ID, id+"-"), Count: sum.Owned[c.ID]})
 		}
 		writeJSON(w, http.StatusOK, map[string]any{"set": p, "slots": slots})
 		return

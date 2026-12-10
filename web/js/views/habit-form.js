@@ -31,9 +31,9 @@ export async function view(ctx) {
   return {
     html: html`${top(id ? 'Editar hábito' : 'Novo hábito', back)}
     <form class="content pad stack" style="padding-top:14px" data-submit="save">
-      <div><label class="lab" for="nome">NOME</label>
+      <div><label class="lab" for="nome">Nome</label>
         <input id="nome" class="inp" type="text" maxlength="60" placeholder="Ex.: Ler 20 páginas" value="${f.name}" data-change="name" autocomplete="off"></div>
-      <div><span class="lab">FREQUÊNCIA</span>
+      <div><span class="lab">Frequência</span>
         <div class="seg" role="group" aria-label="Frequência">${FREQS.map(([k, t]) =>
           html`<button type="button" aria-pressed="${f.kind === k}" data-click="kind" data-v="${k}">${t}</button>`)}</div>
         ${f.kind === 'days' ? html`<div class="days" role="group" aria-label="Dias da semana" style="margin-top:6px">${WEEKDAYS.map((t, i) =>

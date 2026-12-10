@@ -1,172 +1,191 @@
 ---
 name: Rasko
-description: Tracker de hábitos que vira jogo idle de torre, em pixel art escura com dourado.
+description: Tracker de hábitos que vira coleção de cartas de Pokémon, em vitrine escura com verde-limão.
 colors:
-  ouro: "#e8c170"
-  ouro-escuro: "#8c6f35"
-  noite: "#090a14"
-  ardosia: "#151d28"
-  ardosia-funda: "#10141f"
-  linha: "#202e37"
-  linha-forte: "#394a50"
-  pergaminho: "#ebede9"
-  nevoa: "#a8b5b2"
-  nevoa-fraca: "#7f8d8a"
-  verde-bom: "#75a743"
-  vermelho-ruim: "#cf573c"
-  ambar-aviso: "#de9e41"
-  atk: "#cf573c"
-  def: "#73bed3"
-  hp: "#75a743"
-  vel: "#de9e41"
-  sor: "#df84a5"
+  noite: "#15101f"
+  vitrine: "#211936"
+  vitrine-alta: "#2a1f45"
+  linha: "#33284f"
+  linha-suave: "#2a2140"
+  barra: "#100c18"
+  texto: "#f2edfb"
+  lavanda: "#a99cc6"
+  lavanda-fraca: "#8a7fa8"
+  limao: "#c6f432"
+  limao-escuro: "#3b4a0c"
+  perda: "#ff8fa8"
+  perda-borda: "#5a2440"
+  perda-fundo: "#241327"
+  holo-rosa: "#ff7ad9"
+  holo-ciano: "#7af0ff"
+  holo-ouro: "#ffd36e"
 typography:
   display:
-    fontFamily: "Pixelify Sans, monospace"
-    fontSize: "26px"
-    fontWeight: 400
-  title:
-    fontFamily: "Pixelify Sans, monospace"
-    fontSize: "18px"
-    fontWeight: 500
+    fontFamily: "Chakra Petch, system-ui, sans-serif"
+    fontSize: "28px"
+    fontWeight: 700
+  numero:
+    fontFamily: "Chakra Petch, system-ui, sans-serif"
+    fontSize: "44px"
+    fontWeight: 700
   body:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "14px"
+    fontFamily: "Chakra Petch, system-ui, sans-serif"
+    fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.4
+  titulo-interno:
+    fontFamily: "Chakra Petch, system-ui, sans-serif"
+    fontSize: "19px"
+    fontWeight: 700
+  botao:
+    fontFamily: "Chakra Petch, system-ui, sans-serif"
+    fontSize: "17px"
+    fontWeight: 700
   label:
-    fontFamily: "Pixelify Sans, monospace"
+    fontFamily: "Chakra Petch, system-ui, sans-serif"
+    fontSize: "13px"
+    fontWeight: 400
+  mini:
+    fontFamily: "Chakra Petch, system-ui, sans-serif"
     fontSize: "12px"
     fontWeight: 400
-    letterSpacing: "1px"
 rounded:
-  pixel: "4px"
-  celula: "2px"
+  leque: "5px"
+  carta: "7px"
+  holo: "9px"
+  controle: "10px"
+  pequeno: "12px"
+  bloco: "14px"
+  vitrine: "18px"
+  pilula: "999px"
 spacing:
-  tela: "14px"
-  pilha: "12px"
+  tela: "20px"
+  grade: "10px"
 components:
   botao-primario:
-    backgroundColor: "{colors.ouro}"
+    backgroundColor: "{colors.limao}"
     textColor: "{colors.noite}"
-    typography: "{typography.title}"
+    rounded: "{rounded.bloco}"
     height: "52px"
-  botao-fantasma:
-    backgroundColor: "{colors.noite}"
-    textColor: "{colors.pergaminho}"
-    rounded: "{rounded.pixel}"
-    height: "48px"
-  carta:
-    backgroundColor: "{colors.ardosia}"
-    textColor: "{colors.pergaminho}"
-    rounded: "{rounded.pixel}"
+  bloco-habito:
+    backgroundColor: "{colors.vitrine}"
+    textColor: "{colors.texto}"
+    rounded: "{rounded.bloco}"
+  bloco-habito-feito:
+    backgroundColor: "{colors.limao}"
+    textColor: "{colors.noite}"
+    rounded: "{rounded.bloco}"
+  vitrine:
+    backgroundColor: "{colors.vitrine-alta}"
+    textColor: "{colors.texto}"
+    rounded: "{rounded.vitrine}"
   campo:
-    backgroundColor: "{colors.ardosia}"
-    textColor: "{colors.pergaminho}"
-    rounded: "{rounded.pixel}"
-    height: "46px"
-    padding: "0 12px"
+    backgroundColor: "{colors.vitrine}"
+    textColor: "{colors.texto}"
+    rounded: "{rounded.bloco}"
+    height: "48px"
 ---
 
 # Design System: Rasko
 
 ## Overview
 
-**Creative North Star: "A torre do esquadrão à noite"**
+**Creative North Star: "A vitrine do colecionador"**
 
-Pixel art de masmorra sobre fundo quase preto, com dourado como única cor de ação. É o "L1 Apollo" do canvas de design (telas `M-*`): https://claude.ai/artifact/EMqnb19jYs5aef2X51kq2f. Os sprites são do 0x72 DungeonTileset II (CC0), sempre pixelados; a interface imita o jogo com bordas de 2px, cantos quase retos e títulos em fonte de pixel, mas o texto corrido fica em Inter para ler bem. App de celular, uma coluna de até 480px.
+Fundo roxo quase preto, as cartas são a única coisa colorida de verdade e o verde-limão marca o que já está feito e a ação. Parece uma carteira de cartões ou um app de abrir pacote, não um jogo: nada de pixel art. É a opção **B · Vitrine** do protótipo (https://claude.ai/artifact/XL6jGu9pjXr27u12XfRXjM), com a grade da coleção no tamanho da opção A (3 colunas). App de celular, uma coluna de até 480px.
 
 **Key Characteristics:**
-- Tema escuro único (paleta Apollo).
-- Dourado só para ação, item ativo e progresso.
-- Pixelify Sans em títulos, botões e rótulos; Inter no texto.
-- Bordas de 2px e cantos de 4px; nada de raio grande.
-- Sprites 0x72 com `image-rendering: pixelated`.
+- Tema escuro único, roxo-noite.
+- Verde-limão só para feito, ação e progresso.
+- Chakra Petch em tudo (400 e 700), servida de `web/assets/fonts`.
+- Cantos generosos: 14px nos blocos, 18px na vitrine, 7px nas cartas.
+- As cartas aparecem inteiras (proporção 245×342) e nunca são recortadas.
 
 ## Colors
 
-Noite azulada com superfícies de ardósia e um dourado quente; as cores de status vêm do jogo. Os valores vivem em `web/css/app.css`.
+Roxo-noite em camadas (noite, vitrine, vitrine-alta) com linhas lavanda; o limão é a única cor de ação. Os valores vivem em `web/css/app.css`.
 
 ### Primary
-- **Ouro** (ouro, ouro-escuro): botão principal (com a sombra de 4px em ouro escuro que dá o volume de botão de jogo), aba ativa, checkbox marcado e dia feito na grade.
+- **Limão** (limao): hábito feito (o bloco inteiro fica limão), botão principal, aba ativa, sequência e o anel da meta semanal.
 
 ### Neutral
-- **Noite** (noite): fundo e texto sobre o dourado.
-- **Ardósia** (ardosia, ardosia-funda): cartas, campos, cabeçalho fixo e barra de baixo.
-- **Linhas** (linha, linha-forte): bordas de carta e de campo.
-- **Pergaminho** (pergaminho): texto principal; **névoa** (nevoa, nevoa-fraca) o secundário e o placeholder.
-- **Estado**: verde-bom, vermelho-ruim e ambar-aviso.
+- **Noite** (noite): fundo e texto sobre o limão. **Barra** (barra): barra de abas.
+- **Vitrine** (vitrine, vitrine-alta): blocos de hábito, campos, o bloco da Pokédex.
+- **Linhas** (linha, linha-suave): bordas de 1,5px e divisórias.
+- **Texto** (texto) e **lavanda** (lavanda, lavanda-fraca): principal e secundário.
+
+### Accent
+- **Holo** (holo-rosa, holo-ciano, limao, holo-ouro): só a borda holográfica do pacote da semana e de carta ultra rara ou especial, e a barra da Pokédex (ciano → limão).
+- **Perda** (perda, perda-borda, perda-fundo): só o aviso de carta perdida.
 
 ### Named Rules
-**A Regra das Cores de Status.** ATK, DEF, HP, VEL e SOR têm cor fixa (atk, def, hp, vel, sor) e só aparecem para esses status.
+**A Regra da Carta.** A carta é a imagem mais forte da tela: nada de sombra colorida, filtro ou moldura sobre ela além do holo das raras. Carta perdida aparece em cinza.
 
 ## Typography
 
-**Display Font:** Pixelify Sans (com monospace)
-**Body Font:** Inter (com system-ui)
+**Fonte única:** Chakra Petch (400 e 700), com system-ui.
 
-**Character:** a fonte de pixel dá o tom de jogo em títulos e botões; Inter carrega números longos e descrições. Fontes locais em `web/assets/fonts`.
+**Character:** angulosa e técnica sem ser pixel; os números grandes (Pokédex) carregam a tela.
 
 ### Hierarchy
-- **Display** (400, 26px): título das telas principais.
-- **Title** (500, 18–20px): título das telas internas, números de status, botão principal (19px).
-- **Body** (400, 14px/1.4; 16px em campos): texto e listas.
-- **Label** (400, 12–13px, 1px de espaçamento): rótulos de seção e de campo, em névoa.
+- **Display** (700, 28px): título das telas.
+- **Número** (700, 40–44px): Pokédex.
+- **Body** (400, 15px/1.4; 16px em campos): nomes de hábito e texto.
+- **Label** (400, 13px, lavanda): rótulos de seção e legendas.
 
 ## Layout
 
-Coluna única de até 480px, centralizada, com 14px de margem lateral e 12px entre blocos. Cabeçalho fixo no topo (respeita `safe-area-inset-top`, para o modo tela cheia no iPhone) e barra de 5 abas fixa embaixo. Grades de 3, 4 e 7 colunas usam `minmax(0,1fr)`. Alvos de toque de 44px.
+Coluna única de até 480px com 20px de margem lateral. Hábitos do dia em grade de 2 colunas; coleção em grade de **3 colunas** com 8px de espaço (tamanho da opção A). Barra de 4 abas fixa embaixo (Hoje, Coleção, Hábitos, Ajustes). Alvos de toque de 44px no mínimo.
 
 ## Elevation & Depth
 
-Plano, como um jogo 2D: profundidade por borda de 2px e por tom de ardósia. A única "sombra" é a do botão principal, um degrau sólido de 4px em ouro escuro, sem desfoque.
+Profundidade por tom (noite → vitrine → vitrine-alta) e borda de 1,5px. A vitrine da Pokédex tem um degradê sutil de vitrine-alta para #1c1530. Sem sombras.
 
 ## Shapes
 
-Cantos de 4px (2px nas células da grade), bordas de 2px, quadrados sem raio no checkbox e no interruptor. Tudo deve parecer desenhado em pixels.
+Blocos com 14px, vitrine com 18px, pílula para a sequência, cartas com 7px. Anéis (conic-gradient) para metas semanais e progresso de set.
 
 ## Components
 
 ### Buttons
-- **Primary:** dourado com texto noite, 52px de altura, Pixelify 19px, borda de 2px e degrau de 4px em ouro escuro; hover clareia.
-- **Small:** 40px, sem degrau.
-- **Danger:** vermelho com texto pergaminho e degrau vermelho escuro.
-- **Ghost:** transparente com borda de 2px em linha-forte, 48px.
+- **Primary:** limão com texto noite, 52px, 700 17px, cantos de 14px.
+- **Ghost:** transparente com borda de 1,5px em linha, 48px.
 
-### Cards / Containers
-- **Corner Style:** 4px.
-- **Background:** ardósia, borda de 2px em linha.
-- **Listas** dentro da carta: linhas de 52px separadas por 1px.
+### Blocos de hábito
+- Grade de 2 colunas, 84px de altura mínima, nome em cima e estado embaixo ("a fazer" / "feito"). Feito: fundo e borda limão, texto noite.
+- Semanal: linha com anel `x/y` e "mais n até domingo".
 
-### Inputs / Fields
-- **Style:** ardósia, borda de 2px em linha-forte, 46px, 16px de texto.
-- **Focus:** a borda vira dourada.
-- **Segmentado e dias da semana:** botões encostados; o ativo fica dourado.
+### Cartas
+- **Leque** no bloco da Pokédex: as 3 cartas mais recentes giradas (−12°, −2°, 10°).
+- **Abertura:** cada carta nova começa virada (verso listrado com DIA, SEMANA ou REPETIDAS) e vira no toque; a da semana tem borda holo.
+- **Coleção:** grade de 3 colunas; bolso vazio é um retângulo vitrine com o número da carta.
 
 ### Navigation
-- Barra de 5 abas em Pixelify 14px; a aba ativa fica dourada.
-
-### Grade de 12 semanas
-Sete linhas de dias; feito em dourado, perdido em vermelho escuro, hoje com contorno pergaminho.
-
-### Cena da torre
-Sprites 0x72 em fitas de 8 quadros 16×28 (0–3 correndo, 4–7 parado), em escala 2× ou 3×; armas desenhadas à mão e animações em CSS, desligadas com `prefers-reduced-motion`. Detalhes em `docs/ARQUITETURA.md`.
+- Barra de 4 abas em Chakra Petch 13px; a ativa fica limão.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** manter sprites com `image-rendering: pixelated` e escala inteira.
-- **Do** usar dourado só para ação e progresso.
+- **Do** mostrar a carta inteira, na proporção dela.
+- **Do** usar o limão só para feito, ação e progresso.
 
 ### Don't:
-- **Don't** usar raio grande, sombra desfocada ou gradiente.
-- **Don't** usar as cores de status fora dos status.
+- **Don't** voltar para pixel art, Pixelify ou o dourado da torre.
+- **Don't** usar o holo fora do pacote da semana, das cartas raras e da barra da Pokédex.
+- **Don't** usar marca ou logo Pokémon; só as imagens das cartas.
 
 ## Decisões
 
 O que o usuário aprovou e rejeitou, com a data. Siga sem perguntar de novo; decisão nova entra aqui na hora.
 
-### Direção
+### Direção atual (10/12/2026)
+
+- **Aprovada a B · Vitrine** entre as três opções do protótipo (https://claude.ai/artifact/XL6jGu9pjXr27u12XfRXjM): escuro sem pixel art, hábitos em blocos que ficam limão, cartas em leque, pacote da semana holográfico, sets com anel.
+- **Coleção no tamanho da A:** na B as cartas da coleção ficaram pequenas demais (4 colunas); usar a grade de 3 colunas da A · Fichário.
+- Rejeitadas: A · Fichário (branca, lista estilo Things) e C · Placar (estilo Duolingo). Motivo: o usuário gostou mais da B; da A só a grade.
+- O usuário enjoou do pixel art escuro com dourado (Apollo) e quis algo mais prático e direto, ainda com cara de jogo.
+
+### Direção anterior (até 10/12/2026, substituída)
 
 O visual é o "L1 Apollo" do canvas de design (telas `M-*`): https://claude.ai/artifact/EMqnb19jYs5aef2X51kq2f
 

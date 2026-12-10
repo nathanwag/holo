@@ -22,7 +22,7 @@ export async function view(ctx) {
         <div class="card stat"><b>${s.rate < 0 ? '—' : `${s.rate}%`}</b><span class="small muted">feito</span></div>
       </div>
       <div class="card" style="padding:12px">
-        <div class="pf" style="font-size:15px;margin-bottom:8px">Últimas 12 semanas</div>
+        <div style="font-size:15px;margin-bottom:8px">Últimas 12 semanas</div>
         <div class="hm" role="img" aria-label="Calendário das últimas 12 semanas">${s.grid.map((g) => html`<i class="${g.state}" title="${g.day}"></i>`)}</div>
         <div class="small muted" style="display:flex;justify-content:space-between;margin-top:6px">${months.map((m) => html`<span>${m}</span>`)}</div>
       </div>

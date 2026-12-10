@@ -22,7 +22,7 @@ Preconditions:
 - **Antes.** `sh $V api backup > "$EVIDENCE/recomecar/00-backup.json"` (conte `habits`, `checks`, `pulls`).
 - **Abrir Ajustes.** `sh $V ab find role link click --name "Ajustes"`.
 - **Cancelar.** `sh $V ab find role button click --name "Recomeçar a coleção do zero"` e `sh $V ab dialog dismiss`: `api state` ainda tem `owned` > 0.
-- **Confirmar.** Clique de novo e `sh $V ab dialog accept`; volta a `#/` com `POKÉDEX 0 / 1025`.
+- **Confirmar.** Clique de novo e `sh $V ab dialog accept`; volta a `#/` com a vitrine `Coleção: 0 de 1025 na Pokédex, 0 cartas`.
 - **Efeito gravado.** `sh $V api backup > "$EVIDENCE/recomecar/01-backup.json"`: mesmos `habits` e `checks`, `pulls` vazio.
 
 ## Gotchas

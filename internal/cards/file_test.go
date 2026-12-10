@@ -23,3 +23,19 @@ func TestCatalogoGravadoVoltaIgual(t *testing.T) {
 		t.Fatalf("busca: %+v %v", c, ok)
 	}
 }
+
+func TestCartasDoSetEmOrdemDeNumero(t *testing.T) {
+	var list []Card
+	for _, id := range []string{"s-10", "s-2", "s-TG01", "s-1", "o-3", "s-SV2", "s-TG10", "s-TG2"} {
+		list = append(list, Card{ID: id, Set: id[:1]})
+	}
+	cat := NewCatalog(list, nil)
+	var got []string
+	for _, c := range cat.SetCards("s") {
+		got = append(got, c.ID)
+	}
+	want := []string{"s-1", "s-2", "s-10", "s-SV2", "s-TG01", "s-TG2", "s-TG10"}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("got %v", got)
+	}
+}

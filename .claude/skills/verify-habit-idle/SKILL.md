@@ -57,14 +57,14 @@ sh $V ab open "$URL"
 sh $V ab wait --text "Missões de hoje"
 sh $V ab snapshot -i                      # refs @eN
 sh $V ab find role button click --name "Marcar Meditar"
-sh $V ab find role link click --name "Hábitos"   # barra "Principal": Hoje, Álbum, Hábitos, Ajustes
+sh $V ab find role link click --name "Hábitos"   # barra "Principal": Hoje, Coleção, Hábitos, Ajustes
 sh $V ab find label "NOME" fill "Ler 10 páginas"
 sh $V ab get attr '[data-id="rasko"]' aria-pressed
 ```
 
 Pegadas estáveis: nomes acessíveis (os botões de check são
-`Marcar <hábito>` / `Desmarcar <hábito>`, o bloco da Pokédex é o link
-`POKÉDEX <n> / 1025 ...`), rótulos de campo, textos de botão e as
+`Marcar <hábito>` / `Desmarcar <hábito>`, a vitrine da Pokédex é o link
+`Coleção: <n> de 1025 na Pokédex, ...`), rótulos de campo, textos de botão e as
 rotas em hash. Os mapas de cada feature estão em `features/README.md`.
 
 Armadilhas gerais:

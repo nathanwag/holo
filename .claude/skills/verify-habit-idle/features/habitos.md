@@ -17,7 +17,7 @@ edita, arquiva ou apaga.
 
 - Aba `Hábitos` na barra `Principal`, botão `Novo`.
 - Link `Crie um` em Hoje quando não há hábito.
-- Tocar no nome de um hábito em Hoje abre o detalhe.
+- Tocar no nome de um hábito na aba Hábitos abre o detalhe.
 
 ## Driving it with agent-browser
 
@@ -30,7 +30,7 @@ Preconditions:
 - **Preencher.** `sh $V ab find label "NOME" fill "Ler 10 páginas"`, `sh $V ab find role button click --name "X por semana"`, `sh $V ab find role button click --name "2x"`. `sh $V snap habitos/01-form`.
 - **Criar.** `sh $V ab find role button click --name "Criar hábito"` e `sh $V ab wait --text "1 ATIVOS"` (no banco vazio). A lista tem o link `Ler 10 páginas 2x por semana 0 sem`. `sh $V shot habitos/02-lista`.
 - **Efeito gravado.** `sh $V api habits > "$EVIDENCE/habitos/03-habits.json"`: `current.schedule` `{"kind":"weekly","times":2}`.
-- **Detalhe pelo Hoje.** `sh $V ab find role link click --name "Hoje"`, depois `sh $V ab find role link click --name "Ler 10 páginas 0/2"` (em Hoje o link junta nome e situação: `0/2 nesta semana` ou `conta para a carta do dia`). URL `#/habito?id=1`, título `Ler 10 páginas`, link `Editar` e a imagem `Calendário das últimas 12 semanas`. `sh $V snap habitos/04-detalhe`.
+- **Detalhe.** `sh $V ab find role link click --name "Ler 10 páginas"` na aba Hábitos (o Hoje não abre o detalhe: tocar marca). URL `#/habito?id=1`, título `Ler 10 páginas`, link `Editar` e a imagem `Calendário das últimas 12 semanas`. `sh $V snap habitos/04-detalhe`.
 - **Editar.** `sh $V ab find role link click --name "Editar"` e `sh $V ab wait --text "Editar hábito"` (botões `Salvar`, `Arquivar`, `Apagar`). `sh $V ab find label "NOME" fill "Ler 15 páginas"`, `sh $V ab find role button click --name "Todo dia"`, `sh $V ab find role button click --name "Salvar"`. Volta ao detalhe com o título `Ler 15 páginas`; `sh $V api habits/1` tem `current.schedule` `{"kind":"daily"}`.
 - **Arquivar.** `Editar` de novo e `sh $V ab find role button click --name "Arquivar"`: volta ao detalhe. `sh $V ab find role link click --name "Voltar"` e `sh $V ab wait --text "ARQUIVADOS"`; `api habits` tem `current.archived` true. `Reativar` (mesmo lugar) desfaz.
 - **Apagar.** Em `Editar`, `sh $V ab find role button click --name "Apagar"` e `sh $V ab dialog dismiss`: nada muda. Repita com `sh $V ab dialog accept`: cai em `#/habitos` com `Crie o primeiro hábito` e `sh $V api habits` devolve `[]`.
