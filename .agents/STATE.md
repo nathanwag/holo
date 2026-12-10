@@ -12,8 +12,13 @@ Decidido até agora (10/12/2026):
 - Falhar tem consequência visível (perde algo) e quebra a sequência.
 - Telas: Hoje (hábitos + o jogo num bloco), Hábitos (gerenciar) e Ajustes.
 - Hábitos sem esforço: todo hábito vale igual.
-- Metáfora: coleção, desbloqueando coisas (pensou em Pokémon/TCG; ideia é criaturas
-  originais em cartas, sem usar marca alheia). Nicho ainda em aberto.
+- Metáfora: cartas estilo TCG, com cartas de Pokémon de verdade (o usuário prefere
+  a criar criaturas próprias). Fonte de dados/imagens em pesquisa (pokemontcg.io,
+  TCGdex, dumps no GitHub). App é pessoal e privado: não publicar com essas imagens.
+- Dia completo (todos os hábitos diários) dá pacote diário; marcos de sequência
+  (7, 30, 100 dias) dão pacote especial com raridade garantida.
+- Hábitos semanais não entram no dia: contam na meta da semana, que dá um pacote
+  diferente do diário.
 - O jogo de torre sai inteiro: motor, telas e tabela de eventos (o git guarda).
 - Sprites/pixel art: ainda não decidido ("calma").
 
