@@ -152,7 +152,7 @@ func TestDiaComUmaMissaoSoNaoDaBonusNemBau(t *testing.T) {
 		t.Fatalf("baú de dia completo com uma missão: %v", f.Complete)
 	}
 	// O dia continua cumprido para o cansaço.
-	if f.FatigueAt(at("2026-11-20 07:00")) != 0 {
+	if f.Fatigue.At(at("2026-11-20 07:00")) != 0 {
 		t.Fatal("cansaço subiu")
 	}
 }
@@ -211,7 +211,7 @@ func TestCansacoSobeSemNadaFeitoEZeraNoDiaCompleto(t *testing.T) {
 		"2026-11-25 06:00": 0,
 	}
 	for when, want := range cases {
-		if got := f.FatigueAt(at(when)); got != want {
+		if got := f.Fatigue.At(at(when)); got != want {
 			t.Errorf("cansaço em %s = %d, quer %d", when, got, want)
 		}
 	}

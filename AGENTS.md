@@ -56,10 +56,13 @@ HABIT_IDLE_DB=./data/demo.db go run ./cmd/habit-idle demo   # banco novo com 20 
 
 ## Motor (`internal/game`)
 
-- `Folego` (fôlego, dívida, virada, cansaço, dias completos) recebe hábitos e
-  o registro de checks e devolve os intervalos de exploração. `Play` recebe
-  esses intervalos e os eventos e recalcula torre, heróis, moedas e itens.
-  Os dois são puros; o servidor monta tudo a cada `GET /api/state`.
+- `Run(Record, agora)` é a entrada do motor: recebe o registro (calendário,
+  hábitos, toques, eventos) e devolve o `Snapshot` que o `GET /api/state`
+  mostra; o servidor só lê o banco e chama `Run`. Por dentro, `Folego`
+  (fôlego, dívida, virada, cansaço, dias completos) devolve os intervalos de
+  exploração e `Play` recalcula torre, heróis, moedas e itens com eles. O
+  jogo (e o gasto de fôlego) começa no primeiro `start` com herói válido
+  (`startHero`). Tudo puro; teste pelo `Run`.
 - Todo sorteio passa por `seed(...)`: o mesmo resultado em qualquer recálculo.
   Não use `rand` sem semente.
 - O andar é uma sequência de inimigos (`Encounter`): caminhada, luta

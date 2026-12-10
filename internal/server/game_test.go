@@ -3,7 +3,10 @@ package server
 import "testing"
 
 type stateResp struct {
-	Day    string `json:"day"`
+	Day      string `json:"day"`
+	Missions int    `json:"missions"`
+	Done     int    `json:"done"`
+	Bonus    bool   `json:"bonus"`
 	Folego struct {
 		Balance   int    `json:"balance"` // minutos
 		Until     string `json:"until"`
@@ -42,6 +45,23 @@ func TestComecarOJogoEExplorarComOFolegoDoCheck(t *testing.T) {
 	// 3h às 09:00, 1h30 gasta: o andar 1 leva umas 2h, mas cada inimigo vencido já pagou.
 	if st.Folego.Balance != 90 || !st.Folego.Exploring || st.Game.Floor != 1 || st.Game.Coins < 1 || st.Game.Coins >= 13 {
 		t.Fatalf("estado = %+v", st)
+	}
+}
+
+func TestEstadoDizSeCompletarODiaValeBonus(t *testing.T) {
+	a := newApp(t, "2026-11-19 08:00")
+	var h struct{ ID int }
+	a.do("POST", "/api/habits", map[string]any{"name": "Ler", "effort": 120, "schedule": map[string]any{"kind": "daily"}}, &h)
+	var st stateResp
+	a.do("GET", "/api/state", nil, &st)
+	if st.Missions != 1 || st.Bonus {
+		t.Fatalf("uma missão: %+v", st)
+	}
+	a.do("POST", "/api/habits", map[string]any{"name": "Água", "effort": 60, "schedule": map[string]any{"kind": "daily"}}, nil)
+	a.do("PUT", "/api/checks", map[string]any{"habitId": h.ID, "day": "2026-11-19", "done": true}, nil)
+	a.do("GET", "/api/state", nil, &st)
+	if st.Missions != 2 || st.Done != 1 || !st.Bonus {
+		t.Fatalf("duas missões: %+v", st)
 	}
 }
 

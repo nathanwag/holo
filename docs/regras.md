@@ -3,7 +3,7 @@
 Fonte da verdade do jogo. Todo número aqui é provisório e mora em
 `internal/game/balance.go`; mudou lá, muda aqui no mesmo commit.
 
-O motor (`game.Play`) recalcula tudo a partir de hábitos, do registro de
+O motor (`game.Run`) recalcula tudo a partir de hábitos, do registro de
 checks, dos eventos do jogador e dos ajustes. Nível, moedas, andar e itens
 nunca são gravados: saem do recálculo. Todo sorteio usa uma semente fixa
 (`seed(tipo, andar, dia, …)`), então recalcular dá sempre o mesmo resultado.

@@ -6,88 +6,60 @@ import (
 	"slices"
 	"time"
 
-	"habit-idle/internal/core"
 	"habit-idle/internal/db"
 	"habit-idle/internal/game"
 )
 
 var eventKinds = []string{"start", "recruit", "squad", "challenge", "buy", "equip", "unequip", "sell", "refine"}
 
-type snapshot struct {
-	day    core.Day
-	items  []core.TodayItem
-	folego game.FolegoResult
-	game   *game.State
-}
-
 // compute recalcula fôlego e jogo a partir do banco.
-func (s *srv) compute() (snapshot, error) {
-	cal, err := s.calendar()
+func (s *srv) compute(set map[string]string) (game.Snapshot, error) {
+	cal, err := calendarOf(set)
 	if err != nil {
-		return snapshot{}, err
+		return game.Snapshot{}, err
 	}
 	habits, err := db.Habits(s.DB)
 	if err != nil {
-		return snapshot{}, err
+		return game.Snapshot{}, err
 	}
 	log, err := db.CheckLog(s.DB)
 	if err != nil {
-		return snapshot{}, err
+		return game.Snapshot{}, err
 	}
 	evs, err := db.Events(s.DB)
 	if err != nil {
-		return snapshot{}, err
+		return game.Snapshot{}, err
 	}
-	now := s.Now()
-	var start *time.Time
 	events := make([]game.Event, 0, len(evs))
 	for _, e := range evs {
-		if e.Kind == "start" && start == nil {
-			t := e.At
-			start = &t
-		}
 		events = append(events, game.Event{ID: e.ID, At: e.At, Kind: e.Kind, Data: json.RawMessage(e.Data)})
 	}
-	f := game.Folego(game.FolegoInput{Cal: cal, Habits: habits, Touches: log, Start: start, Now: now})
-	st := game.Play(game.PlayInput{Cal: cal, Events: events, Segments: f.Segments, Fatigue: f.Fatigue, Complete: f.Complete, Now: now})
-	day := cal.DayOf(now)
-	return snapshot{day: day, items: core.TodayList(habits, core.Checks(log), day), folego: f, game: st}, nil
+	return game.Run(game.Record{Cal: cal, Habits: habits, Touches: log, Events: events}, s.Now()), nil
 }
 
 func (s *srv) state(w http.ResponseWriter, r *http.Request) {
-	snap, err := s.compute()
-	if err != nil {
-		fail(w, err)
-		return
-	}
 	set, err := s.settings()
 	if err != nil {
 		fail(w, err)
 		return
 	}
-	f := snap.folego
-	now := s.Now()
-	exploring := snap.game.Started && f.Balance > 0
+	snap, err := s.compute(set)
+	if err != nil {
+		fail(w, err)
+		return
+	}
+	f := snap.Folego
 	var until any
 	if !f.Until.IsZero() {
 		until = f.Until
 	}
-	missions, done := 0, 0
-	for _, it := range snap.items {
-		if it.Mission() {
-			missions++
-			if it.Done {
-				done++
-			}
-		}
-	}
 	writeJSON(w, http.StatusOK, map[string]any{
-		"day": snap.day, "now": now, "items": snap.items,
-		"missions": missions, "done": done,
+		"day": snap.Day, "now": snap.Now, "items": snap.Items,
+		"missions": snap.Missions, "done": snap.Done, "bonus": snap.Bonus,
 		"folego": map[string]any{
-			"balance": int(f.Balance.Minutes()), "until": until, "exploring": exploring, "cap": int(game.FolegoCap.Minutes()),
+			"balance": int(f.Balance.Minutes()), "until": until, "exploring": snap.Exploring, "cap": int(game.FolegoCap.Minutes()),
 		},
-		"game":     snap.game,
+		"game":     snap.Game,
 		"catalog":  game.Catalog,
 		"lastSeen": set["lastSeen"],
 	})

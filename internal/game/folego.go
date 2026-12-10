@@ -27,24 +27,27 @@ type FatigueChange struct {
 	Pct int
 }
 
-type FolegoResult struct {
-	Balance  time.Duration // negativo = dívida
-	Segments []Segment
-	Until    time.Time // até quando explora sem novos checks (zero se não explora)
-	Fatigue  []FatigueChange
-	Complete []core.Day // dias que fecharam com todas as missões
-}
+// FatigueLog: as mudanças de cansaço, em ordem.
+type FatigueLog []FatigueChange
 
-// FatigueAt é o cansaço (%) vigente no instante t.
-func (f FolegoResult) FatigueAt(t time.Time) int {
+// At é o cansaço (%) vigente no instante t.
+func (l FatigueLog) At(t time.Time) int {
 	pct := 0
-	for _, c := range f.Fatigue {
+	for _, c := range l {
 		if c.At.After(t) {
 			break
 		}
 		pct = c.Pct
 	}
 	return pct
+}
+
+type FolegoResult struct {
+	Balance  time.Duration // negativo = dívida
+	Segments []Segment
+	Until    time.Time // até quando explora sem novos checks (zero se não explora)
+	Fatigue  FatigueLog
+	Complete []core.Day // dias que fecharam com todas as missões
 }
 
 type key struct {
@@ -211,15 +214,7 @@ func (s *sim) complete(day core.Day) bool {
 }
 
 func (s *sim) missions(day core.Day) (missions, done int) {
-	for _, it := range core.TodayList(s.in.Habits, s.checks(), day) {
-		if it.Mission() {
-			missions++
-			if it.Done {
-				done++
-			}
-		}
-	}
-	return
+	return countMissions(core.TodayList(s.in.Habits, s.checks(), day))
 }
 
 // turn: a virada do dia em t, fechando o dia anterior.

@@ -34,6 +34,10 @@ func (s *srv) calendar() (core.Calendar, error) {
 	if err != nil {
 		return core.Calendar{}, err
 	}
+	return calendarOf(set)
+}
+
+func calendarOf(set map[string]string) (core.Calendar, error) {
 	loc, err := time.LoadLocation(set["tz"])
 	if err != nil {
 		return core.Calendar{}, err

@@ -23,7 +23,7 @@ type PlayInput struct {
 	Cal      core.Calendar
 	Events   []Event
 	Segments []Segment       // quando o esquadrão explorou (do Folego)
-	Fatigue  []FatigueChange // do Folego
+	Fatigue  FatigueLog // do Folego
 	Complete []core.Day      // dias completos (do Folego): baú na virada
 	Now      time.Time
 }
@@ -141,17 +141,6 @@ func seed(parts ...any) uint64 {
 
 func rng(sd uint64) *rand.Rand { return rand.New(rand.NewPCG(sd, sd^0x9e3779b97f4a7c15)) }
 
-func (s *State) fatigueAt(t time.Time) int {
-	pct := 0
-	for _, c := range s.in.Fatigue {
-		if c.At.After(t) {
-			break
-		}
-		pct = c.Pct
-	}
-	return pct
-}
-
 func (s *State) squad() []*HeroState {
 	var out []*HeroState
 	for _, id := range s.Squad {
@@ -161,7 +150,7 @@ func (s *State) squad() []*HeroState {
 }
 
 func (s *State) fighters(t time.Time) []Fighter {
-	f := s.fatigueAt(t)
+	f := s.in.Fatigue.At(t)
 	var out []Fighter
 	for _, h := range s.squad() {
 		out = append(out, NewFighter(s.points(h), f))
@@ -549,9 +538,7 @@ func (s *State) apply(e Event) {
 	s.Enc.fs = nil // esquadrão, pontos ou itens podem mudar
 	switch e.Kind {
 	case "start":
-		var d struct{ Hero string }
-		json.Unmarshal(e.Data, &d)
-		if hi, ok := info(d.Hero); ok && !s.Started {
+		if hi, ok := startHero(e); ok && !s.Started {
 			s.Started = true
 			s.addHero(hi, 1)
 		}
@@ -592,6 +579,17 @@ func (s *State) apply(e Event) {
 	}
 }
 
+// startHero: o herói de um evento start, se ele existe. Só o primeiro start
+// válido começa o jogo (e o gasto de fôlego).
+func startHero(e Event) (HeroInfo, bool) {
+	if e.Kind != "start" {
+		return HeroInfo{}, false
+	}
+	var d struct{ Hero string }
+	json.Unmarshal(e.Data, &d)
+	return info(d.Hero)
+}
+
 func (s *State) addHero(hi HeroInfo, level int) {
 	h := &HeroState{ID: hi.ID, Name: hi.Name, Class: hi.Class, Spec: StatKeys[hi.Spec], spec: hi.Spec, Level: level, Equip: map[Slot]int{}}
 	s.Heroes = append(s.Heroes, h)
@@ -602,7 +600,7 @@ func (s *State) addHero(hi HeroInfo, level int) {
 
 // finish preenche os campos derivados para as telas.
 func (s *State) finish() {
-	s.Fatigue = s.fatigueAt(s.in.Now)
+	s.Fatigue = s.in.Fatigue.At(s.in.Now)
 	inSquad := map[string]bool{}
 	for _, id := range s.Squad {
 		inSquad[id] = true
