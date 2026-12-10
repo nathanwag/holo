@@ -261,7 +261,18 @@ func (s *State) heal(t time.Time) {
 	fs := s.fighters(t)
 	for i, h := range s.squad() {
 		s.Enc.Life[h.ID] = fs[i].Life
+	}
+	s.syncLife(fs)
+}
+
+// syncLife: a vida máxima de cada herói do esquadrão vem dos valores de
+// combate fs; quem entrou no meio do andar chega com a vida cheia.
+func (s *State) syncLife(fs []Fighter) {
+	for i, h := range s.squad() {
 		s.Enc.MaxLife[h.ID] = fs[i].Life
+		if _, ok := s.Enc.Life[h.ID]; !ok {
+			s.Enc.Life[h.ID] = fs[i].Life
+		}
 	}
 }
 
@@ -301,14 +312,9 @@ func (s *State) run(a, b time.Time) {
 
 func (s *State) regen(t time.Time, minutes float64) {
 	fs := s.fighters(t)
+	s.syncLife(fs)
 	for i, h := range s.squad() {
-		max := fs[i].Life
-		s.Enc.MaxLife[h.ID] = max
-		life, ok := s.Enc.Life[h.ID]
-		switch {
-		case !ok:
-			s.Enc.Life[h.ID] = max // entrou no meio do andar
-		case life > 0:
+		if life, max := s.Enc.Life[h.ID], fs[i].Life; life > 0 {
 			s.Enc.Life[h.ID] = math.Min(max, life+max*RegenPerMin*minutes)
 		}
 	}
@@ -329,16 +335,11 @@ func (s *State) startFight(t time.Time) {
 // inimigo bate no primeiro herói vivo, com o dano reduzido pela DEF dele.
 func (s *State) tick(t time.Time) {
 	fs := s.fightFighters(t)
+	s.syncLife(fs)
 	squad := s.squad()
 	target := -1
 	for i, h := range squad {
-		s.Enc.MaxLife[h.ID] = fs[i].Life
-		life, ok := s.Enc.Life[h.ID]
-		if !ok {
-			life = fs[i].Life
-			s.Enc.Life[h.ID] = life
-		}
-		if life <= 0 {
+		if s.Enc.Life[h.ID] <= 0 {
 			continue
 		}
 		if target < 0 {
@@ -662,12 +663,7 @@ func (s *State) finish() {
 		if s.Enc.Phase == "fight" {
 			fs = s.fightFighters(s.in.Now) // a luta mantém os valores do começo
 		}
-		for i, h := range s.squad() {
-			s.Enc.MaxLife[h.ID] = fs[i].Life
-			if _, ok := s.Enc.Life[h.ID]; !ok {
-				s.Enc.Life[h.ID] = fs[i].Life
-			}
-		}
+		s.syncLife(fs)
 	}
 	if s.Enc.Phase == "fight" {
 		s.describeFight()
