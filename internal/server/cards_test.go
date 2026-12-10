@@ -94,3 +94,55 @@ func TestBackupAntigoDaTorreAindaEntra(t *testing.T) {
 		t.Fatalf("import = %d", code)
 	}
 }
+
+type collectionResp struct {
+	Sets []struct {
+		ID    string `json:"id"`
+		Have  int    `json:"have"`
+		Total int    `json:"total"`
+	} `json:"sets"`
+	Cards []struct {
+		ID    string `json:"id"`
+		Name  string `json:"name"`
+		Count int    `json:"count"`
+	} `json:"cards"`
+}
+
+func ganharUmPikachu(t *testing.T) *app {
+	a := newApp(t, "2026-12-08 09:00")
+	var h struct{ ID int }
+	a.do("POST", "/api/habits", map[string]any{"name": "Ler", "schedule": map[string]any{"kind": "daily"}}, &h)
+	a.do("GET", "/api/state", nil, nil)
+	a.do("PUT", "/api/checks", map[string]any{"habitId": h.ID, "day": "2026-12-08", "done": true}, nil)
+	a.setNow("2026-12-09 07:00")
+	a.do("GET", "/api/state", nil, nil)
+	return a
+}
+
+func TestAlbumMostraSetsECartasDaColecao(t *testing.T) {
+	a := ganharUmPikachu(t)
+	var c collectionResp
+	if code := a.do("GET", "/api/collection", nil, &c); code != 200 {
+		t.Fatalf("collection = %d", code)
+	}
+	if len(c.Sets) != 1 || c.Sets[0].Have != 1 || c.Sets[0].Total != 1 {
+		t.Fatalf("sets = %+v", c.Sets)
+	}
+	if len(c.Cards) != 1 || c.Cards[0].Name != "Pikachu" || c.Cards[0].Count != 1 {
+		t.Fatalf("cartas = %+v", c.Cards)
+	}
+}
+
+func TestRecomecarAColecaoMantemOsHabitos(t *testing.T) {
+	a := ganharUmPikachu(t)
+	if code := a.do("DELETE", "/api/game", nil, nil); code != 204 {
+		t.Fatalf("delete = %d", code)
+	}
+	var st stateResp
+	a.do("GET", "/api/state", nil, &st)
+	var today todayResp
+	a.do("GET", "/api/today", nil, &today)
+	if st.Owned != 0 || len(st.Unseen) != 0 || len(today.Items) != 1 {
+		t.Fatalf("estado %+v, hoje %+v", st, today)
+	}
+}

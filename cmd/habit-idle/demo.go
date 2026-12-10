@@ -18,8 +18,8 @@ func demo(d *sql.DB, now time.Time) error {
 	today := cal.DayOf(now)
 	first := core.AddDays(today, -20)
 	habits := []struct {
-		name   string
-		s      core.Schedule
+		name string
+		s    core.Schedule
 	}{
 		{"Ler 20 páginas", core.Schedule{Kind: core.Daily}},
 		{"Beber 2 L de água", core.Schedule{Kind: core.Daily}},

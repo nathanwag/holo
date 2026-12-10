@@ -128,3 +128,34 @@ func (s *srv) seen(w http.ResponseWriter, r *http.Request) {
 	}
 	w.WriteHeader(http.StatusNoContent)
 }
+
+type ownedCard struct {
+	cards.Card
+	Count int `json:"count"`
+}
+
+// collection: o álbum. Os sets todos (com quantas cartas o jogador tem) e as
+// cartas dele, na ordem do catálogo.
+func (s *srv) collection(w http.ResponseWriter, r *http.Request) {
+	ps, err := db.Pulls(s.DB)
+	if err != nil {
+		fail(w, err)
+		return
+	}
+	sum := cards.Summarize(plain(ps), s.Catalog)
+	list := []ownedCard{}
+	for _, c := range s.Catalog.Cards {
+		if n := sum.Owned[c.ID]; n > 0 {
+			list = append(list, ownedCard{Card: c, Count: n})
+		}
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"sets": sum.Sets, "cards": list, "dex": sum.Dex, "dexTotal": sum.DexTotal})
+}
+
+func (s *srv) resetCards(w http.ResponseWriter, r *http.Request) {
+	if err := db.ResetCards(s.DB); err != nil {
+		fail(w, err)
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}

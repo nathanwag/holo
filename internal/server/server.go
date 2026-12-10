@@ -6,6 +6,8 @@ import (
 	"io/fs"
 	"log"
 	"net/http"
+	"os"
+	"path/filepath"
 	"time"
 
 	"habit-idle/internal/cards"
@@ -17,6 +19,8 @@ type Deps struct {
 	Now func() time.Time
 	// Catalog: as cartas que os pacotes sorteiam (padrão: o embutido).
 	Catalog *cards.Catalog
+	Images  string       // pasta das imagens de carta já baixadas
+	Fetch   *http.Client // para baixar as imagens do TCGdex
 }
 
 type srv struct{ Deps }
@@ -27,6 +31,12 @@ func New(d Deps) http.Handler {
 	}
 	if d.Catalog == nil {
 		d.Catalog = cards.Default()
+	}
+	if d.Images == "" {
+		d.Images = filepath.Join(os.TempDir(), "habit-idle-cards")
+	}
+	if d.Fetch == nil {
+		d.Fetch = &http.Client{Timeout: 30 * time.Second}
 	}
 	s := &srv{d}
 	mux := http.NewServeMux()
@@ -44,6 +54,9 @@ func New(d Deps) http.Handler {
 	mux.HandleFunc("PUT /api/checks", s.putCheck)
 	mux.HandleFunc("GET /api/state", s.state)
 	mux.HandleFunc("PUT /api/seen", s.seen)
+	mux.HandleFunc("GET /api/collection", s.collection)
+	mux.HandleFunc("DELETE /api/game", s.resetCards)
+	mux.HandleFunc("GET /api/cards/{id}/{size}", s.cardImage)
 	mux.HandleFunc("GET /api/backup", s.exportBackup)
 	mux.HandleFunc("PUT /api/backup", s.importBackup)
 	if d.Web != nil {

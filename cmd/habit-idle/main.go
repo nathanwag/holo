@@ -5,6 +5,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"path/filepath"
 	"time"
 
 	"habit-idle/internal/db"
@@ -44,7 +45,7 @@ func main() {
 	}
 	addr := env("HOST", "127.0.0.1") + ":" + env("PORT", "3002")
 	log.Printf("habit-idle em http://%s", addr)
-	log.Fatal(http.ListenAndServe(addr, server.New(server.Deps{DB: d, Web: web.FS})))
+	log.Fatal(http.ListenAndServe(addr, server.New(server.Deps{DB: d, Web: web.FS, Images: filepath.Join(filepath.Dir(db.DefaultPath()), "cards")})))
 }
 
 func env(k, def string) string {
