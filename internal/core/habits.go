@@ -164,12 +164,11 @@ type Miss struct {
 	Missing int
 }
 
-// WeekMisses da semana que começa em monday. Só conta quem foi semanal a
-// semana inteira (criado ou mudado no meio dela não teria como cumprir).
-// Fazer a mais num não compensa outro.
-func WeekMisses(habits []Habit, checks []Check, monday Day) []Miss {
+// WeekGoals: os hábitos semanais a semana inteira que começa em monday
+// (criado ou mudado no meio dela não teria como cumprir), com a meta.
+func WeekGoals(habits []Habit, monday Day) []TodayItem {
 	sunday := AddDays(monday, 6)
-	var out []Miss
+	var out []TodayItem
 	for _, h := range habits {
 		s, ok := h.AsOf(sunday)
 		whole := ok && s.Kind == Weekly
@@ -177,17 +176,27 @@ func WeekMisses(habits []Habit, checks []Check, monday Day) []Miss {
 			ds, ok := h.AsOf(d)
 			whole = ok && ds.Kind == Weekly
 		}
-		if !whole {
-			continue
+		if whole {
+			out = append(out, TodayItem{Habit: h, Schedule: s})
 		}
+	}
+	return out
+}
+
+// WeekMisses da semana que começa em monday, entre os WeekGoals. Fazer a mais
+// num não compensa outro.
+func WeekMisses(habits []Habit, checks []Check, monday Day) []Miss {
+	sunday := AddDays(monday, 6)
+	var out []Miss
+	for _, g := range WeekGoals(habits, monday) {
 		done := 0
 		for _, c := range checks {
-			if c.HabitID == h.ID && c.Day >= monday && c.Day <= sunday {
+			if c.HabitID == g.Habit.ID && c.Day >= monday && c.Day <= sunday {
 				done++
 			}
 		}
-		if s.Times > done {
-			out = append(out, Miss{Habit: h, Missing: s.Times - done})
+		if g.Schedule.Times > done {
+			out = append(out, Miss{Habit: g.Habit, Missing: g.Schedule.Times - done})
 		}
 	}
 	return out
