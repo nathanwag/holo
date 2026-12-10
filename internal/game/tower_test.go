@@ -152,3 +152,22 @@ func TestOEstadoDizOPremioDoProximoChefeEOndeLiberamOsHerois(t *testing.T) {
 		t.Fatalf("depois do 10: chefe %d, prêmio %d, bloqueados %v", st.NextBoss, st.BossCoins, st.LockedAt)
 	}
 }
+
+func TestOEstadoTrazAUltimaLutaComOProximoChefeEOsUltimosRegistros(t *testing.T) {
+	// Kael perde para o chefe do 10 e treina no 9 por dias.
+	st := Play(PlayInput{Cal: cal, Events: startWith("kael"), Segments: explore("2026-11-19 09:00", 96*time.Hour), Now: at("2026-11-23 09:00")})
+	if st.LastBoss == nil || st.LastBoss.Floor != 10 || st.LastBoss.Win {
+		t.Fatalf("última luta: %+v", st.LastBoss)
+	}
+	if len(st.Recent) != 5 {
+		t.Fatalf("recentes: %d", len(st.Recent))
+	}
+	for i, e := range st.Recent {
+		if e.Kind == "chest" || (i > 0 && e.At.After(st.Recent[i-1].At)) {
+			t.Fatalf("recentes fora de ordem ou com baú: %+v", st.Recent)
+		}
+	}
+	if last := st.Log[len(st.Log)-1]; last.Kind != "chest" && st.Recent[0].At != last.At {
+		t.Fatalf("o mais novo não vem primeiro: %+v", st.Recent[0])
+	}
+}

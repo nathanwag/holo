@@ -5,7 +5,7 @@ import { coin, num } from '../game.js';
 export async function view(ctx) {
   const s = await api.get('state');
   const g = s.game;
-  const last = g.log.filter((e) => e.kind === 'boss' && e.floor === g.nextBoss).at(-1);
+  const last = g.lastBoss;
   const ratio = Math.min(1, g.power / g.recommended);
   const gap = g.recommended - g.power;
   let action;

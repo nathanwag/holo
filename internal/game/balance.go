@@ -11,6 +11,8 @@ const (
 	FatigueStep    = 10             // % por dia
 	FatigueMax     = 30             // %
 	projectionDays = 3              // até onde o "explorando até" olha
+	AwayMin        = 2 * time.Hour  // fora há mais que isso, abre no Retorno
+	RecentLog      = 5              // linhas do registro que a Torre mostra
 )
 
 // Status: pontos → valores de combate.

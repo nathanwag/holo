@@ -9,8 +9,10 @@
   refino máximo, moedas por andar, duração do chefe, de `game.Rules` no
   `balance.go`) e o motor já entrega o que tem conta (`bossCoins`,
   `bossRecruits`, `lockedAt`, `bonus`). Precisa de outro? Exponha no motor.
-- Ao abrir o app (ou voltar a ele), `app.js` mostra o Retorno se a última
-  visita foi há mais de 2h e algo aconteceu; senão marca a visita.
+- Ao abrir o app (ou voltar a ele), `app.js` mostra o Retorno se o motor
+  diz `away.show` (mais de `AwayMin` fora e algo aconteceu); senão marca a
+  visita. O resumo vem pronto em `away`; o registro inteiro não sai do Go
+  (a tela recebe `game.recent` e `game.lastBoss`).
 - Ícone do app: `go run ./scripts/icon` gera `web/assets/icons/*.png` (o
   Rasko na porta da torre, pixel art 36×36 ampliado).
 - Sprites: 0x72 DungeonTileset II (CC0) em `web/assets/sprites`, fitas de 8

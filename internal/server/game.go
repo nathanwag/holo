@@ -19,7 +19,8 @@ func (s *srv) state(w http.ResponseWriter, r *http.Request) {
 		fail(w, err)
 		return
 	}
-	snap := game.Run(game.Record{Cal: l.cal, Habits: l.Habits, Touches: l.Touches, Events: l.Events}, s.Now())
+	seen, _ := time.Parse(time.RFC3339, l.set["lastSeen"]) // sem visita: zero
+	snap := game.Run(game.Record{Cal: l.cal, Habits: l.Habits, Touches: l.Touches, Events: l.Events, LastSeen: seen}, s.Now())
 	f := snap.Folego
 	var until any
 	if !f.Until.IsZero() {
@@ -35,6 +36,7 @@ func (s *srv) state(w http.ResponseWriter, r *http.Request) {
 		"catalog":  game.Catalog,
 		"rules":    game.Rules,
 		"lastSeen": l.set["lastSeen"],
+		"away":     snap.Away,
 	})
 }
 

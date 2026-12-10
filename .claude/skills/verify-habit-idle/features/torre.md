@@ -29,7 +29,7 @@ Preconditions:
 - **Torre.** `sh $V ab find role link click --name "Torre"` e `sh $V ab wait --text "andar atual"`. Mostra `9` andar atual, `0` chefes vencidos, a lista `Andares` com o link `CHEFE 10 Zumbi colosso pede 440 de poder · você tem 1.160 ›`, o andar 9 com `inimigo 1 de 12` e o card `Registro`. `sh $V snap torre/01-torre` e `sh $V shot torre/01-torre`.
 - **Chefe.** `sh $V ab find role link click --name "CHEFE 10 Zumbi colosso"` e `sh $V ab wait --text "Desafiar agora"`. URL `#/chefe`, título `Andar 10`, botões `Desafiar agora` e `Fortalecer heróis`. `sh $V snap torre/02-chefe`.
 - **Desafiar.** `sh $V ab find role button click --name "Desafiar agora"`. A tela passa a ser o chefe do `Andar 20` (pede 1.480) com `A luta começa sozinha quando o esquadrão chegar no andar 20.` `sh $V shot torre/03-resultado`.
-- **Efeito gravado.** `sh $V api backup`: último evento `challenge`. `sh $V api state`: `game.floor` 11, `beaten` 1, `nextBoss` 20, `recruits` 1, moedas +250, e `game.log` com `{"kind":"boss","floor":10,"win":true}`.
+- **Efeito gravado.** `sh $V api backup`: último evento `challenge`. `sh $V api state`: `game.floor` 11, `beaten` 1, `nextBoss` 20, `recruits` 1, moedas +250, e `game.recent` com `{"kind":"boss","floor":10,"win":true}` entre as primeiras linhas.
 - **Torre depois.** `sh $V ab open "${URL}#/torre"`: `11` andar atual, `1` chefes vencidos, `Próximo andar` com `?` e no registro `venceu o chefe do andar 10`. `sh $V snap torre/04-depois`.
 
 ## Gotchas

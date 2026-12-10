@@ -72,7 +72,9 @@ type State struct {
 	CanFight     bool         `json:"canFight"`
 	Beaten       int          `json:"beaten"` // chefes vencidos
 	Items        []*Item      `json:"items"`
-	Log          []LogEntry   `json:"log"`
+	Log          []LogEntry   `json:"-"`        // inteiro; cresce todo dia, não vai para a tela
+	Recent       []LogEntry   `json:"recent"`   // as últimas linhas, sem baús, a mais nova primeiro
+	LastBoss     *LogEntry    `json:"lastBoss"` // a última luta com o próximo chefe
 
 	in       PlayInput
 	nextItem int
@@ -642,6 +644,17 @@ func (s *State) finish() {
 	for _, it := range s.Items {
 		it.Value = sellValue(it)
 		it.Pts = it.Points()
+	}
+	s.Recent = []LogEntry{}
+	s.LastBoss = nil
+	for i := len(s.Log) - 1; i >= 0; i-- {
+		e := s.Log[i]
+		if e.Kind != "chest" && len(s.Recent) < RecentLog {
+			s.Recent = append(s.Recent, e)
+		}
+		if e.Kind == "boss" && e.Floor == s.NextBoss && s.LastBoss == nil {
+			s.LastBoss = &s.Log[i]
+		}
 	}
 	s.CanFight = s.Training && s.LastFight != s.in.Cal.DayOf(s.in.Now)
 	if s.Started {

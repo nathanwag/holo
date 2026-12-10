@@ -84,6 +84,34 @@ func TestEventoDesconhecidoDa400(t *testing.T) {
 	}
 }
 
+func TestRetornoAparecePelaUltimaVisitaESomeDepoisDeVisto(t *testing.T) {
+	a := newApp(t, "2026-11-19 08:00")
+	var h struct{ ID int }
+	a.do("POST", "/api/habits", map[string]any{"name": "Ler", "effort": 180, "schedule": map[string]any{"kind": "daily"}}, &h)
+	a.do("POST", "/api/events", map[string]any{"kind": "start", "data": map[string]string{"hero": "oren"}}, nil)
+	a.do("PUT", "/api/checks", map[string]any{"habitId": h.ID, "day": "2026-11-19", "done": true}, nil)
+	a.do("PUT", "/api/seen", nil, nil)
+
+	type away struct {
+		Away struct {
+			Show   bool
+			Floors int
+		}
+	}
+	a.setNow("2026-11-19 14:00")
+	var st away
+	a.do("GET", "/api/state", nil, &st)
+	if !st.Away.Show || st.Away.Floors < 1 {
+		t.Fatalf("fora 6h: %+v", st.Away)
+	}
+	a.do("PUT", "/api/seen", nil, nil)
+	st = away{}
+	a.do("GET", "/api/state", nil, &st)
+	if st.Away.Show {
+		t.Fatalf("depois de visto: %+v", st.Away)
+	}
+}
+
 func TestVistoGuardaAUltimaVisita(t *testing.T) {
 	a := newApp(t, "2026-11-19 08:00")
 	if code := a.do("PUT", "/api/seen", nil, nil); code != 204 {

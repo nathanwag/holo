@@ -42,7 +42,7 @@ export async function view() {
       rows.push(html`<div class="fl"><span class="num" style="background:var(--line2)">${n}</span><span class="small muted">${zone(n)}</span><span class="pf small" style="color:var(--accent)">+${s.rules.floorCoins + s.rules.floorCoinsN * n}</span></div>`);
     }
   }
-  const recent = g.log.filter((e) => e.kind !== 'chest').slice(-5).reverse();
+  const recent = g.recent;
   return {
     html: html`<div class="content">
       ${battleScene(g, moving, { height: 170, bottom: 8, top: html`<div class="hud" style="justify-content:space-between"><span class="pf" style="font-size:24px">Torre</span><span class="pf" style="color:var(--accent)">${num(g.coins)} ${coin}</span></div>` })}

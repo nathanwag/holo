@@ -29,6 +29,6 @@ Preconditions:
 
 ## Gotchas
 
-- Só aparece com jogo começado, mais de 2 h desde `lastSeen` e algo no registro desde então; banco vazio nunca mostra.
+- Só aparece com jogo começado, mais de 2 h desde `lastSeen` e algo no registro desde então; banco vazio nunca mostra. Quem decide é o motor: `sh $V api state` traz `away.show` e o resumo (`floors`, `coins`, `items`...).
 - Sem `--demo` não há como chegar aqui sem esperar 2 h: relate a pré-condição que faltou em vez de forjar `lastSeen` pela API.
 - Qualquer `open` já consome a visita (o app chama `PUT /api/seen` ao chegar quando não mostra o Retorno).

@@ -52,7 +52,7 @@ async function render() {
 async function arrive() {
   try {
     const s = await api.get('state');
-    if (retorno.worthShowing(s)) {
+    if (s.away.show) {
       location.hash = '#/retorno';
       return;
     }
