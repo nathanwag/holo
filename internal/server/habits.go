@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"net/http"
 	"strconv"
-	"strings"
 	"time"
 
 	"habit-idle/internal/core"
@@ -49,14 +48,6 @@ func (s *srv) read() (loaded, error) {
 	l := loaded{All: a, set: withDefaults(a.Settings)}
 	l.cal, err = calendarOf(l.set)
 	return l, err
-}
-
-func (s *srv) calendar() (core.Calendar, error) {
-	set, err := s.settings()
-	if err != nil {
-		return core.Calendar{}, err
-	}
-	return calendarOf(set)
 }
 
 func calendarOf(set map[string]string) (core.Calendar, error) {
@@ -119,70 +110,48 @@ func (s *srv) today(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]any{"day": day, "items": core.TodayList(l.Habits, core.Checks(l.Touches), day)})
 }
 
-type habitBody struct {
-	Name     string        `json:"name"`
-	Effort   int           `json:"effort"`
-	Schedule core.Schedule `json:"schedule"`
-	Archived bool          `json:"archived"`
+// decodeDraft lê o rascunho do corpo e o normaliza; inválido responde 400.
+func decodeDraft(w http.ResponseWriter, r *http.Request) (core.Draft, bool) {
+	var d core.Draft
+	if err := json.NewDecoder(r.Body).Decode(&d); err != nil {
+		badRequest(w, err.Error())
+		return d, false
+	}
+	d, err := d.Clean()
+	if err != nil {
+		badRequest(w, err.Error())
+		return d, false
+	}
+	return d, true
 }
 
-func (b habitBody) validate() string {
-	b.Name = strings.TrimSpace(b.Name)
-	switch {
-	case b.Name == "":
-		return "nome vazio"
-	case b.Effort != 60 && b.Effort != 120 && b.Effort != 180:
-		return "esforço deve ser 60, 120 ou 180"
-	case b.Schedule.Kind == core.Days && len(b.Schedule.Days) == 0:
-		return "escolha pelo menos um dia"
-	case b.Schedule.Kind == core.Weekly && (b.Schedule.Times < 1 || b.Schedule.Times > 7):
-		return "vezes por semana entre 1 e 7"
-	case b.Schedule.Kind != core.Daily && b.Schedule.Kind != core.Days && b.Schedule.Kind != core.Weekly:
-		return "frequência inválida"
-	}
-	for _, d := range b.Schedule.Days {
-		if d < 0 || d > 6 {
-			return "dia da semana inválido"
+// habit: o hábito do id, com o banco já lido; sem ele responde 404.
+func (l loaded) habit(w http.ResponseWriter, id int) (core.Habit, bool) {
+	for _, h := range l.Habits {
+		if h.ID == id {
+			return h, true
 		}
 	}
-	return ""
+	http.Error(w, "hábito não encontrado", http.StatusNotFound)
+	return core.Habit{}, false
 }
 
-func decodeHabit(w http.ResponseWriter, r *http.Request) (habitBody, bool) {
-	var b habitBody
-	if err := json.NewDecoder(r.Body).Decode(&b); err != nil {
-		badRequest(w, err.Error())
-		return b, false
-	}
-	if msg := b.validate(); msg != "" {
-		badRequest(w, msg)
-		return b, false
-	}
-	b.Name = strings.TrimSpace(b.Name)
-	if b.Schedule.Kind != core.Days {
-		b.Schedule.Days = nil
-	}
-	if b.Schedule.Kind != core.Weekly {
-		b.Schedule.Times = 0
-	}
-	return b, true
+func pathID(r *http.Request) int {
+	id, _ := strconv.Atoi(r.PathValue("id"))
+	return id
 }
 
 func (s *srv) createHabit(w http.ResponseWriter, r *http.Request) {
-	b, ok := decodeHabit(w, r)
+	d, ok := decodeDraft(w, r)
 	if !ok {
 		return
 	}
-	cal, err := s.calendar()
+	l, err := s.read()
 	if err != nil {
 		fail(w, err)
 		return
 	}
-	day := cal.DayOf(s.Now())
-	id, err := db.SaveHabit(s.DB, core.Habit{
-		Name: b.Name, Effort: b.Effort, CreatedDay: day,
-		Versions: []core.Version{{From: day, Schedule: b.Schedule}},
-	})
+	id, err := db.SaveHabit(s.DB, d.New(l.cal.DayOf(s.Now())))
 	if err != nil {
 		fail(w, err)
 		return
@@ -190,39 +159,21 @@ func (s *srv) createHabit(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusCreated, map[string]int{"id": id})
 }
 
-func (s *srv) findHabit(w http.ResponseWriter, r *http.Request) (core.Habit, []core.Habit, bool) {
-	id, _ := strconv.Atoi(r.PathValue("id"))
-	habits, err := db.Habits(s.DB)
-	if err != nil {
-		fail(w, err)
-		return core.Habit{}, nil, false
-	}
-	for _, h := range habits {
-		if h.ID == id {
-			return h, habits, true
-		}
-	}
-	http.Error(w, "hábito não encontrado", http.StatusNotFound)
-	return core.Habit{}, nil, false
-}
-
 func (s *srv) updateHabit(w http.ResponseWriter, r *http.Request) {
-	h, _, ok := s.findHabit(w, r)
+	d, ok := decodeDraft(w, r)
 	if !ok {
 		return
 	}
-	b, ok := decodeHabit(w, r)
-	if !ok {
-		return
-	}
-	cal, err := s.calendar()
+	l, err := s.read()
 	if err != nil {
 		fail(w, err)
 		return
 	}
-	h.Name, h.Effort = b.Name, b.Effort
-	h.Versions = core.Revise(h.Versions, b.Schedule, b.Archived, cal.DayOf(s.Now()))
-	if _, err := db.SaveHabit(s.DB, h); err != nil {
+	h, ok := l.habit(w, pathID(r))
+	if !ok {
+		return
+	}
+	if _, err := db.SaveHabit(s.DB, d.Apply(h, l.cal.DayOf(s.Now()))); err != nil {
 		fail(w, err)
 		return
 	}
@@ -230,7 +181,12 @@ func (s *srv) updateHabit(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *srv) deleteHabit(w http.ResponseWriter, r *http.Request) {
-	h, _, ok := s.findHabit(w, r)
+	l, err := s.read()
+	if err != nil {
+		fail(w, err)
+		return
+	}
+	h, ok := l.habit(w, pathID(r))
 	if !ok {
 		return
 	}
@@ -262,13 +218,13 @@ func (s *srv) listHabits(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *srv) habitDetail(w http.ResponseWriter, r *http.Request) {
-	h, _, ok := s.findHabit(w, r)
-	if !ok {
-		return
-	}
 	l, err := s.read()
 	if err != nil {
 		fail(w, err)
+		return
+	}
+	h, ok := l.habit(w, pathID(r))
+	if !ok {
 		return
 	}
 	today := l.cal.DayOf(s.Now())
@@ -292,26 +248,16 @@ func (s *srv) putCheck(w http.ResponseWriter, r *http.Request) {
 		badRequest(w, "dia inválido")
 		return
 	}
-	cal, err := s.calendar()
+	l, err := s.read()
 	if err != nil {
 		fail(w, err)
 		return
 	}
-	if b.Day > cal.DayOf(s.Now()) {
+	if b.Day > l.cal.DayOf(s.Now()) {
 		badRequest(w, "dia no futuro")
 		return
 	}
-	habits, err := db.Habits(s.DB)
-	if err != nil {
-		fail(w, err)
-		return
-	}
-	found := false
-	for _, h := range habits {
-		found = found || h.ID == b.HabitID
-	}
-	if !found {
-		http.Error(w, "hábito não encontrado", http.StatusNotFound)
+	if _, ok := l.habit(w, b.HabitID); !ok {
 		return
 	}
 	if err := db.AddCheck(s.DB, core.Touch{HabitID: b.HabitID, Day: b.Day, At: s.Now(), Done: b.Done}); err != nil {

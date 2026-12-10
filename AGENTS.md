@@ -81,8 +81,9 @@ HABIT_IDLE_DB=./data/demo.db go run ./cmd/habit-idle demo   # banco novo com 20 
 `/api/today`, `/api/habits` (`GET`, `POST`), `/api/habits/{id}` (`GET` com
 estatísticas de 12 semanas, `PUT`, `DELETE`), `PUT /api/checks`
 (`{habitId, day, done}`; dia futuro dá 400) e `/api/settings` (`dayStart`
-"HH:MM", padrão 06:00; `tz` padrão America/Sao_Paulo). Mudar frequência ou
-arquivar passa por `core.Revise`: cria versão a partir do dia.
+"HH:MM", padrão 06:00; `tz` padrão America/Sao_Paulo). O corpo de
+criar e editar é um `core.Draft` (`Clean` normaliza e valida; `Apply`
+passa por `core.Revise`, que cria versão a partir do dia).
 
 Jogo: `GET /api/state` (hoje, fôlego, jogo, catálogo, `rules`, `lastSeen`, `away`),
 `POST /api/events` (`{kind, data}`: start, recruit, squad, challenge, buy,
