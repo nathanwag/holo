@@ -17,6 +17,7 @@ type backup struct {
 	Settings map[string]string `json:"settings"`
 	Habits   []core.Habit      `json:"habits"`
 	Checks   []core.Touch      `json:"checks"`
+	Pulls    []db.Pull         `json:"pulls"` // a versão 1 (jogo da torre) não tem
 }
 
 // Export monta o backup completo (o mesmo do GET /api/backup).
@@ -26,7 +27,7 @@ func Export(d *sql.DB) (any, error) {
 		return nil, err
 	}
 	delete(a.Settings, "lastSeen")
-	return backup{App: backupApp, Version: 1, Settings: a.Settings, Habits: a.Habits, Checks: a.Touches}, nil
+	return backup{App: backupApp, Version: 2, Settings: a.Settings, Habits: a.Habits, Checks: a.Touches, Pulls: a.Pulls}, nil
 }
 
 func (s *srv) exportBackup(w http.ResponseWriter, r *http.Request) {
@@ -42,7 +43,7 @@ func (s *srv) exportBackup(w http.ResponseWriter, r *http.Request) {
 // importBackup troca tudo pelo conteúdo do arquivo, numa transação só.
 func (s *srv) importBackup(w http.ResponseWriter, r *http.Request) {
 	var b backup
-	if err := json.NewDecoder(r.Body).Decode(&b); err != nil || b.App != backupApp || b.Version != 1 {
+	if err := json.NewDecoder(r.Body).Decode(&b); err != nil || b.App != backupApp || b.Version < 1 || b.Version > 2 {
 		badRequest(w, "arquivo de backup inválido")
 		return
 	}
@@ -51,7 +52,7 @@ func (s *srv) importBackup(w http.ResponseWriter, r *http.Request) {
 		badRequest(w, "ajustes do backup inválidos: "+err.Error())
 		return
 	}
-	if err := db.ReplaceAll(s.DB, db.All{Settings: b.Settings, Habits: b.Habits, Touches: b.Checks}); err != nil {
+	if err := db.ReplaceAll(s.DB, db.All{Settings: b.Settings, Habits: b.Habits, Touches: b.Checks, Pulls: b.Pulls}); err != nil {
 		badRequest(w, "não deu para importar: "+err.Error())
 		return
 	}

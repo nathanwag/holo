@@ -8,8 +8,12 @@ import (
 	"testing"
 	"time"
 
+	"habit-idle/internal/cards"
 	"habit-idle/internal/db"
 )
+
+// Uma carta só: todo pacote dá ela, e o teste sabe o que esperar.
+var pikachu = cards.Card{ID: "base1-58", Name: "Pikachu", Set: "base1", Tier: cards.Common, Dex: []int{25}, Image: "https://assets.tcgdex.net/en/base/base1/58"}
 
 type app struct {
 	t   *testing.T
@@ -25,7 +29,8 @@ func newApp(t *testing.T, now string) *app {
 	t.Cleanup(func() { d.Close() })
 	a := &app{t: t}
 	a.setNow(now)
-	a.h = New(Deps{DB: d, Now: func() time.Time { return a.now }})
+	a.h = New(Deps{DB: d, Now: func() time.Time { return a.now },
+		Catalog: cards.NewCatalog([]cards.Card{pikachu}, []cards.Set{{ID: "base1", Name: "Base Set"}})})
 	return a
 }
 
@@ -151,7 +156,8 @@ func TestEditarFrequenciaNaoMudaOPassadoEArquivarTiraDoHoje(t *testing.T) {
 func TestHabitoInvalidoDa400(t *testing.T) {
 	a := newApp(t, "2026-11-19 09:00")
 	bad := []map[string]any{
-		{"name": "", "schedule": map[string]any{"kind": "daily"}},
+		{"name": "", "schedule": map[string]any{"kind": "daily"}},
+
 		{"name": "x", "schedule": map[string]any{"kind": "days", "days": []int{}}},
 		{"name": "x", "schedule": map[string]any{"kind": "weekly", "times": 0}},
 	}

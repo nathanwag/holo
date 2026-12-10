@@ -7,12 +7,16 @@ import (
 	"log"
 	"net/http"
 	"time"
+
+	"habit-idle/internal/cards"
 )
 
 type Deps struct {
 	DB  *sql.DB
 	Web fs.FS
 	Now func() time.Time
+	// Catalog: as cartas que os pacotes sorteiam (padrão: o embutido).
+	Catalog *cards.Catalog
 }
 
 type srv struct{ Deps }
@@ -20,6 +24,9 @@ type srv struct{ Deps }
 func New(d Deps) http.Handler {
 	if d.Now == nil {
 		d.Now = time.Now
+	}
+	if d.Catalog == nil {
+		d.Catalog = cards.Default()
 	}
 	s := &srv{d}
 	mux := http.NewServeMux()
@@ -35,6 +42,8 @@ func New(d Deps) http.Handler {
 	mux.HandleFunc("PUT /api/habits/{id}", s.updateHabit)
 	mux.HandleFunc("DELETE /api/habits/{id}", s.deleteHabit)
 	mux.HandleFunc("PUT /api/checks", s.putCheck)
+	mux.HandleFunc("GET /api/state", s.state)
+	mux.HandleFunc("PUT /api/seen", s.seen)
 	mux.HandleFunc("GET /api/backup", s.exportBackup)
 	mux.HandleFunc("PUT /api/backup", s.importBackup)
 	if d.Web != nil {
