@@ -3,17 +3,15 @@
 Atualizado: 2026-12-10 por Claude Code
 
 ## Em andamento
-Rasko virou coleção de cartas de Pokémon (regras fechadas com o usuário em
-10/12/2026, agora em `docs/regras.md` e `AGENTS.md`). Tudo no branch `cartas`,
-sem push e sem deploy. Visual B · Vitrine aplicado (decisão no `DESIGN.md`):
-Hoje, Virada, Coleção, Hábitos e Ajustes; sprites e fontes da torre removidos.
+Rasko como coleção de cartas (visual B · Vitrine) está no `main` e no ar no servidor
+desde 10/12/2026. A coleção do servidor começou em 10/12; a 1ª virada é 11/12 às
+06:00. Backup da época da torre no servidor em `~/data/habit-idle/pre-cartas/`
+(json + banco); dá para apagar quando o usuário não precisar mais.
 
 ## Esperando o usuário
-- Ver o visual B rodando e aprovar (ou pedir ajustes). Depois: merge no `main`
-  e `sh scripts/deploy.sh` (a migration 002 apaga a tabela `event` e o esforço
-  no servidor: backup antes).
-- Ícone do app ainda é o Rasko em pixel art (`scripts/icon`); trocar por um no
-  visual novo pede imagem nova (skill `gerar-imagens`).
+- Nome novo do app/repo e ícone novo: sugestões dadas em 10/12/2026 (nome
+  "Virada" ou "Holo"; ícone de duas cartas em leque com um check limão).
+  Ícone atual ainda é o Rasko em pixel art (`scripts/icon`).
 - Ritmo: com 4 hábitos diários a ~80% cada, o demo perde mais carta do que
   ganha (só ~40% dos dias completos). É o que ele pediu ("demorar"); confirmar
   depois de usar.
