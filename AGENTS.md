@@ -84,7 +84,7 @@ estatísticas de 12 semanas, `PUT`, `DELETE`), `PUT /api/checks`
 "HH:MM", padrão 06:00; `tz` padrão America/Sao_Paulo). Mudar frequência ou
 arquivar passa por `core.Revise`: cria versão a partir do dia.
 
-Jogo: `GET /api/state` (hoje, fôlego, jogo, catálogo, `lastSeen`),
+Jogo: `GET /api/state` (hoje, fôlego, jogo, catálogo, `rules`, `lastSeen`),
 `POST /api/events` (`{kind, data}`: start, recruit, squad, challenge, buy,
 equip, unequip, sell, refine), `PUT /api/seen`, `DELETE /api/game`
 (recomeçar a torre; hábitos ficam) e `/api/backup` (`GET` exporta tudo,
