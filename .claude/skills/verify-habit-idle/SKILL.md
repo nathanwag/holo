@@ -6,7 +6,7 @@ description: Sobe uma instância descartável do Rasko (habit-idle) e dirige a i
 # Verificar o Rasko rodando
 
 O app é um binário Go que serve a API (`/api/*`) e as telas em JS puro de
-`web/` (rotas em hash: `#/`, `#/inicio`, `#/habitos`...). A superfície do
+`web/` (rotas em hash: `#/`, `#/virada`, `#/album`, `#/habitos`...). A superfície do
 usuário é a web, pensada para celular. Não há login. Tudo passa pelo helper
 `verify.sh` (Git Bash, a partir da raiz do repo):
 
@@ -20,14 +20,14 @@ verificação usa sempre um banco novo em `.verify/scratch/<run>/`.
 ## Launch
 
 ```bash
-sh $V launch --demo      # banco com 20 dias de hábitos e jogo começado (andar ~9, Kael)
-sh $V launch             # banco vazio: o app abre em "Escolha seu herói"
+sh $V launch --demo      # banco com 20 dias de hábitos; a 1ª abertura resolve as viradas
+sh $V launch             # banco vazio: Hoje sem hábitos, coleção vazia
 sh $V launch --port 3110 # outra porta (padrão 3102; o dev do usuário usa 3002)
 ```
 
 O `launch` compila `./cmd/habit-idle` no scratch, aplica as migrations (no
 `Open`), roda o seed `demo` se pedido, sobe o servidor e só diz `pronto:`
-quando `GET /api/state` devolve o JSON do jogo. Grava tudo em
+quando `GET /api/state` devolve o JSON da coleção. Grava tudo em
 `.verify/current` (`URL`, `SESSION`, `EVIDENCE`, `WINPID`, `DB`, `COMMIT`,
 `SEED`); `sh $V env` mostra. Uma instância por vez por checkout: o `launch`
 recusa se já houver uma viva ou se a porta estiver ocupada.
@@ -57,28 +57,25 @@ sh $V ab open "$URL"
 sh $V ab wait --text "Missões de hoje"
 sh $V ab snapshot -i                      # refs @eN
 sh $V ab find role button click --name "Marcar Meditar"
-sh $V ab find role link click --name "Hábitos"   # barra "Principal": Hoje, Torre, Heróis, Hábitos, Ajustes
+sh $V ab find role link click --name "Hábitos"   # barra "Principal": Hoje, Álbum, Hábitos, Ajustes
 sh $V ab find label "NOME" fill "Ler 10 páginas"
 sh $V ab get attr '[data-id="rasko"]' aria-pressed
 ```
 
 Pegadas estáveis: nomes acessíveis (os botões de check são
-`Marcar <hábito>` / `Desmarcar <hábito>`, o anel é a imagem
-`<n> de <m> missões feitas hoje`), rótulos de campo, textos de botão e as
+`Marcar <hábito>` / `Desmarcar <hábito>`, o bloco da Pokédex é o link
+`POKÉDEX <n> / 1025 ...`), rótulos de campo, textos de botão e as
 rotas em hash. Os mapas de cada feature estão em `features/README.md`.
 
 Armadilhas gerais:
 
-- `--name` do `find role` casa por trecho: `--name "Rasko"` pega o card do
-  herói antes de `Começar com Rasko`. Use o nome inteiro ou um trecho único.
-- `wait --text` só vê texto visível, não `aria-label`: o anel mostra `2/5`.
+- `--name` do `find role` casa por trecho: use o nome inteiro ou um trecho único.
+- `wait --text` só vê texto visível, não `aria-label`.
 - O snapshot não mostra `aria-pressed`: leia com `get attr`.
-- `confirm()` (apagar hábito, recomeçar a torre, importar backup) trava a
+- `confirm()` (apagar hábito, recomeçar a coleção, importar backup) trava a
   página até `sh $V ab dialog accept` (ou `dismiss`).
-- Hoje e Torre se redesenham a cada 30 s e o fôlego cai em tempo real: refs
-  envelhecem; compare fôlego como "subiu/está explorando", não por igualdade.
-- O seed `demo` deixa a última visita 10 h atrás: o primeiro `open` cai em
-  `#/retorno`, não em Hoje.
+- O seed `demo` tem viradas não vistas: o primeiro `open` cai em
+  `#/virada`, não em Hoje.
 
 ## Evidence
 
@@ -100,9 +97,10 @@ Padrão de prova:
   estado que você quer provar (a API só serve para **ler** o efeito).
 - Guarde o antes, a ação e o depois, não só a tela final.
 - Confira o efeito gravado além do visível: `api backup` mostra a linha nova
-  de `checks` (com a hora) ou de `events`; `api state` mostra o que o motor
-  recalculou.
-- Nada de mock: o app não fala com nada externo.
+  de `checks` (com a hora) ou de `pulls`; `api state` mostra a coleção e as
+  viradas não vistas.
+- Nada de mock. O único serviço externo é o TCGdex, para as imagens das cartas
+  (baixadas uma vez para a pasta `cards/` ao lado do banco do scratch).
 
 ## Cleanup
 

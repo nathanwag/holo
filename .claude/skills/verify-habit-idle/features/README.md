@@ -23,8 +23,8 @@ Fonte mantida para verificar o comportamento que o usuário vê. Leia este
 ## Prova e relatório
 
 - Antes e depois: `sh $V snap <feature>/<passo>` e `sh $V shot <feature>/<passo>`.
-- Efeito gravado: `sh $V api backup` (hábitos, `checks` com hora, `events`) ou
-  `sh $V api state` (o que o motor recalcula), salvo em `$EVIDENCE/<feature>/`.
+- Efeito gravado: `sh $V api backup` (hábitos, `checks` com hora, `pulls`) ou
+  `sh $V api state` (coleção e viradas não vistas), salvo em `$EVIDENCE/<feature>/`.
 - Registre feature e porta de entrada usada em cada prova.
 - Caminho que não deu para alcançar: diga o comando tentado e a pré-condição
   que faltou. Não declare verificada uma entrada que você não usou.
@@ -39,14 +39,11 @@ Sem detalhe de implementação além de pegadas estáveis.
 
 ## Features
 
-- [Missões de hoje](./hoje.md): marcar e desmarcar hábito, anel, fôlego e cena de exploração.
-- [Primeira vez: escolher herói](./inicio.md): banco vazio, escolha do herói e início da torre.
+- [Hoje](./hoje.md): marcar e desmarcar hábito, bloco da Pokédex, diários e semanais.
+- [Virada](./virada.md): cartas ganhas e perdidas desde a última abertura e `Guardar no álbum`.
+- [Álbum](./album.md): Pokédex, sets e cartas de um set.
 - [Hábitos](./habitos.md): criar, ver, editar, arquivar e apagar hábito.
-- [Retorno](./retorno.md): resumo "Enquanto você estava fora" e coletar.
-- [Recomeçar a torre](./recomecar.md): Ajustes zera o jogo e mantém os hábitos.
-- [Torre e chefe](./torre.md): andares, registro, tela do chefe e desafio.
-- [Heróis](./herois.md): recrutar depois do chefe, esquadrão e compra de pontos.
-- [Itens](./itens.md): equipar, tirar, refinar e vender pelos slots do herói.
+- [Recomeçar a coleção](./recomecar.md): Ajustes zera as cartas e mantém os hábitos.
 
 Ainda sem roteiro (acrescente quando mexer nelas): virada do dia e
 exportar/importar backup em Ajustes.

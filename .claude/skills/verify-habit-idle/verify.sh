@@ -57,10 +57,10 @@ cmd_launch() {
 
   local url="http://127.0.0.1:$port/" i
   for i in $(seq 1 50); do
-    curl -fsS "${url}api/state" 2>/dev/null | grep -q '"game"' && break
+    curl -fsS "${url}api/state" 2>/dev/null | grep -q '"unseen"' && break
     sleep 0.2
   done
-  curl -fsS "${url}api/state" 2>/dev/null | grep -q '"game"' || { cat "$scratch/server.log"; kill "$mpid" 2>/dev/null; die "servidor não respondeu /api/state"; }
+  curl -fsS "${url}api/state" 2>/dev/null | grep -q '"unseen"' || { cat "$scratch/server.log"; kill "$mpid" 2>/dev/null; die "servidor não respondeu /api/state"; }
   # O PID do Git Bash ($!) nem sempre é o do Windows: o que vale é quem ouve a
   # porta, desde que seja o binário deste run.
   local winpid; winpid=$(port_owner "$port")
@@ -89,7 +89,7 @@ cmd_doctor() {
   if alive "$WINPID"; then echo "ok   processo $WINPID vivo"; else echo "FALHA processo $WINPID morto"; ok=0; fi
   local owner; owner=$(port_owner "$PORT")
   if [ "$owner" = "$WINPID" ] && exe_of "$WINPID" | grep -q "scratch.$RUN_ID"; then echo "ok   porta $PORT é nossa ($(exe_of "$WINPID"))"; else echo "FALHA porta $PORT pertence a '${owner:-ninguém}'"; ok=0; fi
-  if curl -fsS "${URL}api/state" 2>/dev/null | grep -q '"game"'; then echo "ok   /api/state responde"; else echo "FALHA /api/state"; ok=0; fi
+  if curl -fsS "${URL}api/state" 2>/dev/null | grep -q '"unseen"'; then echo "ok   /api/state responde"; else echo "FALHA /api/state"; ok=0; fi
   if [ -f "$DB" ]; then echo "ok   banco descartável em $DB"; else echo "FALHA banco $DB não existe"; ok=0; fi
   head=$(git rev-parse --short HEAD)
   [ -n "$(git status --porcelain -- cmd internal web go.mod go.sum)" ] && head="$head+dirty"

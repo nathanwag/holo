@@ -5,8 +5,8 @@
 <h1 align="center">Rasko</h1>
 
 <p align="center">
-  Tracker de hábitos que vira um jogo idle de torre: cada hábito feito dá
-  fôlego, e com fôlego o esquadrão sobe a torre sozinho.
+  Tracker de hábitos que vira uma coleção de cartas: dia cumprido ganha uma
+  carta, dia falhado perde uma.
 </p>
 
 <p align="center">
@@ -17,53 +17,22 @@
   <a href="LICENSE.md"><img src="https://img.shields.io/badge/licen%C3%A7a-PolyForm_Noncommercial-blue" alt="Licença PolyForm Noncommercial"></a>
 </p>
 
-<table align="center">
-  <tr>
-    <td align="center">
-      <img src="docs/screenshots/hoje.png" width="200" alt="Tela Hoje: o cavaleiro corta o zumbi com a espada enquanto a elfa espera com o arco, 6h55 de fôlego e as missões do dia marcadas">
-      <br><sub><b>Hoje</b></sub>
-    </td>
-    <td align="center">
-      <img src="docs/screenshots/torre.png" width="200" alt="Torre: a flecha da elfa voando até o zumbi, o andar atual, o progresso dos inimigos e o registro do que aconteceu">
-      <br><sub><b>Torre</b></sub>
-    </td>
-    <td align="center">
-      <img src="docs/screenshots/chefe.png" width="200" alt="Chefe do andar 10: o zumbi colosso, poder recomendado e a recompensa">
-      <br><sub><b>Chefe</b></sub>
-    </td>
-    <td align="center">
-      <img src="docs/screenshots/heroi.png" width="200" alt="Herói: nível, status com melhoria por moedas e os espaços de equipamento">
-      <br><sub><b>Herói</b></sub>
-    </td>
-  </tr>
-</table>
-
 O Rasko é um app web que você instala na Tela de Início do celular. Você marca
-os hábitos do dia, e cada um vira **fôlego**: minutos em que o esquadrão
-explora a torre por conta própria, lutando andar por andar e juntando moedas,
-XP e itens. Parou de cumprir, o esquadrão para junto.
+os hábitos do dia; na virada, o dia vira uma carta de Pokémon do TCG ganha (se
+cumpriu tudo) ou perdida (se faltou algo). A meta é completar a Pokédex.
 
 ## O que ele faz
 
-- **Hábitos viram fôlego.** Marcar um hábito no próprio dia dá 1h, 2h ou 3h,
-  conforme o esforço. O fôlego é gasto em tempo real enquanto o esquadrão
-  explora, perde metade na virada do dia e tem teto de 16h.
-- **Diários, por dia da semana ou X vezes por semana.** Fechar todas as
-  missões do dia dá +1h e um baú. Semanal que ficou faltando vira dívida.
-- **Desmarcar tem custo.** Tira exatamente o fôlego que o check deu; se já foi
-  gasto, vira dívida, paga pelo próximo fôlego que entrar.
-- **Cansaço:** dia sem nenhum check deixa o esquadrão mais fraco; dia completo
-  zera.
-- **A torre de verdade.** Cada andar é uma sequência de inimigos com luta
-  segundo a segundo e barras de vida reais. Na tela, cada herói ataca do seu
-  jeito (espada, martelo e katana cortam, a elfa atira flechas, o mago lança
-  magia), com o dano de verdade de cada golpe, revide do inimigo e crítico.
-  A cada 10 andares tem um chefe; vencer libera um herói novo.
-- **Cinco heróis** (mago, cavaleiro, anão, homem-lagarto e elfa), esquadrão de
-  até três, status para melhorar com moedas e equipamento de quatro raridades
-  para equipar, vender ou refinar.
-- **Retorno:** voltou ao app depois de algumas horas, ele mostra o que o
-  esquadrão fez enquanto você estava fora.
+- **Dia completo, uma carta.** Todos os hábitos do dia feitos até a virada (06:00)
+  dão um pacote de 1 carta, sorteada por raridade: comum sai muito, ilustração
+  especial é raríssima. Faltou um, você perde uma carta da coleção.
+- **Semanais têm meta própria.** Hábitos "X vezes por semana" contam na semana:
+  meta batida no domingo dá uma carta com mais chance de ser rara; não batida,
+  perde uma.
+- **Sem decisões de jogo.** Não há loja, herói nem escolha: a coleção só
+  reflete os hábitos. Três repetidas viram um pacote novo sozinhas.
+- **Álbum.** A Pokédex (de 1025) e todos os sets do TCG, com quantas cartas
+  você tem de cada.
 - **Seus dados ficam com você.** Um binário com SQLite, rodando na sua máquina.
   Backup em `.json` pela tela de Ajustes.
 
@@ -79,21 +48,22 @@ flowchart LR
   end
   subgraph Servidor["servidor (ou qualquer máquina)"]
     bin["habit-idle<br/>Go, porta 3002"]
-    db[("SQLite<br/>hábitos, checks, eventos")]
-    engine["motor do jogo<br/>internal/game"]
+    db[("SQLite<br/>hábitos, checks, viradas")]
+    cat["catálogo de cartas<br/>internal/cards"]
   end
+  tcgdex["TCGdex<br/>imagens das cartas"]
 
-  app -- "PUT /api/checks<br/>POST /api/events" --> bin
+  app -- "PUT /api/checks" --> bin
   app -- "GET /api/state" --> bin
   bin <--> db
-  bin --> engine
+  bin --> cat
+  bin -- "1ª vez de cada carta" --> tcgdex
 ```
 
-O banco guarda só o que aconteceu: cada marcar e desmarcar com a hora, e cada
-escolha do jogador (recrutar, equipar, desafiar um chefe). Nível, moedas,
-andar e itens nunca são gravados. A cada `GET /api/state` o motor recalcula o
-jogo inteiro a partir desse registro, e todo sorteio usa uma semente fixa, então
-o resultado é sempre o mesmo.
+O catálogo (nomes, sets e raridades de cerca de 20 mil cartas, do
+[TCGdex](https://tcgdex.dev)) vai embutido no binário. A cada abertura, os dias
+que viraram são resolvidos e gravados. A imagem de uma carta é baixada do TCGdex
+só quando você a ganha, e fica guardada ao lado do banco.
 
 Tudo vai num binário só: a interface (`web/`) é embutida com `go:embed` e as
 migrations do banco são aplicadas na abertura.
@@ -132,13 +102,13 @@ Tela de Início** e abra o Rasko pelo ícone.
 go test ./...                                                 # testes
 go run ./cmd/habit-idle                                       # servidor local
 HABIT_IDLE_DB=./data/demo.db go run ./cmd/habit-idle demo     # banco novo com 20 dias de dados
-go run ./cmd/habit-idle balance                               # tabela de ritmo da torre
+go run ./cmd/habit-idle catalog                               # baixa de novo o catálogo do TCGdex
 go run ./scripts/icon                                         # regera os ícones do app
 ```
 
-Os números do jogo ficam em
-[`internal/game/balance.go`](internal/game/balance.go). Mudou um, rode
-`balance` e atualize o [`docs/regras.md`](docs/regras.md).
+Os números da coleção ficam em
+[`internal/cards/balance.go`](internal/cards/balance.go). Mudou um, atualize o
+[`docs/regras.md`](docs/regras.md).
 
 ## Licença
 
@@ -146,6 +116,9 @@ Os números do jogo ficam em
 fazer fork e compartilhar à vontade, desde que sem fins comerciais e mantendo
 o aviso de copyright. Pra uso comercial, fale comigo.
 
-A arte pixel é do [0x72 DungeonTileset II](https://0x72.itch.io/dungeontileset-ii)
+Pokémon e as imagens das cartas são da Nintendo, Creatures, GAME FREAK e The
+Pokémon Company; este projeto não tem ligação com elas e é para uso pessoal.
+Os dados do catálogo vêm do [TCGdex](https://github.com/tcgdex/cards-database)
+(MIT). A arte pixel é do [0x72 DungeonTileset II](https://0x72.itch.io/dungeontileset-ii)
 (CC0). As fontes em `web/assets/fonts/` (Inter e Pixelify Sans) seguem a
 [SIL Open Font License 1.1](https://openfontlicense.org).
