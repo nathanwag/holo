@@ -14,6 +14,12 @@ import (
 )
 
 func main() {
+	if len(os.Args) > 1 && os.Args[1] == "catalog" {
+		if err := catalog(); err != nil {
+			log.Fatal(err)
+		}
+		return
+	}
 	d, err := db.Open(db.DefaultPath())
 	if err != nil {
 		log.Fatal(err)

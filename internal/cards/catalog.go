@@ -50,3 +50,35 @@ func (c *Catalog) Card(id string) (Card, bool) {
 	}
 	return c.Cards[i], true
 }
+
+var tierNames = map[string]Tier{
+	"Common": Common, "None": Common,
+	"Uncommon": Uncommon,
+	"Rare":     Rare, "Rare Holo": Rare, "Holo Rare": Rare, "Promo": Rare, "Classic Collection": Rare,
+	"Double rare": Ultra, "Ultra Rare": Ultra, "Illustration rare": Ultra, "Holo Rare V": Ultra,
+	"Holo Rare VMAX": Ultra, "Holo Rare VSTAR": Ultra, "Rare Holo LV.X": Ultra, "Rare PRIME": Ultra,
+	"LEGEND": Ultra, "Amazing Rare": Ultra, "Radiant Rare": Ultra, "Shiny rare": Ultra,
+	"Shiny rare V": Ultra, "Shiny rare VMAX": Ultra, "ACE SPEC Rare": Ultra, "Full Art Trainer": Ultra,
+	"Pikachu Rare": Ultra, "Black White Rare": Ultra, "Mega Attack Rare": Ultra, "Futuristic Rare": Ultra,
+	"Special illustration rare": Special, "Hyper rare": Special, "Secret Rare": Special,
+	"Shiny Ultra Rare": Special, "Mega Hyper Rare": Special, "RGB Rare": Special,
+}
+
+// Raridades do TCG Pocket (jogo digital): ficam fora da coleção.
+var pocketRarities = map[string]bool{
+	"One Diamond": true, "Two Diamond": true, "Three Diamond": true, "Four Diamond": true,
+	"One Star": true, "Two Star": true, "Three Star": true, "Crown": true,
+	"One Shiny": true, "Two Shiny": true,
+}
+
+// TierOf: a faixa de uma raridade do TCGdex; raridade nova vira rara. false
+// para as do TCG Pocket.
+func TierOf(rarity string) (Tier, bool) {
+	if pocketRarities[rarity] {
+		return 0, false
+	}
+	if t, ok := tierNames[rarity]; ok {
+		return t, true
+	}
+	return Rare, true
+}

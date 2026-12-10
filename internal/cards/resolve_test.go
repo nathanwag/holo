@@ -28,7 +28,7 @@ func TestDiaCompletoDaUmaCarta(t *testing.T) {
 	cat := NewCatalog([]Card{{ID: "só", Tier: Common}}, nil)
 	in := Input{
 		Habits:  []core.Habit{habit(1, "2026-12-01", daily), habit(2, "2026-12-01", daily)},
-		Checks:  []core.Check{{1, "2026-12-08"}, {2, "2026-12-08"}},
+		Checks:  []core.Check{{HabitID: 1, Day: "2026-12-08"}, {HabitID: 2, Day: "2026-12-08"}},
 		Start:   "2026-12-08",
 		From:    "2026-12-08",
 		To:      "2026-12-08",
@@ -43,7 +43,7 @@ func TestDiaCompletoDaUmaCarta(t *testing.T) {
 func TestDiaIncompletoPerdeUmaCartaDaColecao(t *testing.T) {
 	in := Input{
 		Habits:  []core.Habit{habit(1, "2026-12-01", daily), habit(2, "2026-12-01", daily)},
-		Checks:  []core.Check{{1, "2026-12-08"}},
+		Checks:  []core.Check{{HabitID: 1, Day: "2026-12-08"}},
 		Start:   "2026-12-01",
 		From:    "2026-12-08",
 		To:      "2026-12-08",
@@ -86,7 +86,7 @@ func TestSemanaComMetaBatidaDaUmaCartaNoDomingo(t *testing.T) {
 	cat := NewCatalog([]Card{{ID: "só", Tier: Rare}}, nil)
 	in := Input{
 		Habits: []core.Habit{habit(1, "2026-12-01", weekly(2))},
-		Checks: []core.Check{{1, "2026-12-08"}, {1, "2026-12-11"}},
+		Checks: []core.Check{{HabitID: 1, Day: "2026-12-08"}, {HabitID: 1, Day: "2026-12-11"}},
 		Start:  "2026-12-07", From: "2026-12-07", To: "2026-12-13", Catalog: cat,
 	}
 	got := Resolve(in)
@@ -98,7 +98,7 @@ func TestSemanaComMetaBatidaDaUmaCartaNoDomingo(t *testing.T) {
 func TestSemanaComMetaPerdidaPerdeUmaCarta(t *testing.T) {
 	in := Input{
 		Habits: []core.Habit{habit(1, "2026-12-01", weekly(2)), habit(2, "2026-12-01", weekly(1))},
-		Checks: []core.Check{{1, "2026-12-08"}, {1, "2026-12-11"}},
+		Checks: []core.Check{{HabitID: 1, Day: "2026-12-08"}, {HabitID: 1, Day: "2026-12-11"}},
 		Start:  "2026-12-07", From: "2026-12-07", To: "2026-12-13",
 		Owned: map[string]int{"u": 1}, Catalog: oneEach(),
 	}
@@ -123,7 +123,7 @@ func TestTresRepetidasViramUmPacote(t *testing.T) {
 	cat := NewCatalog([]Card{{ID: "só", Tier: Common}}, nil)
 	in := Input{
 		Habits: []core.Habit{habit(1, "2026-12-01", daily)},
-		Checks: []core.Check{{1, "2026-12-08"}},
+		Checks: []core.Check{{HabitID: 1, Day: "2026-12-08"}},
 		Start:  "2026-12-01", From: "2026-12-08", To: "2026-12-08",
 		Owned: map[string]int{"só": 3}, Catalog: cat,
 	}
@@ -176,7 +176,7 @@ func TestFaixaSemCartaSaiDoSorteio(t *testing.T) {
 	cat := NewCatalog([]Card{{ID: "ultra", Tier: Ultra}}, nil)
 	in := Input{
 		Habits: []core.Habit{habit(1, "2026-12-01", daily)},
-		Checks: []core.Check{{1, "2026-12-08"}},
+		Checks: []core.Check{{HabitID: 1, Day: "2026-12-08"}},
 		Start:  "2026-12-01", From: "2026-12-08", To: "2026-12-08", Catalog: cat,
 	}
 	if got := Resolve(in); len(got) != 1 || got[0].Card != "ultra" {
