@@ -69,7 +69,8 @@ HABIT_IDLE_DB=./data/demo.db go run ./cmd/habit-idle demo   # banco novo com 20 
   Não use `rand` sem semente.
 - O andar é uma sequência de inimigos (`Encounter`): caminhada, luta
   segundo a segundo, queda. Os valores de combate da luta ficam em cache
-  (`fightFighters`) e todo evento zera esse cache.
+  (`fightFighters`); só evento aplicado zera esse cache (`apply` devolve
+  false para o ignorado), e o estado da luta mostra esses mesmos valores.
 - Números só em `balance.go`. Mudou: rode `balance` e atualize
   `docs/regras.md`.
 - Evento inválido (sem moedas, herói que não existe, desafio repetido no dia)

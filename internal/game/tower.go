@@ -113,7 +113,9 @@ func Play(in PlayInput) *State {
 		s.explore(cursor, st.at)
 		cursor = st.at
 		if st.event != nil {
-			s.apply(*st.event)
+			if s.apply(*st.event) {
+				s.Enc.fs = nil // esquadrão, pontos ou itens podem ter mudado
+			}
 		} else if s.Started {
 			s.chest(st.at, "day", s.Floor, seed("day", st.chest))
 		}
@@ -528,20 +530,22 @@ func (s *State) fight(t time.Time, bossFloor int) {
 	}
 }
 
-func (s *State) apply(e Event) {
-	s.Enc.fs = nil // esquadrão, pontos ou itens podem mudar
+// apply aplica uma escolha do jogador; false se ela foi ignorada (inválida).
+func (s *State) apply(e Event) bool {
 	switch e.Kind {
 	case "start":
-		if hi, ok := startHero(e); ok && !s.Started {
-			s.Started = true
-			s.addHero(hi, 1)
+		hi, ok := startHero(e)
+		if !ok || s.Started {
+			return false
 		}
+		s.Started = true
+		s.addHero(hi, 1)
 	case "recruit":
 		var d struct{ Hero string }
 		json.Unmarshal(e.Data, &d)
 		hi, ok := info(d.Hero)
 		if !ok || s.Recruits == 0 || s.Hero(d.Hero) != nil {
-			return
+			return false
 		}
 		level := s.Heroes[0].Level
 		for _, h := range s.Heroes {
@@ -554,23 +558,25 @@ func (s *State) apply(e Event) {
 		var d struct{ Heroes []string }
 		json.Unmarshal(e.Data, &d)
 		if len(d.Heroes) == 0 || len(d.Heroes) > SquadSize {
-			return
+			return false
 		}
 		seen := map[string]bool{}
 		for _, id := range d.Heroes {
 			if s.Hero(id) == nil || seen[id] {
-				return
+				return false
 			}
 			seen[id] = true
 		}
 		s.Squad = d.Heroes
 	case "challenge":
-		if s.Training && s.LastFight != s.in.Cal.DayOf(e.At) {
-			s.fight(e.At, s.Floor+1)
+		if !s.Training || s.LastFight == s.in.Cal.DayOf(e.At) {
+			return false
 		}
+		s.fight(e.At, s.Floor+1)
 	default:
-		s.applyItemEvent(e)
+		return s.applyItemEvent(e)
 	}
+	return true
 }
 
 // startHero: o herói de um evento start, se ele existe. Só o primeiro start
@@ -625,6 +631,9 @@ func (s *State) finish() {
 	s.CanFight = s.Training && s.LastFight != s.in.Cal.DayOf(s.in.Now)
 	if s.Started {
 		fs := s.fighters(s.in.Now)
+		if s.Enc.Phase == "fight" {
+			fs = s.fightFighters(s.in.Now) // a luta mantém os valores do começo
+		}
 		for i, h := range s.squad() {
 			s.Enc.MaxLife[h.ID] = fs[i].Life
 			if _, ok := s.Enc.Life[h.ID]; !ok {

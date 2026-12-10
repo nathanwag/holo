@@ -139,7 +139,7 @@ func (s *State) unequip(it *Item) {
 	it.Hero = ""
 }
 
-func (s *State) applyItemEvent(e Event) {
+func (s *State) applyItemEvent(e Event) bool {
 	var d struct {
 		Hero string
 		Stat string
@@ -152,18 +152,18 @@ func (s *State) applyItemEvent(e Event) {
 		h := s.Hero(d.Hero)
 		st, ok := ParseStat(d.Stat)
 		if h == nil || !ok {
-			return
+			return false
 		}
 		cost := BuyCost(h.Bought[st])
 		if s.Coins < cost {
-			return
+			return false
 		}
 		s.Coins -= cost
 		h.Bought[st]++
 	case "equip":
 		h, it := s.Hero(d.Hero), s.item(d.Item)
 		if h == nil || it == nil {
-			return
+			return false
 		}
 		s.unequip(it)
 		if old := s.item(h.Equip[it.Slot]); old != nil {
@@ -172,13 +172,15 @@ func (s *State) applyItemEvent(e Event) {
 		h.Equip[it.Slot] = it.ID
 		it.Hero = h.ID
 	case "unequip":
-		if it := s.item(d.Item); it != nil {
-			s.unequip(it)
+		it := s.item(d.Item)
+		if it == nil {
+			return false
 		}
+		s.unequip(it)
 	case "sell":
 		it := s.item(d.Item)
 		if it == nil {
-			return
+			return false
 		}
 		s.unequip(it)
 		s.Coins += sellValue(it)
@@ -186,10 +188,13 @@ func (s *State) applyItemEvent(e Event) {
 	case "refine":
 		a, b := s.item(d.Item), s.item(d.With)
 		if a == nil || b == nil || a == b || a.Name != b.Name || a.Rarity != b.Rarity || a.Refine >= RefineMax {
-			return
+			return false
 		}
 		s.unequip(b)
 		a.Refine++
 		s.dropItem(b.ID)
+	default:
+		return false
 	}
+	return true
 }

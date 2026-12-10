@@ -100,3 +100,37 @@ func TestNaLutaOEstadoTrazOGolpeDeCadaHeroiEORevide(t *testing.T) {
 		t.Fatalf("caminhando não tem golpe: %+v", walking.Enc)
 	}
 }
+
+func TestEventoIgnoradoNaoMudaOsValoresDaLutaEmAndamento(t *testing.T) {
+	// A luta começa às 09:05 sem cansaço; 30 s depois o cansaço sobe.
+	fight := at("2026-11-19 09:05")
+	in := PlayInput{
+		Cal: cal, Events: startWith("oren"),
+		Segments: explore("2026-11-19 09:00", 6*time.Minute),
+		Fatigue:  []FatigueChange{{At: fight.Add(30 * time.Second), Pct: 30}},
+		Now:      fight.Add(time.Minute),
+	}
+	invalid := ev("2026-11-19 09:05", "squad", map[string]any{"heroes": []string{"ninguem"}})
+	invalid.At = fight.Add(45 * time.Second)
+	in.Events = append(in.Events, invalid)
+	st := Play(in)
+	if st.Enc.Phase != "fight" || st.Enc.Blows["oren"].Dmg != 40 {
+		t.Fatalf("fase %s, golpe %+v", st.Enc.Phase, st.Enc.Blows["oren"])
+	}
+}
+
+func TestVidaMaximaNaLutaEADoComecoDaLuta(t *testing.T) {
+	fight := at("2026-11-19 09:05")
+	in := PlayInput{
+		Cal: cal, Events: startWith("oren"),
+		Segments: explore("2026-11-19 09:00", 6*time.Minute),
+		Fatigue:  []FatigueChange{{At: fight.Add(30 * time.Second), Pct: 30}},
+		Now:      fight.Add(20 * time.Second),
+	}
+	before := Play(in).Enc.MaxLife["oren"]
+	in.Now = fight.Add(time.Minute)
+	st := Play(in)
+	if st.Enc.Phase != "fight" || st.Enc.MaxLife["oren"] != before || st.Enc.Life["oren"] > before {
+		t.Fatalf("fase %s, vida %v/%v, quer máx %v", st.Enc.Phase, st.Enc.Life["oren"], st.Enc.MaxLife["oren"], before)
+	}
+}
