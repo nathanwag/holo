@@ -15,8 +15,12 @@ Decidido até agora (10/12/2026):
 - Metáfora: cartas estilo TCG, com cartas de Pokémon de verdade (o usuário prefere
   a criar criaturas próprias). Fonte de dados/imagens em pesquisa (pokemontcg.io,
   TCGdex, dumps no GitHub). App é pessoal e privado: não publicar com essas imagens.
-- Dia completo (todos os hábitos diários) dá pacote diário; marcos de sequência
-  (7, 30, 100 dias) dão pacote especial com raridade garantida.
+- Dia completo (todos os hábitos diários) dá um pacote. Todo pacote é 1 carta
+  totalmente aleatória (sem raridade garantida). Marcos de sequência: em aberto.
+- Falhar: perde uma carta aleatória da coleção (o usuário quer que demore para
+  completar) e a sequência zera.
+- Repetidas: 3 repetidas viram um pacote novo.
+- Histórico antigo não dá cartas: a coleção começa vazia quando a versão nova entrar.
 - Hábitos semanais não entram no dia: contam na meta da semana, que dá um pacote
   diferente do diário.
 - O jogo de torre sai inteiro: motor, telas e tabela de eventos (o git guarda).
