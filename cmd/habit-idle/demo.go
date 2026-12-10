@@ -37,7 +37,7 @@ func demo(d *sql.DB, now time.Time) error {
 		}
 		hs = append(hs, core.Habit{ID: id, Effort: h.effort, Versions: []core.Version{{From: first, Schedule: h.s}}})
 	}
-	if err := db.AddEvent(d, db.Event{At: cal.Start(first).Add(time.Hour), Kind: "start", Data: `{"hero":"kael"}`}); err != nil {
+	if err := db.AddEvent(d, core.Event{At: cal.Start(first).Add(time.Hour), Kind: "start", Data: []byte(`{"hero":"kael"}`)}); err != nil {
 		return err
 	}
 	r := rand.New(rand.NewPCG(7, 7))

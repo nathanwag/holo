@@ -6,48 +6,20 @@ import (
 	"slices"
 	"time"
 
+	"habit-idle/internal/core"
 	"habit-idle/internal/db"
 	"habit-idle/internal/game"
 )
 
 var eventKinds = []string{"start", "recruit", "squad", "challenge", "buy", "equip", "unequip", "sell", "refine"}
 
-// compute recalcula fôlego e jogo a partir do banco.
-func (s *srv) compute(set map[string]string) (game.Snapshot, error) {
-	cal, err := calendarOf(set)
-	if err != nil {
-		return game.Snapshot{}, err
-	}
-	habits, err := db.Habits(s.DB)
-	if err != nil {
-		return game.Snapshot{}, err
-	}
-	log, err := db.CheckLog(s.DB)
-	if err != nil {
-		return game.Snapshot{}, err
-	}
-	evs, err := db.Events(s.DB)
-	if err != nil {
-		return game.Snapshot{}, err
-	}
-	events := make([]game.Event, 0, len(evs))
-	for _, e := range evs {
-		events = append(events, game.Event{ID: e.ID, At: e.At, Kind: e.Kind, Data: json.RawMessage(e.Data)})
-	}
-	return game.Run(game.Record{Cal: cal, Habits: habits, Touches: log, Events: events}, s.Now()), nil
-}
-
 func (s *srv) state(w http.ResponseWriter, r *http.Request) {
-	set, err := s.settings()
+	l, err := s.read()
 	if err != nil {
 		fail(w, err)
 		return
 	}
-	snap, err := s.compute(set)
-	if err != nil {
-		fail(w, err)
-		return
-	}
+	snap := game.Run(game.Record{Cal: l.cal, Habits: l.Habits, Touches: l.Touches, Events: l.Events}, s.Now())
 	f := snap.Folego
 	var until any
 	if !f.Until.IsZero() {
@@ -61,7 +33,7 @@ func (s *srv) state(w http.ResponseWriter, r *http.Request) {
 		},
 		"game":     snap.Game,
 		"catalog":  game.Catalog,
-		"lastSeen": set["lastSeen"],
+		"lastSeen": l.set["lastSeen"],
 	})
 }
 
@@ -81,7 +53,7 @@ func (s *srv) postEvent(w http.ResponseWriter, r *http.Request) {
 	if len(b.Data) == 0 {
 		b.Data = json.RawMessage("{}")
 	}
-	if err := db.AddEvent(s.DB, db.Event{At: s.Now(), Kind: b.Kind, Data: string(b.Data)}); err != nil {
+	if err := db.AddEvent(s.DB, core.Event{At: s.Now(), Kind: b.Kind, Data: b.Data}); err != nil {
 		fail(w, err)
 		return
 	}

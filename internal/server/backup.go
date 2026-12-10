@@ -4,7 +4,6 @@ import (
 	"database/sql"
 	"encoding/json"
 	"net/http"
-	"time"
 
 	"habit-idle/internal/core"
 	"habit-idle/internal/db"
@@ -12,48 +11,23 @@ import (
 
 const backupApp = "habit-idle"
 
-type backupEvent struct {
-	At   time.Time       `json:"at"`
-	Kind string          `json:"kind"`
-	Data json.RawMessage `json:"data"`
-}
-
 type backup struct {
 	App      string            `json:"app"`
 	Version  int               `json:"version"`
 	Settings map[string]string `json:"settings"`
 	Habits   []core.Habit      `json:"habits"`
-	Checks   []core.Touch     `json:"checks"`
-	Events   []backupEvent     `json:"events"`
+	Checks   []core.Touch      `json:"checks"`
+	Events   []core.Event      `json:"events"`
 }
 
 // Export monta o backup completo (o mesmo do GET /api/backup).
 func Export(d *sql.DB) (any, error) {
-	b := backup{App: backupApp, Version: 1, Checks: []core.Touch{}, Events: []backupEvent{}}
-	var err error
-	if b.Settings, err = db.Settings(d); err != nil {
-		return nil, err
-	}
-	delete(b.Settings, "lastSeen")
-	if b.Habits, err = db.Habits(d); err != nil {
-		return nil, err
-	}
-	if b.Habits == nil {
-		b.Habits = []core.Habit{}
-	}
-	log, err := db.CheckLog(d)
+	a, err := db.ReadAll(d)
 	if err != nil {
 		return nil, err
 	}
-	b.Checks = append(b.Checks, log...)
-	evs, err := db.Events(d)
-	if err != nil {
-		return nil, err
-	}
-	for _, e := range evs {
-		b.Events = append(b.Events, backupEvent{e.At, e.Kind, json.RawMessage(e.Data)})
-	}
-	return b, nil
+	delete(a.Settings, "lastSeen")
+	return backup{App: backupApp, Version: 1, Settings: a.Settings, Habits: a.Habits, Checks: a.Touches, Events: a.Events}, nil
 }
 
 func (s *srv) exportBackup(w http.ResponseWriter, r *http.Request) {
@@ -78,38 +52,7 @@ func (s *srv) importBackup(w http.ResponseWriter, r *http.Request) {
 		badRequest(w, "ajustes do backup inválidos: "+err.Error())
 		return
 	}
-	err := db.InTx(s.DB, func(tx *sql.Tx) error {
-		for _, t := range []string{"check_log", "habit_version", "habit", "event", "setting"} {
-			if _, err := tx.Exec("DELETE FROM " + t); err != nil {
-				return err
-			}
-		}
-		for k, v := range b.Settings {
-			if err := db.SetSetting(tx, k, v); err != nil {
-				return err
-			}
-		}
-		for _, h := range b.Habits {
-			if _, err := tx.Exec("INSERT INTO habit(id, name, effort, created_day, ord) VALUES(?, ?, ?, ?, ?)", h.ID, h.Name, h.Effort, h.CreatedDay, h.Order); err != nil {
-				return err
-			}
-			if _, err := db.SaveHabit(tx, h); err != nil {
-				return err
-			}
-		}
-		for _, c := range b.Checks {
-			if err := db.AddCheck(tx, c); err != nil {
-				return err
-			}
-		}
-		for _, e := range b.Events {
-			if err := db.AddEvent(tx, db.Event{At: e.At, Kind: e.Kind, Data: string(e.Data)}); err != nil {
-				return err
-			}
-		}
-		return nil
-	})
-	if err != nil {
+	if err := db.ReplaceAll(s.DB, db.All{Settings: b.Settings, Habits: b.Habits, Touches: b.Checks, Events: b.Events}); err != nil {
 		badRequest(w, "não deu para importar: "+err.Error())
 		return
 	}

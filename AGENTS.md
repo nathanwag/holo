@@ -23,7 +23,9 @@ Um binário Go, sem CGO, que roda na servidor (ver a skill
   `HABIT_IDLE_DB` padrão `./data/habit-idle.db`).
 - `internal/db`: SQLite (`modernc.org/sqlite`) com migrations embutidas em
   `migrations/*.sql`, aplicadas em ordem no `Open`. Migration aplicada não se
-  edita: crie a próxima.
+  edita: crie a próxima. `ReadAll`/`ReplaceAll` leem e trocam tudo
+  numa transação (recálculo e backup): tabela nova com dado do usuário entra
+  no `ReplaceAll`.
 - `internal/server`: HTTP (`/api/*`) e os arquivos de `web/`.
 - `web/`: telas em JS puro, sem build, embutidas no binário (`web/embed.go`).
 

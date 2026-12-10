@@ -11,13 +11,7 @@ import (
 	"habit-idle/internal/core"
 )
 
-// Event: uma escolha do jogador, gravada com a hora.
-type Event struct {
-	ID   int             `json:"id"`
-	At   time.Time       `json:"at"`
-	Kind string          `json:"kind"`
-	Data json.RawMessage `json:"data"`
-}
+type Event = core.Event
 
 type PlayInput struct {
 	Cal      core.Calendar

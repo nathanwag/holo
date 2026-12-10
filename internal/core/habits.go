@@ -1,6 +1,7 @@
 package core
 
 import (
+	"encoding/json"
 	"slices"
 	"sort"
 	"time"
@@ -48,6 +49,15 @@ type Touch struct {
 	Day     Day       `json:"day"`
 	At      time.Time `json:"at"`
 	Done    bool      `json:"done"`
+}
+
+// Event: uma escolha do jogador no jogo, gravada com a hora. O ID só ordena
+// no banco; fica fora do backup.
+type Event struct {
+	ID   int             `json:"-"`
+	At   time.Time       `json:"at"`
+	Kind string          `json:"kind"`
+	Data json.RawMessage `json:"data"`
 }
 
 // Checks: o estado atual de cada hábito e dia (o último toque), na ordem do

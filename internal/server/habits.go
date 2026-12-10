@@ -33,6 +33,24 @@ func withDefaults(got map[string]string) map[string]string {
 	return out
 }
 
+// loaded: tudo o que está gravado, com os ajustes já com os padrões.
+type loaded struct {
+	db.All
+	set map[string]string
+	cal core.Calendar
+}
+
+// read lê o banco inteiro de uma vez (é pouco: um usuário só).
+func (s *srv) read() (loaded, error) {
+	a, err := db.ReadAll(s.DB)
+	if err != nil {
+		return loaded{}, err
+	}
+	l := loaded{All: a, set: withDefaults(a.Settings)}
+	l.cal, err = calendarOf(l.set)
+	return l, err
+}
+
 func (s *srv) calendar() (core.Calendar, error) {
 	set, err := s.settings()
 	if err != nil {
@@ -92,23 +110,13 @@ func (s *srv) putSettings(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *srv) today(w http.ResponseWriter, r *http.Request) {
-	cal, err := s.calendar()
+	l, err := s.read()
 	if err != nil {
 		fail(w, err)
 		return
 	}
-	habits, err := db.Habits(s.DB)
-	if err != nil {
-		fail(w, err)
-		return
-	}
-	log, err := db.CheckLog(s.DB)
-	if err != nil {
-		fail(w, err)
-		return
-	}
-	day := cal.DayOf(s.Now())
-	writeJSON(w, http.StatusOK, map[string]any{"day": day, "items": core.TodayList(habits, core.Checks(log), day)})
+	day := l.cal.DayOf(s.Now())
+	writeJSON(w, http.StatusOK, map[string]any{"day": day, "items": core.TodayList(l.Habits, core.Checks(l.Touches), day)})
 }
 
 type habitBody struct {
@@ -234,30 +242,20 @@ func (s *srv) deleteHabit(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *srv) listHabits(w http.ResponseWriter, r *http.Request) {
-	cal, err := s.calendar()
+	l, err := s.read()
 	if err != nil {
 		fail(w, err)
 		return
 	}
-	habits, err := db.Habits(s.DB)
-	if err != nil {
-		fail(w, err)
-		return
-	}
-	log, err := db.CheckLog(s.DB)
-	if err != nil {
-		fail(w, err)
-		return
-	}
-	checks := core.Checks(log)
-	today := cal.DayOf(s.Now())
+	checks := core.Checks(l.Touches)
+	today := l.cal.DayOf(s.Now())
 	type row struct {
 		core.Habit
 		Current core.Version `json:"current"`
 		Streak  int          `json:"streak"`
 	}
 	out := []row{}
-	for _, h := range habits {
+	for _, h := range l.Habits {
 		out = append(out, row{h, h.Current(), core.HabitStats(h, checks, today, 1).Streak})
 	}
 	writeJSON(w, http.StatusOK, out)
@@ -268,20 +266,15 @@ func (s *srv) habitDetail(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	cal, err := s.calendar()
+	l, err := s.read()
 	if err != nil {
 		fail(w, err)
 		return
 	}
-	log, err := db.CheckLog(s.DB)
-	if err != nil {
-		fail(w, err)
-		return
-	}
-	today := cal.DayOf(s.Now())
+	today := l.cal.DayOf(s.Now())
 	writeJSON(w, http.StatusOK, map[string]any{
 		"habit": h, "current": h.Current(), "today": today,
-		"stats": core.HabitStats(h, core.Checks(log), today, 12),
+		"stats": core.HabitStats(h, core.Checks(l.Touches), today, 12),
 	})
 }
 

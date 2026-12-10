@@ -129,32 +129,26 @@ func CheckLog(q Querier) ([]core.Touch, error) {
 	return out, rows.Err()
 }
 
-type Event struct {
-	ID   int
-	At   time.Time
-	Kind string
-	Data string
-}
-
-func AddEvent(q Querier, e Event) error {
-	_, err := q.Exec("INSERT INTO event(at, kind, data) VALUES(?, ?, ?)", e.At.UTC().Format(time.RFC3339Nano), e.Kind, e.Data)
+func AddEvent(q Querier, e core.Event) error {
+	_, err := q.Exec("INSERT INTO event(at, kind, data) VALUES(?, ?, ?)", e.At.UTC().Format(time.RFC3339Nano), e.Kind, string(e.Data))
 	return err
 }
 
-func Events(q Querier) ([]Event, error) {
+func Events(q Querier) ([]core.Event, error) {
 	rows, err := q.Query("SELECT id, at, kind, data FROM event ORDER BY id")
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
-	var out []Event
+	var out []core.Event
 	for rows.Next() {
-		var e Event
-		var at string
-		if err := rows.Scan(&e.ID, &at, &e.Kind, &e.Data); err != nil {
+		var e core.Event
+		var at, data string
+		if err := rows.Scan(&e.ID, &at, &e.Kind, &data); err != nil {
 			return nil, err
 		}
 		e.At, _ = time.Parse(time.RFC3339Nano, at)
+		e.Data = json.RawMessage(data)
 		out = append(out, e)
 	}
 	return out, rows.Err()
