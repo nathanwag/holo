@@ -7,13 +7,7 @@ import (
 	"habit-idle/internal/core"
 )
 
-// Touch: um marcar (Done) ou desmarcar, na hora em que aconteceu.
-type Touch struct {
-	HabitID int
-	Day     core.Day
-	At      time.Time
-	Done    bool
-}
+type Touch = core.Touch
 
 type FolegoInput struct {
 	Cal     core.Calendar

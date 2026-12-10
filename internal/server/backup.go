@@ -12,13 +12,6 @@ import (
 
 const backupApp = "habit-idle"
 
-type backupCheck struct {
-	HabitID int       `json:"habitId"`
-	Day     core.Day  `json:"day"`
-	At      time.Time `json:"at"`
-	Done    bool      `json:"done"`
-}
-
 type backupEvent struct {
 	At   time.Time       `json:"at"`
 	Kind string          `json:"kind"`
@@ -30,13 +23,13 @@ type backup struct {
 	Version  int               `json:"version"`
 	Settings map[string]string `json:"settings"`
 	Habits   []core.Habit      `json:"habits"`
-	Checks   []backupCheck     `json:"checks"`
+	Checks   []core.Touch     `json:"checks"`
 	Events   []backupEvent     `json:"events"`
 }
 
 // Export monta o backup completo (o mesmo do GET /api/backup).
 func Export(d *sql.DB) (any, error) {
-	b := backup{App: backupApp, Version: 1, Checks: []backupCheck{}, Events: []backupEvent{}}
+	b := backup{App: backupApp, Version: 1, Checks: []core.Touch{}, Events: []backupEvent{}}
 	var err error
 	if b.Settings, err = db.Settings(d); err != nil {
 		return nil, err
@@ -52,9 +45,7 @@ func Export(d *sql.DB) (any, error) {
 	if err != nil {
 		return nil, err
 	}
-	for _, e := range log {
-		b.Checks = append(b.Checks, backupCheck{e.HabitID, e.Day, e.At, e.Done})
-	}
+	b.Checks = append(b.Checks, log...)
 	evs, err := db.Events(d)
 	if err != nil {
 		return nil, err
@@ -102,7 +93,7 @@ func (s *srv) importBackup(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 		for _, c := range b.Checks {
-			if err := db.AddCheck(tx, db.LogEntry{HabitID: c.HabitID, Day: c.Day, At: c.At, Done: c.Done}); err != nil {
+			if err := db.AddCheck(tx, c); err != nil {
 				return err
 			}
 		}

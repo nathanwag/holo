@@ -3,6 +3,7 @@ package core
 import (
 	"slices"
 	"sort"
+	"time"
 )
 
 type Kind string
@@ -38,6 +39,40 @@ type Habit struct {
 	CreatedDay Day       `json:"createdDay"`
 	Order      int       `json:"order"`
 	Versions   []Version `json:"versions"`
+}
+
+// Touch: um marcar (Done) ou desmarcar, na hora em que aconteceu. O check_log
+// é uma sequência deles; o estado de um hábito num dia é o último toque.
+type Touch struct {
+	HabitID int       `json:"habitId"`
+	Day     Day       `json:"day"`
+	At      time.Time `json:"at"`
+	Done    bool      `json:"done"`
+}
+
+// Checks: o estado atual de cada hábito e dia (o último toque), na ordem do
+// primeiro toque.
+func Checks(log []Touch) []Check {
+	type key struct {
+		id  int
+		day Day
+	}
+	last := map[key]bool{}
+	var order []key
+	for _, e := range log {
+		k := key{e.HabitID, e.Day}
+		if _, seen := last[k]; !seen {
+			order = append(order, k)
+		}
+		last[k] = e.Done
+	}
+	out := []Check{}
+	for _, k := range order {
+		if last[k] {
+			out = append(out, Check{HabitID: k.id, Day: k.day})
+		}
+	}
+	return out
 }
 
 // Check: o hábito está marcado naquele dia.

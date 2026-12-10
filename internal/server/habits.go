@@ -100,7 +100,7 @@ func (s *srv) today(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	day := cal.DayOf(s.Now())
-	writeJSON(w, http.StatusOK, map[string]any{"day": day, "items": core.TodayList(habits, db.Checks(log), day)})
+	writeJSON(w, http.StatusOK, map[string]any{"day": day, "items": core.TodayList(habits, core.Checks(log), day)})
 }
 
 type habitBody struct {
@@ -241,7 +241,7 @@ func (s *srv) listHabits(w http.ResponseWriter, r *http.Request) {
 		fail(w, err)
 		return
 	}
-	checks := db.Checks(log)
+	checks := core.Checks(log)
 	today := cal.DayOf(s.Now())
 	type row struct {
 		core.Habit
@@ -273,7 +273,7 @@ func (s *srv) habitDetail(w http.ResponseWriter, r *http.Request) {
 	today := cal.DayOf(s.Now())
 	writeJSON(w, http.StatusOK, map[string]any{
 		"habit": h, "current": h.Current(), "today": today,
-		"stats": core.HabitStats(h, db.Checks(log), today, 12),
+		"stats": core.HabitStats(h, core.Checks(log), today, 12),
 	})
 }
 
@@ -313,7 +313,7 @@ func (s *srv) putCheck(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "hábito não encontrado", http.StatusNotFound)
 		return
 	}
-	if err := db.AddCheck(s.DB, db.LogEntry{HabitID: b.HabitID, Day: b.Day, At: s.Now(), Done: b.Done}); err != nil {
+	if err := db.AddCheck(s.DB, core.Touch{HabitID: b.HabitID, Day: b.Day, At: s.Now(), Done: b.Done}); err != nil {
 		fail(w, err)
 		return
 	}

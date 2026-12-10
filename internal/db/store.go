@@ -105,28 +105,20 @@ func DeleteHabit(q Querier, id int) error {
 	return err
 }
 
-// LogEntry é um toque de marcar (Done) ou desmarcar, na ordem em que aconteceu.
-type LogEntry struct {
-	HabitID int
-	Day     core.Day
-	At      time.Time
-	Done    bool
-}
-
-func AddCheck(q Querier, e LogEntry) error {
+func AddCheck(q Querier, e core.Touch) error {
 	_, err := q.Exec("INSERT INTO check_log(habit_id, day, at, done) VALUES(?, ?, ?, ?)", e.HabitID, e.Day, e.At.UTC().Format(time.RFC3339Nano), e.Done)
 	return err
 }
 
-func CheckLog(q Querier) ([]LogEntry, error) {
+func CheckLog(q Querier) ([]core.Touch, error) {
 	rows, err := q.Query("SELECT habit_id, day, at, done FROM check_log ORDER BY id")
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
-	var out []LogEntry
+	var out []core.Touch
 	for rows.Next() {
-		var e LogEntry
+		var e core.Touch
 		var at string
 		if err := rows.Scan(&e.HabitID, &e.Day, &at, &e.Done); err != nil {
 			return nil, err
@@ -135,30 +127,6 @@ func CheckLog(q Querier) ([]LogEntry, error) {
 		out = append(out, e)
 	}
 	return out, rows.Err()
-}
-
-// Checks: o estado atual de cada hábito e dia (a última linha do registro).
-func Checks(log []LogEntry) []core.Check {
-	type key struct {
-		id  int
-		day core.Day
-	}
-	last := map[key]bool{}
-	var order []key
-	for _, e := range log {
-		k := key{e.HabitID, e.Day}
-		if _, seen := last[k]; !seen {
-			order = append(order, k)
-		}
-		last[k] = e.Done
-	}
-	out := []core.Check{}
-	for _, k := range order {
-		if last[k] {
-			out = append(out, core.Check{HabitID: k.id, Day: k.day})
-		}
-	}
-	return out
 }
 
 type Event struct {

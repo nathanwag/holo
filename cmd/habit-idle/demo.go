@@ -51,7 +51,7 @@ func demo(d *sql.DB, now time.Time) error {
 			if at.After(now) {
 				continue
 			}
-			if err := db.AddCheck(d, db.LogEntry{HabitID: h.ID, Day: day, At: at, Done: true}); err != nil {
+			if err := db.AddCheck(d, core.Touch{HabitID: h.ID, Day: day, At: at, Done: true}); err != nil {
 				return err
 			}
 		}

@@ -48,14 +48,10 @@ func (s *srv) compute() (snapshot, error) {
 		}
 		events = append(events, game.Event{ID: e.ID, At: e.At, Kind: e.Kind, Data: json.RawMessage(e.Data)})
 	}
-	touches := make([]game.Touch, 0, len(log))
-	for _, e := range log {
-		touches = append(touches, game.Touch{HabitID: e.HabitID, Day: e.Day, At: e.At, Done: e.Done})
-	}
-	f := game.Folego(game.FolegoInput{Cal: cal, Habits: habits, Touches: touches, Start: start, Now: now})
+	f := game.Folego(game.FolegoInput{Cal: cal, Habits: habits, Touches: log, Start: start, Now: now})
 	st := game.Play(game.PlayInput{Cal: cal, Events: events, Segments: f.Segments, Fatigue: f.Fatigue, Complete: f.Complete, Now: now})
 	day := cal.DayOf(now)
-	return snapshot{day: day, items: core.TodayList(habits, db.Checks(log), day), folego: f, game: st}, nil
+	return snapshot{day: day, items: core.TodayList(habits, core.Checks(log), day), folego: f, game: st}, nil
 }
 
 func (s *srv) state(w http.ResponseWriter, r *http.Request) {
