@@ -64,3 +64,19 @@ func TestBackupSemHabitosExportaListasVaziasNaoNull(t *testing.T) {
 		}
 	}
 }
+
+func TestBackupComFusoInvalidoNaoEntraEOAppContinuaDePe(t *testing.T) {
+	a := newApp(t, "2026-11-19 08:00")
+	a.do("POST", "/api/habits", map[string]any{"name": "Ler", "effort": 180, "schedule": map[string]any{"kind": "daily"}}, nil)
+	var backup map[string]any
+	a.do("GET", "/api/backup", nil, &backup)
+	for _, set := range []map[string]any{{"tz": "Lua/Base"}, {"dayStart": "25:99"}} {
+		backup["settings"] = set
+		if code := a.do("PUT", "/api/backup", backup, nil); code != 400 {
+			t.Fatalf("%v: import = %d", set, code)
+		}
+		if code := a.do("GET", "/api/state", nil, nil); code != 200 {
+			t.Fatalf("%v: state = %d", set, code)
+		}
+	}
+}

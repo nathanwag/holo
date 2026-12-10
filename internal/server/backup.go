@@ -73,6 +73,11 @@ func (s *srv) importBackup(w http.ResponseWriter, r *http.Request) {
 		badRequest(w, "arquivo de backup inválido")
 		return
 	}
+	// Ajuste inválido derrubaria todas as rotas depois de importado.
+	if _, err := calendarOf(withDefaults(b.Settings)); err != nil {
+		badRequest(w, "ajustes do backup inválidos: "+err.Error())
+		return
+	}
 	err := db.InTx(s.DB, func(tx *sql.Tx) error {
 		for _, t := range []string{"check_log", "habit_version", "habit", "event", "setting"} {
 			if _, err := tx.Exec("DELETE FROM " + t); err != nil {

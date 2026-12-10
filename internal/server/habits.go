@@ -19,6 +19,10 @@ func (s *srv) settings() (map[string]string, error) {
 	if err != nil {
 		return nil, err
 	}
+	return withDefaults(got), nil
+}
+
+func withDefaults(got map[string]string) map[string]string {
 	out := map[string]string{}
 	for k, v := range defaults {
 		out[k] = v
@@ -26,7 +30,7 @@ func (s *srv) settings() (map[string]string, error) {
 	for k, v := range got {
 		out[k] = v
 	}
-	return out, nil
+	return out
 }
 
 func (s *srv) calendar() (core.Calendar, error) {
