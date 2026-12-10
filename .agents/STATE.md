@@ -20,8 +20,14 @@ Decidido até agora (10/12/2026):
   dá 1 carta com chance maior de rara. Sem marcos de sequência.
 - Coleção: todos os sets e cartas do TCGdex (dados MIT; imagens com copyright,
   app só privado). Cartas em pt-BR quando houver, senão inglês.
-- Falhar: perde uma carta aleatória da coleção (o usuário quer que demore para
-  completar) e a sequência zera.
+- Falhar (dia incompleto ou meta semanal não batida): perde uma carta da coleção,
+  sorteio sem pesos (o usuário quer que demore) e a sequência zera.
+- Ganho e perda são resolvidos na virada (do dia / da semana) e aparecem juntos
+  quando o usuário abre o app.
+- Progresso: Pokédex (espécies com alguma carta, de 1025) como meta principal e
+  álbum por set para folhear.
+- Imagens: só o catálogo JSON fica no app; a imagem de uma carta é baixada do
+  TCGdex quando ela é ganha e guardada no servidor.
 - Repetidas: 3 repetidas viram um pacote novo.
 - Histórico antigo não dá cartas: a coleção começa vazia quando a versão nova entrar.
 - Hábitos semanais não entram no dia: contam na meta da semana, que dá um pacote
