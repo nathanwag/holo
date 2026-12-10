@@ -15,8 +15,11 @@ Decidido até agora (10/12/2026):
 - Metáfora: cartas estilo TCG, com cartas de Pokémon de verdade (o usuário prefere
   a criar criaturas próprias). Fonte de dados/imagens em pesquisa (pokemontcg.io,
   TCGdex, dumps no GitHub). App é pessoal e privado: não publicar com essas imagens.
-- Dia completo (todos os hábitos diários) dá um pacote. Todo pacote é 1 carta
-  totalmente aleatória (sem raridade garantida). Marcos de sequência: em aberto.
+- Dia completo (todos os hábitos diários) dá um pacote de 1 carta aleatória,
+  com peso por raridade (comum sai muito). Semana completa (semanais na meta)
+  dá 1 carta com chance maior de rara. Sem marcos de sequência.
+- Coleção: todos os sets e cartas do TCGdex (dados MIT; imagens com copyright,
+  app só privado). Cartas em pt-BR quando houver, senão inglês.
 - Falhar: perde uma carta aleatória da coleção (o usuário quer que demore para
   completar) e a sequência zera.
 - Repetidas: 3 repetidas viram um pacote novo.
