@@ -6,9 +6,7 @@ export async function view(ctx) {
   const s = await api.get('state');
   const g = s.game;
   const free = s.catalog.filter((c) => !g.heroes.some((h) => h.id === c.id));
-  // Cada chefe de 10 em 10 libera um herói; o primeiro veio de graça.
-  const opened = g.heroes.length + g.recruits;
-  const locked = Array.from({ length: s.catalog.length - opened }, (_, i) => 10 * (opened + i));
+  const locked = g.lockedAt;
   const card = (h) => {
     const spec = statOf(h.spec);
     return html`<div class="card" style="display:flex;gap:12px;align-items:center;padding:10px 12px 10px 10px;${h.inSquad ? 'border-color:var(--accent)' : ''}">
@@ -41,7 +39,7 @@ export async function view(ctx) {
         const id = el.dataset.id;
         const squad = g.squad.includes(id) ? g.squad.filter((x) => x !== id) : [...g.squad, id];
         if (!squad.length) return toast('O esquadrão precisa de pelo menos um herói');
-        if (squad.length > 3) return toast('O esquadrão tem 3 vagas');
+        if (squad.length > s.rules.squadSize) return toast(`O esquadrão tem ${s.rules.squadSize} vagas`);
         await api.post('events', { kind: 'squad', data: { heroes: squad } });
         ctx.refresh();
       },

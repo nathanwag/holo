@@ -53,7 +53,7 @@ export async function view(ctx) {
         ${deaths.length ? row('var(--bad)', `O esquadrão caiu ${deaths.length === 1 ? 'uma vez' : `${deaths.length} vezes`}`,
           `no andar ${deaths.at(-1).floor}: voltou ao primeiro inimigo, sem perder o que ganhou`) : ''}
         ${items.map((it) => row(RCOLOR[it.rarity], it.name, `${RARITY[it.rarity]} · ${itemDesc(it)}`))}
-        ${levels.map((l) => row('var(--good)', `${g.heroes.find((h) => h.id === l.hero)?.name} subiu para o nível ${l.floor}`, 'XP da torre'))}
+        ${levels.map((l) => row('var(--good)', `${g.heroes.find((h) => h.id === l.hero)?.name} subiu para o nível ${l.level}`, 'XP da torre'))}
       </div>` : ''}
       <div class="card" style="padding:12px;border-style:dashed;border-color:var(--line2);display:flex;gap:12px;align-items:center">
         <div style="flex:1"><div class="pf" style="font-size:15px">${s.folego.exploring ? 'Ainda explorando' : 'Volte a explorar'}</div>

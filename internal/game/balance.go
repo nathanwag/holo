@@ -74,3 +74,13 @@ const (
 	BuyBase         = 50.0
 	BuyGrowth       = 1.15
 )
+
+// Rules: os números que as telas mostram ao jogador (vão no /api/state), para
+// o JS não copiar o balance.
+var Rules = map[string]any{
+	"squadSize":   SquadSize,
+	"refineMax":   RefineMax,
+	"bossMaxSecs": BossMaxSecs,
+	"floorCoins":  FloorCoins,
+	"floorCoinsN": FloorCoinsN,
+}

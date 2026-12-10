@@ -5,7 +5,6 @@ import { coin, num } from '../game.js';
 export async function view(ctx) {
   const s = await api.get('state');
   const g = s.game;
-  const k = g.nextBoss / 10;
   const last = g.log.filter((e) => e.kind === 'boss' && e.floor === g.nextBoss).at(-1);
   const ratio = Math.min(1, g.power / g.recommended);
   const gap = g.recommended - g.power;
@@ -19,7 +18,7 @@ export async function view(ctx) {
       <div class="boss" style="position:relative;z-index:1"></div></div>
     <div class="content pad stack" style="padding-top:14px">
       <div><div class="pf" style="font-size:28px;line-height:1">Zumbi colosso</div>
-        <div class="small muted" style="margin-top:4px">Bate sempre no primeiro herói do esquadrão. A luta dura até 2 minutos.</div></div>
+        <div class="small muted" style="margin-top:4px">Bate sempre no primeiro herói do esquadrão. A luta dura até ${s.rules.bossMaxSecs / 60} minutos.</div></div>
       <div class="card" style="padding:12px">
         <div style="display:flex;justify-content:space-between"><span class="label">SEU PODER</span><span class="label">RECOMENDADO</span></div>
         <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="pf" style="font-size:24px">${num(g.power)}</span><span class="pf" style="font-size:24px;color:var(--bad)">${num(g.recommended)}</span></div>
@@ -27,9 +26,9 @@ export async function view(ctx) {
         <div class="small" style="margin-top:8px;color:${gap > 0 ? 'var(--warn)' : 'var(--good)'}">${gap > 0 ? `Luta arriscada: faltam ${num(gap)} de poder.` : 'Você está acima do recomendado.'}</div>
       </div>
       <div class="card" style="padding:2px 12px">
-        <div class="row" style="padding:0"><span class="muted" style="flex:1">Recompensa</span><span class="pf">${num(250 * k)} ${coin}</span></div>
+        <div class="row" style="padding:0"><span class="muted" style="flex:1">Recompensa</span><span class="pf">${num(g.bossCoins)} ${coin}</span></div>
         <div class="row" style="padding:0"><span class="muted" style="flex:1">Baú</span><span class="r2">épico ou lendário</span></div>
-        ${g.nextBoss <= 40 ? html`<div class="row" style="padding:0"><span class="muted" style="flex:1">Libera</span><span>um herói novo</span></div>` : ''}
+        ${g.bossRecruits ? html`<div class="row" style="padding:0"><span class="muted" style="flex:1">Libera</span><span>um herói novo</span></div>` : ''}
       </div>
       ${last ? html`<div class="card" role="status" style="padding:12px;border-color:${last.win ? 'var(--good)' : 'var(--bad)'}">
         <div class="pf" style="font-size:18px;color:${last.win ? 'var(--good)' : 'var(--bad)'}">${last.win ? 'Vitória!' : 'Derrota'}</div>

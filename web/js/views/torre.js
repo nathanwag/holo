@@ -10,7 +10,7 @@ function describe(e, heroes) {
   switch (e.kind) {
     case 'floor': return html`andar ${e.floor} · +${e.coins} ${coin}`;
     case 'boss': return e.win ? `venceu o chefe do andar ${e.floor}` : `perdeu para o chefe do andar ${e.floor}`;
-    case 'level': return `${name(e.hero)} subiu para o nível ${e.floor}`;
+    case 'level': return `${name(e.hero)} subiu para o nível ${e.level}`;
     case 'recruit': return `${name(e.hero)} entrou no grupo`;
     case 'death': return `o esquadrão caiu no inimigo ${e.enemy} do andar ${e.floor}`;
     default: return '';
@@ -39,7 +39,7 @@ export async function view() {
         <span><span style="display:flex;justify-content:space-between"><span style="font-weight:600">${state}</span><span class="small muted">inimigo ${e.enemy} de ${e.of}</span></span>
         <span class="foes" aria-hidden="true">${cells}</span></span><span></span></div>`);
     } else {
-      rows.push(html`<div class="fl"><span class="num" style="background:var(--line2)">${n}</span><span class="small muted">${zone(n)}</span><span class="pf small" style="color:var(--accent)">+${10 + 3 * n}</span></div>`);
+      rows.push(html`<div class="fl"><span class="num" style="background:var(--line2)">${n}</span><span class="small muted">${zone(n)}</span><span class="pf small" style="color:var(--accent)">+${s.rules.floorCoins + s.rules.floorCoinsN * n}</span></div>`);
     }
   }
   const recent = g.log.filter((e) => e.kind !== 'chest').slice(-5).reverse();

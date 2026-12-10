@@ -25,7 +25,7 @@ export async function view(ctx) {
         <div style="display:flex;gap:8px;margin-top:8px">
           ${h && it.hero !== h.id ? html`<button type="button" class="ghost" style="height:40px;font-size:14px" data-click="equip" data-id="${it.id}">Equipar</button>` : ''}
           ${h && it.hero === h.id ? html`<button type="button" class="ghost" style="height:40px;font-size:14px" data-click="unequip" data-id="${it.id}">Tirar</button>` : ''}
-          ${pair(it) && it.refine < 10 ? html`<button type="button" class="ghost" style="height:40px;font-size:14px;color:var(--accent);border-color:var(--accent)" data-click="refine" data-id="${it.id}" data-with="${pair(it).id}">Refinar</button>` : ''}
+          ${pair(it) && it.refine < s.rules.refineMax ? html`<button type="button" class="ghost" style="height:40px;font-size:14px;color:var(--accent);border-color:var(--accent)" data-click="refine" data-id="${it.id}" data-with="${pair(it).id}">Refinar</button>` : ''}
           <button type="button" class="ghost" style="height:40px;font-size:14px" data-click="sell" data-id="${it.id}">Vender · ${it.value} ${coin}</button>
         </div></div>`)
       : html`<p class="empty">Nenhum item${label ? ` de ${label.toLowerCase()}` : ''} ainda. Baús caem na torre e quando você completa todas as missões do dia.</p>`}

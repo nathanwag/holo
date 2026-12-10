@@ -2,6 +2,7 @@ package game
 
 import (
 	"encoding/json"
+	"slices"
 	"testing"
 	"time"
 
@@ -122,5 +123,32 @@ func TestRecrutaEntraNoNivelDoMaisBaixoEOEsquadraoEscolheQuemGanhaXP(t *testing.
 	}
 	if st.Hero("lyra").XP == 0 && st.Hero("lyra").Level == level {
 		t.Fatalf("lyra não ganhou XP")
+	}
+}
+
+func TestSubirDeNivelFicaNoRegistroComONivelNovo(t *testing.T) {
+	st := Play(PlayInput{Cal: cal, Events: startWith("oren"), Segments: explore("2026-11-19 09:00", 10*time.Hour), Now: at("2026-11-19 20:00")})
+	var levels []LogEntry
+	for _, e := range st.Log {
+		if e.Kind == "level" {
+			levels = append(levels, e)
+		}
+	}
+	if len(levels) == 0 || levels[0].Level != 2 || levels[len(levels)-1].Level != st.Heroes[0].Level {
+		t.Fatalf("níveis no registro: %+v (herói nível %d)", levels, st.Heroes[0].Level)
+	}
+}
+
+func TestOEstadoDizOPremioDoProximoChefeEOndeLiberamOsHerois(t *testing.T) {
+	in := PlayInput{Cal: cal, Events: startWith("oren"), Now: at("2026-11-19 08:00")}
+	st := Play(in)
+	if st.NextBoss != 10 || st.BossCoins != 250 || !st.BossRecruits || !slices.Equal(st.LockedAt, []int{10, 20, 30, 40}) {
+		t.Fatalf("começo: chefe %d, prêmio %d, libera %v, bloqueados %v", st.NextBoss, st.BossCoins, st.BossRecruits, st.LockedAt)
+	}
+	// Depois de vencer o chefe do 10, o recrutamento liberado ainda não foi usado.
+	in.Segments, in.Now = explore("2026-11-19 09:00", 30*time.Hour), at("2026-11-20 15:00")
+	st = Play(in)
+	if st.Beaten != 1 || st.NextBoss != 20 || st.BossCoins != 500 || !slices.Equal(st.LockedAt, []int{20, 30, 40}) {
+		t.Fatalf("depois do 10: chefe %d, prêmio %d, bloqueados %v", st.NextBoss, st.BossCoins, st.LockedAt)
 	}
 }

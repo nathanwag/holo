@@ -33,6 +33,7 @@ func (s *srv) state(w http.ResponseWriter, r *http.Request) {
 		},
 		"game":     snap.Game,
 		"catalog":  game.Catalog,
+		"rules":    game.Rules,
 		"lastSeen": l.set["lastSeen"],
 	})
 }

@@ -16,9 +16,9 @@ type Event = core.Event
 type PlayInput struct {
 	Cal      core.Calendar
 	Events   []Event
-	Segments []Segment       // quando o esquadrão explorou (do Folego)
+	Segments []Segment  // quando o esquadrão explorou (do Folego)
 	Fatigue  FatigueLog // do Folego
-	Complete []core.Day      // dias completos (do Folego): baú na virada
+	Complete []core.Day // dias completos (do Folego): baú na virada
 	Now      time.Time
 }
 
@@ -44,6 +44,7 @@ type LogEntry struct {
 	Kind  string    `json:"kind"` // floor, boss, level, chest, recruit
 	Floor int       `json:"floor,omitempty"`
 	Hero  string    `json:"hero,omitempty"`
+	Level int       `json:"level,omitempty"` // nível novo, no level
 	Win   bool      `json:"win,omitempty"`
 	Coins int       `json:"coins,omitempty"`
 	XP    int       `json:"xp,omitempty"`
@@ -52,23 +53,26 @@ type LogEntry struct {
 }
 
 type State struct {
-	Started     bool         `json:"started"`
-	Heroes      []*HeroState `json:"heroes"` // na ordem em que entraram
-	Squad       []string     `json:"squad"`
-	Floor       int          `json:"floor"` // andar sendo explorado
-	Enc         Encounter    `json:"enc"`
-	Coins       int          `json:"coins"`
-	Power       int          `json:"power"`
-	Fatigue     int          `json:"fatigue"`
-	Training    bool         `json:"training"` // perdeu para o chefe e treina no andar anterior
-	NextBoss    int          `json:"nextBoss"`
-	Recommended int          `json:"recommended"`
-	Recruits    int          `json:"recruits"` // recrutamentos liberados e não usados
-	LastFight   core.Day     `json:"lastFight"`
-	CanFight    bool         `json:"canFight"`
-	Beaten      int          `json:"beaten"` // chefes vencidos
-	Items       []*Item      `json:"items"`
-	Log         []LogEntry   `json:"log"`
+	Started      bool         `json:"started"`
+	Heroes       []*HeroState `json:"heroes"` // na ordem em que entraram
+	Squad        []string     `json:"squad"`
+	Floor        int          `json:"floor"` // andar sendo explorado
+	Enc          Encounter    `json:"enc"`
+	Coins        int          `json:"coins"`
+	Power        int          `json:"power"`
+	Fatigue      int          `json:"fatigue"`
+	Training     bool         `json:"training"` // perdeu para o chefe e treina no andar anterior
+	NextBoss     int          `json:"nextBoss"`
+	BossCoins    int          `json:"bossCoins"`    // prêmio do próximo chefe
+	BossRecruits bool         `json:"bossRecruits"` // vencer o próximo chefe libera um herói
+	LockedAt     []int        `json:"lockedAt"`     // andares dos chefes que liberam os heróis que faltam
+	Recommended  int          `json:"recommended"`
+	Recruits     int          `json:"recruits"` // recrutamentos liberados e não usados
+	LastFight    core.Day     `json:"lastFight"`
+	CanFight     bool         `json:"canFight"`
+	Beaten       int          `json:"beaten"` // chefes vencidos
+	Items        []*Item      `json:"items"`
+	Log          []LogEntry   `json:"log"`
 
 	in       PlayInput
 	nextItem int
@@ -420,7 +424,7 @@ func (s *State) giveXP(t time.Time, xp int) {
 		for h.XP >= XPToNext(h.Level) {
 			h.XP -= XPToNext(h.Level)
 			h.Level++
-			s.addLog(LogEntry{At: t, Kind: "level", Hero: h.ID, Floor: h.Level})
+			s.addLog(LogEntry{At: t, Kind: "level", Hero: h.ID, Level: h.Level})
 		}
 	}
 }
@@ -525,9 +529,14 @@ func (s *State) fight(t time.Time, bossFloor int) {
 	s.addLog(LogEntry{At: t, Kind: "boss", Floor: bossFloor, Win: true, Coins: coins, XP: xp})
 	s.giveXP(t, xp)
 	s.chest(t, "boss", bossFloor, seed("boss-item", bossFloor))
-	if bossFloor <= RecruitUntil && len(s.Heroes)+s.Recruits < len(Catalog) {
+	if s.unlocks(bossFloor) {
 		s.Recruits++
 	}
+}
+
+// unlocks: vencer o chefe desse andar libera um recrutamento.
+func (s *State) unlocks(bossFloor int) bool {
+	return bossFloor <= RecruitUntil && len(s.Heroes)+s.Recruits < len(Catalog)
 }
 
 // apply aplica uma escolha do jogador; false se ela foi ignorada (inválida).
@@ -624,6 +633,12 @@ func (s *State) finish() {
 		s.NextBoss = s.Floor + 1
 	}
 	s.Recommended = BossOf(s.NextBoss).Recommended
+	s.BossCoins = BossCoins * (s.NextBoss / BossEvery)
+	s.BossRecruits = s.unlocks(s.NextBoss)
+	s.LockedAt = []int{}
+	for n := s.NextBoss; len(s.Heroes)+s.Recruits+len(s.LockedAt) < len(Catalog) && n <= RecruitUntil; n += BossEvery {
+		s.LockedAt = append(s.LockedAt, n)
+	}
 	for _, it := range s.Items {
 		it.Value = sellValue(it)
 		it.Pts = it.Points()

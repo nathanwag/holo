@@ -5,6 +5,10 @@
 - `html` (`js/ui.js`) escapa os valores; template aninhado entra cru.
   Eventos: `data-click`, `data-change` e `data-submit` com o nome da ação; o
   `#view` tem um handler só por tipo, porque os filhos são recriados.
+- Número de regra não se copia no JS: o `/api/state` traz `rules` (vagas,
+  refino máximo, moedas por andar, duração do chefe, de `game.Rules` no
+  `balance.go`) e o motor já entrega o que tem conta (`bossCoins`,
+  `bossRecruits`, `lockedAt`, `bonus`). Precisa de outro? Exponha no motor.
 - Ao abrir o app (ou voltar a ele), `app.js` mostra o Retorno se a última
   visita foi há mais de 2h e algo aconteceu; senão marca a visita.
 - Ícone do app: `go run ./scripts/icon` gera `web/assets/icons/*.png` (o

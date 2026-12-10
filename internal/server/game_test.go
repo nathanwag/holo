@@ -65,6 +65,18 @@ func TestEstadoDizSeCompletarODiaValeBonus(t *testing.T) {
 	}
 }
 
+func TestEstadoTrazAsRegrasQueAsTelasMostram(t *testing.T) {
+	a := newApp(t, "2026-11-19 08:00")
+	var st struct{ Rules map[string]float64 }
+	a.do("GET", "/api/state", nil, &st)
+	want := map[string]float64{"squadSize": 3, "refineMax": 10, "bossMaxSecs": 120, "floorCoins": 10, "floorCoinsN": 3}
+	for k, v := range want {
+		if st.Rules[k] != v {
+			t.Errorf("%s = %v, quer %v", k, st.Rules[k], v)
+		}
+	}
+}
+
 func TestEventoDesconhecidoDa400(t *testing.T) {
 	a := newApp(t, "2026-11-19 08:00")
 	if code := a.do("POST", "/api/events", map[string]any{"kind": "hack", "data": map[string]any{}}, nil); code != 400 {
