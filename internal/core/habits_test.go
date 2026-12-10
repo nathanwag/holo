@@ -8,7 +8,7 @@ import (
 var daily = Schedule{Kind: Daily}
 
 func habit(id int, from Day, s Schedule) Habit {
-	return Habit{ID: id, Name: "h", Effort: 120, CreatedDay: from, Order: id, Versions: []Version{{From: from, Schedule: s}}}
+	return Habit{ID: id, Name: "h", CreatedDay: from, Order: id, Versions: []Version{{From: from, Schedule: s}}}
 }
 
 func ids(items []TodayItem) []int {

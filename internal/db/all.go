@@ -11,13 +11,12 @@ type All struct {
 	Settings map[string]string
 	Habits   []core.Habit
 	Touches  []core.Touch
-	Events   []core.Event
 }
 
 // ReadAll lê tudo numa transação, para o recálculo ver um momento só.
 // As listas vazias vêm como [] (o backup não exporta null).
 func ReadAll(d *sql.DB) (All, error) {
-	a := All{Habits: []core.Habit{}, Touches: []core.Touch{}, Events: []core.Event{}}
+	a := All{Habits: []core.Habit{}, Touches: []core.Touch{}}
 	err := InTx(d, func(tx *sql.Tx) error {
 		var err error
 		if a.Settings, err = Settings(tx); err != nil {
@@ -31,13 +30,8 @@ func ReadAll(d *sql.DB) (All, error) {
 		if err != nil {
 			return err
 		}
-		es, err := Events(tx)
-		if err != nil {
-			return err
-		}
 		a.Habits = append(a.Habits, hs...)
 		a.Touches = append(a.Touches, ts...)
-		a.Events = append(a.Events, es...)
 		return nil
 	})
 	return a, err
@@ -47,7 +41,7 @@ func ReadAll(d *sql.DB) (All, error) {
 // Tabela nova com dados do usuário entra aqui também.
 func ReplaceAll(d *sql.DB, a All) error {
 	return InTx(d, func(tx *sql.Tx) error {
-		for _, t := range []string{"check_log", "habit_version", "habit", "event", "setting"} {
+		for _, t := range []string{"check_log", "habit_version", "habit", "setting"} {
 			if _, err := tx.Exec("DELETE FROM " + t); err != nil {
 				return err
 			}
@@ -58,7 +52,7 @@ func ReplaceAll(d *sql.DB, a All) error {
 			}
 		}
 		for _, h := range a.Habits {
-			if _, err := tx.Exec("INSERT INTO habit(id, name, effort, created_day, ord) VALUES(?, ?, ?, ?, ?)", h.ID, h.Name, h.Effort, h.CreatedDay, h.Order); err != nil {
+			if _, err := tx.Exec("INSERT INTO habit(id, name, created_day, ord) VALUES(?, ?, ?, ?)", h.ID, h.Name, h.CreatedDay, h.Order); err != nil {
 				return err
 			}
 			if _, err := SaveHabit(tx, h); err != nil {
@@ -67,11 +61,6 @@ func ReplaceAll(d *sql.DB, a All) error {
 		}
 		for _, t := range a.Touches {
 			if err := AddCheck(tx, t); err != nil {
-				return err
-			}
-		}
-		for _, e := range a.Events {
-			if err := AddEvent(tx, e); err != nil {
 				return err
 			}
 		}

@@ -2,14 +2,14 @@ package server
 
 import (
 	"encoding/json"
+	"reflect"
 	"testing"
 )
 
-func TestBackupExportadoRestauraOMesmoJogoEmOutroBanco(t *testing.T) {
+func TestBackupExportadoRestauraOsHabitosEmOutroBanco(t *testing.T) {
 	a := newApp(t, "2026-11-19 08:00")
 	var h struct{ ID int }
-	a.do("POST", "/api/habits", map[string]any{"name": "Ler", "effort": 180, "schedule": map[string]any{"kind": "daily"}}, &h)
-	a.do("POST", "/api/events", map[string]any{"kind": "start", "data": map[string]string{"hero": "lyra"}}, nil)
+	a.do("POST", "/api/habits", map[string]any{"name": "Ler", "schedule": map[string]any{"kind": "daily"}}, &h)
 	a.do("PUT", "/api/settings", map[string]any{"dayStart": "05:30"}, nil)
 	a.setNow("2026-11-19 09:00")
 	a.do("PUT", "/api/checks", map[string]any{"habitId": h.ID, "day": "2026-11-19", "done": true}, nil)
@@ -19,17 +19,17 @@ func TestBackupExportadoRestauraOMesmoJogoEmOutroBanco(t *testing.T) {
 	if code := a.do("GET", "/api/backup", nil, &backup); code != 200 {
 		t.Fatalf("export = %d", code)
 	}
-	var want stateResp
-	a.do("GET", "/api/state", nil, &want)
+	var want todayResp
+	a.do("GET", "/api/today", nil, &want)
 
 	b := newApp(t, "2026-11-19 12:00")
-	b.do("POST", "/api/habits", map[string]any{"name": "Some", "effort": 60, "schedule": map[string]any{"kind": "daily"}}, nil)
+	b.do("POST", "/api/habits", map[string]any{"name": "Some", "schedule": map[string]any{"kind": "daily"}}, nil)
 	if code := b.do("PUT", "/api/backup", backup, nil); code != 204 {
 		t.Fatalf("import = %d", code)
 	}
-	var got stateResp
-	b.do("GET", "/api/state", nil, &got)
-	if got.Game.Floor != want.Game.Floor || got.Game.Coins != want.Game.Coins || got.Folego.Balance != want.Folego.Balance || got.Game.Heroes[0].ID != "lyra" {
+	var got todayResp
+	b.do("GET", "/api/today", nil, &got)
+	if len(got.Items) != 1 || !got.Items[0].Done || !reflect.DeepEqual(got, want) {
 		t.Fatalf("restaurado %+v, quer %+v", got, want)
 	}
 	var habits []struct{ Name string }
@@ -41,7 +41,7 @@ func TestBackupExportadoRestauraOMesmoJogoEmOutroBanco(t *testing.T) {
 
 func TestBackupInvalidoNaoApagaNada(t *testing.T) {
 	a := newApp(t, "2026-11-19 08:00")
-	a.do("POST", "/api/habits", map[string]any{"name": "Ler", "effort": 180, "schedule": map[string]any{"kind": "daily"}}, nil)
+	a.do("POST", "/api/habits", map[string]any{"name": "Ler", "schedule": map[string]any{"kind": "daily"}}, nil)
 	if code := a.do("PUT", "/api/backup", map[string]any{"app": "outro"}, nil); code != 400 {
 		t.Fatalf("got %d", code)
 	}
@@ -58,7 +58,7 @@ func TestBackupSemHabitosExportaListasVaziasNaoNull(t *testing.T) {
 	if code := a.do("GET", "/api/backup", nil, &raw); code != 200 {
 		t.Fatalf("export = %d", code)
 	}
-	for _, k := range []string{"habits", "checks", "events"} {
+	for _, k := range []string{"habits", "checks"} {
 		if string(raw[k]) != "[]" {
 			t.Errorf("%s = %s, quer []", k, raw[k])
 		}
@@ -67,7 +67,7 @@ func TestBackupSemHabitosExportaListasVaziasNaoNull(t *testing.T) {
 
 func TestBackupComFusoInvalidoNaoEntraEOAppContinuaDePe(t *testing.T) {
 	a := newApp(t, "2026-11-19 08:00")
-	a.do("POST", "/api/habits", map[string]any{"name": "Ler", "effort": 180, "schedule": map[string]any{"kind": "daily"}}, nil)
+	a.do("POST", "/api/habits", map[string]any{"name": "Ler", "schedule": map[string]any{"kind": "daily"}}, nil)
 	var backup map[string]any
 	a.do("GET", "/api/backup", nil, &backup)
 	for _, set := range []map[string]any{{"tz": "Lua/Base"}, {"dayStart": "25:99"}} {
@@ -75,8 +75,8 @@ func TestBackupComFusoInvalidoNaoEntraEOAppContinuaDePe(t *testing.T) {
 		if code := a.do("PUT", "/api/backup", backup, nil); code != 400 {
 			t.Fatalf("%v: import = %d", set, code)
 		}
-		if code := a.do("GET", "/api/state", nil, nil); code != 200 {
-			t.Fatalf("%v: state = %d", set, code)
+		if code := a.do("GET", "/api/today", nil, nil); code != 200 {
+			t.Fatalf("%v: today = %d", set, code)
 		}
 	}
 }

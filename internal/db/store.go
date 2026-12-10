@@ -38,7 +38,7 @@ func SetSetting(q Querier, key, value string) error {
 }
 
 func Habits(q Querier) ([]core.Habit, error) {
-	rows, err := q.Query("SELECT id, name, effort, created_day, ord FROM habit ORDER BY ord, id")
+	rows, err := q.Query("SELECT id, name, created_day, ord FROM habit ORDER BY ord, id")
 	if err != nil {
 		return nil, err
 	}
@@ -46,7 +46,7 @@ func Habits(q Querier) ([]core.Habit, error) {
 	byID := map[int]int{}
 	for rows.Next() {
 		var h core.Habit
-		if err := rows.Scan(&h.ID, &h.Name, &h.Effort, &h.CreatedDay, &h.Order); err != nil {
+		if err := rows.Scan(&h.ID, &h.Name, &h.CreatedDay, &h.Order); err != nil {
 			rows.Close()
 			return nil, err
 		}
@@ -79,13 +79,13 @@ func Habits(q Querier) ([]core.Habit, error) {
 // SaveHabit cria (ID 0) ou atualiza o hábito, regravando as versões.
 func SaveHabit(q Querier, h core.Habit) (int, error) {
 	if h.ID == 0 {
-		res, err := q.Exec("INSERT INTO habit(name, effort, created_day, ord) VALUES(?, ?, ?, (SELECT COALESCE(MAX(ord), 0) + 1 FROM habit))", h.Name, h.Effort, h.CreatedDay)
+		res, err := q.Exec("INSERT INTO habit(name, created_day, ord) VALUES(?, ?, (SELECT COALESCE(MAX(ord), 0) + 1 FROM habit))", h.Name, h.CreatedDay)
 		if err != nil {
 			return 0, err
 		}
 		id, _ := res.LastInsertId()
 		h.ID = int(id)
-	} else if _, err := q.Exec("UPDATE habit SET name = ?, effort = ? WHERE id = ?", h.Name, h.Effort, h.ID); err != nil {
+	} else if _, err := q.Exec("UPDATE habit SET name = ? WHERE id = ?", h.Name, h.ID); err != nil {
 		return 0, err
 	}
 	if _, err := q.Exec("DELETE FROM habit_version WHERE habit_id = ?", h.ID); err != nil {
@@ -127,35 +127,4 @@ func CheckLog(q Querier) ([]core.Touch, error) {
 		out = append(out, e)
 	}
 	return out, rows.Err()
-}
-
-func AddEvent(q Querier, e core.Event) error {
-	_, err := q.Exec("INSERT INTO event(at, kind, data) VALUES(?, ?, ?)", e.At.UTC().Format(time.RFC3339Nano), e.Kind, string(e.Data))
-	return err
-}
-
-func Events(q Querier) ([]core.Event, error) {
-	rows, err := q.Query("SELECT id, at, kind, data FROM event ORDER BY id")
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	var out []core.Event
-	for rows.Next() {
-		var e core.Event
-		var at, data string
-		if err := rows.Scan(&e.ID, &at, &e.Kind, &data); err != nil {
-			return nil, err
-		}
-		e.At, _ = time.Parse(time.RFC3339Nano, at)
-		e.Data = json.RawMessage(data)
-		out = append(out, e)
-	}
-	return out, rows.Err()
-}
-
-// ResetGame apaga as escolhas do jogador; hábitos e checks ficam.
-func ResetGame(q Querier) error {
-	_, err := q.Exec("DELETE FROM event")
-	return err
 }

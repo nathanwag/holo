@@ -17,7 +17,6 @@ type backup struct {
 	Settings map[string]string `json:"settings"`
 	Habits   []core.Habit      `json:"habits"`
 	Checks   []core.Touch      `json:"checks"`
-	Events   []core.Event      `json:"events"`
 }
 
 // Export monta o backup completo (o mesmo do GET /api/backup).
@@ -27,7 +26,7 @@ func Export(d *sql.DB) (any, error) {
 		return nil, err
 	}
 	delete(a.Settings, "lastSeen")
-	return backup{App: backupApp, Version: 1, Settings: a.Settings, Habits: a.Habits, Checks: a.Touches, Events: a.Events}, nil
+	return backup{App: backupApp, Version: 1, Settings: a.Settings, Habits: a.Habits, Checks: a.Touches}, nil
 }
 
 func (s *srv) exportBackup(w http.ResponseWriter, r *http.Request) {
@@ -52,7 +51,7 @@ func (s *srv) importBackup(w http.ResponseWriter, r *http.Request) {
 		badRequest(w, "ajustes do backup inválidos: "+err.Error())
 		return
 	}
-	if err := db.ReplaceAll(s.DB, db.All{Settings: b.Settings, Habits: b.Habits, Touches: b.Checks, Events: b.Events}); err != nil {
+	if err := db.ReplaceAll(s.DB, db.All{Settings: b.Settings, Habits: b.Habits, Touches: b.Checks}); err != nil {
 		badRequest(w, "não deu para importar: "+err.Error())
 		return
 	}

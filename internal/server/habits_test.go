@@ -69,7 +69,7 @@ func TestCriarHabitoMarcarEDesmarcarNoHoje(t *testing.T) {
 	a := newApp(t, "2026-11-19 09:00")
 	var created struct{ ID int }
 	if code := a.do("POST", "/api/habits", map[string]any{
-		"name": "Ler 20 páginas", "effort": 120, "schedule": map[string]any{"kind": "daily"},
+		"name": "Ler 20 páginas", "schedule": map[string]any{"kind": "daily"},
 	}, &created); code != 201 {
 		t.Fatalf("POST = %d", code)
 	}
@@ -114,12 +114,12 @@ func TestViradaDoDiaPadraoSeisHorasEConfiguravel(t *testing.T) {
 func TestEditarFrequenciaNaoMudaOPassadoEArquivarTiraDoHoje(t *testing.T) {
 	a := newApp(t, "2026-11-16 09:00") // segunda
 	var created struct{ ID int }
-	a.do("POST", "/api/habits", map[string]any{"name": "Correr", "effort": 180, "schedule": map[string]any{"kind": "daily"}}, &created)
+	a.do("POST", "/api/habits", map[string]any{"name": "Correr", "schedule": map[string]any{"kind": "daily"}}, &created)
 	a.do("PUT", "/api/checks", map[string]any{"habitId": created.ID, "day": "2026-11-16", "done": true}, nil)
 
 	a.setNow("2026-11-17 09:00") // terça
 	path := "/api/habits/" + itoa(created.ID)
-	a.do("PUT", path, map[string]any{"name": "Correr", "effort": 180, "schedule": map[string]any{"kind": "days", "days": []int{3}}}, nil)
+	a.do("PUT", path, map[string]any{"name": "Correr", "schedule": map[string]any{"kind": "days", "days": []int{3}}}, nil)
 	var today todayResp
 	a.do("GET", "/api/today", nil, &today)
 	if len(today.Items) != 0 {
@@ -141,7 +141,7 @@ func TestEditarFrequenciaNaoMudaOPassadoEArquivarTiraDoHoje(t *testing.T) {
 	if len(today.Items) != 1 {
 		t.Fatalf("quarta devia ter: %+v", today)
 	}
-	a.do("PUT", path, map[string]any{"name": "Correr", "effort": 180, "schedule": map[string]any{"kind": "days", "days": []int{3}}, "archived": true}, nil)
+	a.do("PUT", path, map[string]any{"name": "Correr", "schedule": map[string]any{"kind": "days", "days": []int{3}}, "archived": true}, nil)
 	a.do("GET", "/api/today", nil, &today)
 	if len(today.Items) != 0 {
 		t.Fatalf("arquivado continua: %+v", today)
@@ -151,10 +151,9 @@ func TestEditarFrequenciaNaoMudaOPassadoEArquivarTiraDoHoje(t *testing.T) {
 func TestHabitoInvalidoDa400(t *testing.T) {
 	a := newApp(t, "2026-11-19 09:00")
 	bad := []map[string]any{
-		{"name": "", "effort": 120, "schedule": map[string]any{"kind": "daily"}},
-		{"name": "x", "effort": 90, "schedule": map[string]any{"kind": "daily"}},
-		{"name": "x", "effort": 60, "schedule": map[string]any{"kind": "days", "days": []int{}}},
-		{"name": "x", "effort": 60, "schedule": map[string]any{"kind": "weekly", "times": 0}},
+		{"name": "", "schedule": map[string]any{"kind": "daily"}},
+		{"name": "x", "schedule": map[string]any{"kind": "days", "days": []int{}}},
+		{"name": "x", "schedule": map[string]any{"kind": "weekly", "times": 0}},
 	}
 	for _, b := range bad {
 		if code := a.do("POST", "/api/habits", b, nil); code != 400 {

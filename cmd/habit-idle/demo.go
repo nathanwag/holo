@@ -10,7 +10,7 @@ import (
 	"habit-idle/internal/db"
 )
 
-// demo enche um banco novo com 20 dias de hábitos marcados e um jogo começado,
+// demo enche um banco novo com 20 dias de hábitos marcados,
 // para ver as telas com dados. Nunca rode apontando para o banco de verdade.
 func demo(d *sql.DB, now time.Time) error {
 	loc, _ := time.LoadLocation("America/Sao_Paulo")
@@ -19,26 +19,22 @@ func demo(d *sql.DB, now time.Time) error {
 	first := core.AddDays(today, -20)
 	habits := []struct {
 		name   string
-		effort int
 		s      core.Schedule
 	}{
-		{"Ler 20 páginas", 120, core.Schedule{Kind: core.Daily}},
-		{"Beber 2 L de água", 60, core.Schedule{Kind: core.Daily}},
-		{"Estudar inglês", 120, core.Schedule{Kind: core.Daily}},
-		{"Meditar", 60, core.Schedule{Kind: core.Daily}},
-		{"Flexões 3×15", 120, core.Schedule{Kind: core.Days, Days: []int{1, 3, 5}}},
-		{"Correr", 180, core.Schedule{Kind: core.Weekly, Times: 2}},
+		{"Ler 20 páginas", core.Schedule{Kind: core.Daily}},
+		{"Beber 2 L de água", core.Schedule{Kind: core.Daily}},
+		{"Estudar inglês", core.Schedule{Kind: core.Daily}},
+		{"Meditar", core.Schedule{Kind: core.Daily}},
+		{"Flexões 3×15", core.Schedule{Kind: core.Days, Days: []int{1, 3, 5}}},
+		{"Correr", core.Schedule{Kind: core.Weekly, Times: 2}},
 	}
 	var hs []core.Habit
 	for _, h := range habits {
-		id, err := db.SaveHabit(d, core.Habit{Name: h.name, Effort: h.effort, CreatedDay: first, Versions: []core.Version{{From: first, Schedule: h.s}}})
+		id, err := db.SaveHabit(d, core.Habit{Name: h.name, CreatedDay: first, Versions: []core.Version{{From: first, Schedule: h.s}}})
 		if err != nil {
 			return err
 		}
-		hs = append(hs, core.Habit{ID: id, Effort: h.effort, Versions: []core.Version{{From: first, Schedule: h.s}}})
-	}
-	if err := db.AddEvent(d, core.Event{At: cal.Start(first).Add(time.Hour), Kind: "start", Data: []byte(`{"hero":"kael"}`)}); err != nil {
-		return err
+		hs = append(hs, core.Habit{ID: id, Versions: []core.Version{{From: first, Schedule: h.s}}})
 	}
 	r := rand.New(rand.NewPCG(7, 7))
 	for day := first; day <= today; day = core.AddDays(day, 1) {
@@ -56,9 +52,6 @@ func demo(d *sql.DB, now time.Time) error {
 			}
 		}
 	}
-	if err := db.SetSetting(d, "lastSeen", now.Add(-10*time.Hour).UTC().Format(time.RFC3339)); err != nil {
-		return err
-	}
-	fmt.Printf("demo: %d hábitos, jogo desde %s\n", len(hs), first)
+	fmt.Printf("demo: %d hábitos, hábitos desde %s\n", len(hs), first)
 	return nil
 }

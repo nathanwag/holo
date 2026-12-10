@@ -6,8 +6,7 @@ import (
 )
 
 func TestWeekMissesSoContaQuemFoiSemanalASemanaInteira(t *testing.T) {
-	correr := habit(1, "2026-11-01", Schedule{Kind: Weekly, Times: 3})
-	correr.Effort = 180
+	correr := habit(1, "2026-11-01", Schedule{Kind: Weekly, Times: 3})
 	novo := habit(2, "2026-11-18", Schedule{Kind: Weekly, Times: 2}) // criado no meio da semana
 	ler := habit(3, "2026-11-01", daily)
 	checks := []Check{{1, "2026-11-16"}, {1, "2026-11-22"}, {1, "2026-11-23"}}
