@@ -71,6 +71,10 @@ HABIT_IDLE_DB=./data/demo.db go run ./cmd/habit-idle demo   # banco novo com 20 
   segundo a segundo, queda. Os valores de combate da luta ficam em cache
   (`fightFighters`); só evento aplicado zera esse cache (`apply` devolve
   false para o ignorado), e o estado da luta mostra esses mesmos valores.
+- Como tudo é recalculado, mudar uma conta do motor (combate, chefe, baú)
+  reescreve o progresso que o jogador já tem. Refactor no motor não muda
+  número: compare o `Play` antes e depois. Por isso a luta comum (`tick`) e a
+  do chefe (`Fight`) seguem separadas (decidido em 10/12/2026).
 - Números só em `balance.go`. Mudou: rode `balance` e atualize
   `docs/regras.md`.
 - Evento inválido (sem moedas, herói que não existe, desafio repetido no dia)
