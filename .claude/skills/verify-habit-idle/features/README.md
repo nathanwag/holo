@@ -1,4 +1,4 @@
-# Mapa de verificação do Rasko
+# Mapa de verificação do Holo
 
 Fonte mantida para verificar o comportamento que o usuário vê. Leia este
 índice antes de dirigir o app e use o arquivo da feature como roteiro. `$V` é

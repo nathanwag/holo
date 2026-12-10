@@ -1,5 +1,7 @@
-// Gera os ícones do app (web/assets/icons): o Rasko na porta da torre, em pixel
-// art 36×36 ampliado sem suavizar. Rode da raiz: go run ./scripts/icon
+// Gera os ícones do app (web/assets/icons): duas cartas em leque sobre o
+// roxo-noite, a de trás com o verso listrado e a da frente com borda holo e
+// um check limão (o hábito feito vira carta). Desenho vetorial rasterizado
+// com 4×4 amostras por pixel. Rode da raiz: go run ./scripts/icon
 package main
 
 import (
@@ -12,164 +14,128 @@ import (
 	"os"
 )
 
-const n = 36
-
-func hex(s string) color.RGBA {
+func hex(s string) [3]float64 {
 	var r, g, b uint8
 	fmt.Sscanf(s, "#%02x%02x%02x", &r, &g, &b)
-	return color.RGBA{r, g, b, 255}
+	return [3]float64{float64(r), float64(g), float64(b)}
+}
+
+// Cores do DESIGN.md (B · Vitrine).
+var (
+	noite  = hex("#15101f")
+	alta   = hex("#2a1f45")
+	linha  = hex("#33284f")
+	borda  = hex("#3a2e58")
+	vitr   = hex("#211936")
+	limao  = hex("#c6f432")
+	holo   = [][3]float64{hex("#ff7ad9"), hex("#7af0ff"), hex("#c6f432"), hex("#ffd36e")}
+	cardW  = 0.40 // em fração do lado do ícone; proporção da carta 245×342
+	cardH  = cardW * 342 / 245
+	radius = 0.045
+)
+
+type card struct {
+	cx, cy, angle float64 // centro e rotação (graus)
+}
+
+// local leva o ponto para o sistema da carta (origem no centro, sem rotação).
+func (c card) local(x, y float64) (float64, float64) {
+	a := -c.angle * math.servidor / 180
+	dx, dy := x-c.cx, y-c.cy
+	return dx*math.Cos(a) - dy*math.Sin(a), dx*math.Sin(a) + dy*math.Cos(a)
+}
+
+// sdf do retângulo de cantos arredondados: negativo dentro.
+func roundRect(x, y, w, h, r float64) float64 {
+	qx := math.Abs(x) - w/2 + r
+	qy := math.Abs(y) - h/2 + r
+	out := math.Hypot(math.Max(qx, 0), math.Max(qy, 0))
+	return out + math.Min(math.Max(qx, qy), 0) - r
+}
+
+func lerp(a, b [3]float64, t float64) [3]float64 {
+	return [3]float64{a[0] + (b[0]-a[0])*t, a[1] + (b[1]-a[1])*t, a[2] + (b[2]-a[2])*t}
+}
+
+func holoAt(t float64) [3]float64 {
+	t = math.Max(0, math.Min(1, t)) * float64(len(holo)-1)
+	i := int(t)
+	if i >= len(holo)-1 {
+		return holo[len(holo)-1]
+	}
+	return lerp(holo[i], holo[i+1], t-float64(i))
+}
+
+// distância do ponto ao segmento ab.
+func segDist(px, py, ax, ay, bx, by float64) float64 {
+	vx, vy := bx-ax, by-ay
+	t := math.Max(0, math.Min(1, ((px-ax)*vx+(py-ay)*vy)/(vx*vx+vy*vy)))
+	return math.Hypot(px-ax-t*vx, py-ay-t*vy)
 }
 
 var (
-	k2   = hex("#10141f")
-	s2   = hex("#202e37")
-	s3   = hex("#394a50")
-	s4   = hex("#577277")
-	s5   = hex("#819796")
-	gold = hex("#e8c170")
-	g2   = hex("#de9e41")
-	g3   = hex("#be772b")
-	red  = hex("#cf573c")
-	br   = hex("#884b2b")
-	warm = []color.RGBA{hex("#4a3524"), hex("#2e2420"), k2}
+	back  = card{0.41, 0.50, -13}
+	front = card{0.585, 0.52, 9}
 )
 
-func main() {
-	f, err := os.Open("web/assets/sprites/rasko.png")
-	if err != nil {
-		log.Fatal(err)
-	}
-	sprite, err := png.Decode(f)
-	f.Close()
-	if err != nil {
-		log.Fatal(err)
-	}
-	art := draw(sprite)
-	for _, s := range []int{180, 192, 512} {
-		if err := save(fmt.Sprintf("web/assets/icons/icon-%d.png", s), scale(art, s)); err != nil {
-			log.Fatal(err)
+// paint: a cor do ponto (x, y) em [0,1]², de baixo para cima.
+func paint(x, y float64) [3]float64 {
+	c := noite
+	// Carta de trás: verso listrado.
+	if lx, ly := back.local(x, y); roundRect(lx, ly, cardW, cardH, radius) < 0 {
+		c = borda
+		if roundRect(lx, ly, cardW-0.02, cardH-0.02, radius-0.01) < 0 {
+			if math.Mod(math.Abs(lx+ly)/0.045, 2) < 1 {
+				c = alta
+			} else {
+				c = linha
+			}
 		}
 	}
+	// Carta da frente: borda holo, miolo vitrine, check limão.
+	if lx, ly := front.local(x, y); roundRect(lx, ly, cardW, cardH, radius) < 0 {
+		c = holoAt((lx/cardW + ly/cardH + 1) / 2)
+		if roundRect(lx, ly, cardW-0.034, cardH-0.034, radius-0.017) < 0 {
+			c = vitr
+			d := math.Min(segDist(lx, ly, -0.095, 0.0, -0.025, 0.075), segDist(lx, ly, -0.025, 0.075, 0.105, -0.075))
+			if d < 0.034 {
+				c = limao
+			}
+		}
+	}
+	return c
 }
 
-func draw(sprite image.Image) *image.RGBA {
-	img := image.NewRGBA(image.Rect(0, 0, n, n))
-	rect := func(x, y, w, h int, c color.RGBA) {
-		for j := y; j < y+h; j++ {
-			for i := x; i < x+w; i++ {
-				if i >= 0 && j >= 0 && i < n && j < n {
-					img.SetRGBA(i, j, c)
+func render(size int) *image.RGBA {
+	img := image.NewRGBA(image.Rect(0, 0, size, size))
+	const ss = 4
+	for py := 0; py < size; py++ {
+		for px := 0; px < size; px++ {
+			var sum [3]float64
+			for j := 0; j < ss; j++ {
+				for i := 0; i < ss; i++ {
+					c := paint((float64(px)+(float64(i)+0.5)/ss)/float64(size), (float64(py)+(float64(j)+0.5)/ss)/float64(size))
+					sum[0] += c[0]
+					sum[1] += c[1]
+					sum[2] += c[2]
 				}
 			}
-		}
-	}
-
-	// Parede de tijolos.
-	rect(0, 0, n, n, s3)
-	for y := 0; y < n; y += 5 {
-		rect(0, y, n, 1, s2)
-		start := 8
-		if (y/5)%2 == 1 {
-			start = 2
-		}
-		for x := start; x < n; x += 12 {
-			rect(x, y, 1, 5, s2)
-		}
-	}
-
-	// Porta em arco: larga o bastante para o Rasko (16 px) ter folga dos lados.
-	const cx, cy = 18.0, 15.0
-	inside := func(x, y int, rx, ry float64) bool {
-		dx, dy := float64(x)+.5-cx, float64(y)+.5-cy
-		if float64(y) >= cy {
-			return math.Abs(dx) <= rx
-		}
-		return (dx/rx)*(dx/rx)+(dy/ry)*(dy/ry) <= 1
-	}
-	for y := 0; y < 33; y++ {
-		for x := 0; x < n; x++ {
-			dx := float64(x) + .5 - cx
-			switch {
-			case inside(x, y, 11, 9):
-				g := math.Hypot(dx, float64(y-31)*1.2) / 18
-				c := warm[2]
-				if g < .45 {
-					c = warm[0]
-				} else if g < .7 {
-					c = warm[1]
-				}
-				img.SetRGBA(x, y, c)
-			case inside(x, y, 12.5, 10.5):
-				c := s4
-				if dx < 0 {
-					c = s5
-				}
-				img.SetRGBA(x, y, c)
-			}
-		}
-	}
-	rect(7, 33, 22, 3, g3)
-
-	// Tochas dos lados.
-	for _, t := range []struct {
-		cx float64
-		bx int
-	}{{3, 2}, {33, 32}} {
-		flame(img, t.cx, 9, 6)
-		rect(t.bx, 15, 2, 5, br)
-	}
-
-	// Rasko parado (quadro 4 da fita 16×28).
-	b := sprite.Bounds()
-	for y := 0; y < 28; y++ {
-		for x := 0; x < 16; x++ {
-			c := color.RGBAModel.Convert(sprite.At(b.Min.X+64+x, b.Min.Y+y)).(color.RGBA)
-			if c.A > 0 {
-				img.SetRGBA(10+x, 5+y, c)
-			}
+			n := float64(ss * ss)
+			img.Set(px, py, color.RGBA{uint8(sum[0]/n + .5), uint8(sum[1]/n + .5), uint8(sum[2]/n + .5), 255})
 		}
 	}
 	return img
 }
 
-func flame(img *image.RGBA, cx float64, top, h int) {
-	for y := top; y < top+h; y++ {
-		t := float64(y-top) / float64(h-1)
-		w := 2.2 * t / .7
-		if t >= .7 {
-			w = 2.2 * (1 - (t-.7)/.3*.4)
+func main() {
+	for _, s := range []int{180, 192, 512} {
+		f, err := os.Create(fmt.Sprintf("web/assets/icons/icon-%d.png", s))
+		if err != nil {
+			log.Fatal(err)
 		}
-		for x := int(math.Floor(cx - w)); x <= int(math.Ceil(cx+w)); x++ {
-			rel := math.Abs(float64(x)+.5-cx) / math.Max(w, .5)
-			if rel > 1 || x < 0 || x >= n {
-				continue
-			}
-			c := g2
-			if rel < .45 && t > .4 {
-				c = gold
-			} else if t < .3 || rel > .8 {
-				c = red
-			}
-			img.SetRGBA(x, y, c)
+		if err := png.Encode(f, render(s)); err != nil {
+			log.Fatal(err)
 		}
+		f.Close()
 	}
-}
-
-func scale(src *image.RGBA, s int) *image.RGBA {
-	dst := image.NewRGBA(image.Rect(0, 0, s, s))
-	for y := 0; y < s; y++ {
-		for x := 0; x < s; x++ {
-			dst.SetRGBA(x, y, src.RGBAAt(x*n/s, y*n/s))
-		}
-	}
-	return dst
-}
-
-func save(path string, img image.Image) error {
-	f, err := os.Create(path)
-	if err != nil {
-		return err
-	}
-	defer f.Close()
-	return png.Encode(f, img)
 }

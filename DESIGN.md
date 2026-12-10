@@ -1,5 +1,5 @@
 ---
-name: Rasko
+name: Holo
 description: Tracker de hábitos que vira coleção de cartas de Pokémon, em vitrine escura com verde-limão.
 colors:
   noite: "#15101f"
@@ -86,7 +86,7 @@ components:
     height: "48px"
 ---
 
-# Design System: Rasko
+# Design System: Holo
 
 ## Overview
 
@@ -177,6 +177,11 @@ Blocos com 14px, vitrine com 18px, pílula para a sequência, cartas com 7px. An
 ## Decisões
 
 O que o usuário aprovou e rejeitou, com a data. Siga sem perguntar de novo; decisão nova entra aqui na hora.
+
+### Nome e ícone (10/12/2026)
+
+- **Nome: Holo** (o app e o repo). Sugeridos também "Virada" e "Pacotinho"; o usuário escolheu Holo. Nada com "poké"/"dex" no nome: o repo é público.
+- **Ícone: duas cartas em leque** sobre o roxo-noite, a de trás com o verso listrado e a da frente com borda holo e um check limão (`go run ./scripts/icon`). Recusadas: verso com borda holo sozinho e um "V" em forma de carta.
 
 ### Direção atual (10/12/2026)
 

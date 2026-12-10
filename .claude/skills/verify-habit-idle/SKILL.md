@@ -1,9 +1,9 @@
 ---
 name: verify-habit-idle
-description: Sobe uma instância descartável do Rasko (habit-idle) e dirige a interface web de verdade com o agent-browser, guardando prints, árvore de acessibilidade e o estado da API como prova. Use para confirmar que uma mudança funciona no app rodando (não só nos testes Go), reproduzir um bug de tela ou verificar uma feature do mapa em features/.
+description: Sobe uma instância descartável do Holo (habit-idle) e dirige a interface web de verdade com o agent-browser, guardando prints, árvore de acessibilidade e o estado da API como prova. Use para confirmar que uma mudança funciona no app rodando (não só nos testes Go), reproduzir um bug de tela ou verificar uma feature do mapa em features/.
 ---
 
-# Verificar o Rasko rodando
+# Verificar o Holo rodando
 
 O app é um binário Go que serve a API (`/api/*`) e as telas em JS puro de
 `web/` (rotas em hash: `#/`, `#/virada`, `#/album`, `#/habitos`...). A superfície do

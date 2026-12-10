@@ -1,14 +1,15 @@
-# Rasko (habit-idle): instruções para agentes
+# Holo (habit-idle): instruções para agentes
 
 Lido pelo Claude Code (via `CLAUDE.md`) e pelo Codex.
 
 ## O que é
 
-**Rasko**: tracker de hábitos que vira uma coleção de cartas de Pokémon. Dia
+**Holo**: tracker de hábitos que vira uma coleção de cartas de Pokémon. Dia
 completo dá uma carta, dia incompleto tira uma; a meta é a Pokédex. Sem decisão
-de jogo: a coleção só reflete os hábitos. Um usuário só, sem notificações. No
-código, no binário, no serviço e no repo o nome continua `habit-idle`. (Até
-dez/2026 era um jogo idle de torre; o git guarda.)
+de jogo: a coleção só reflete os hábitos. Um usuário só, sem notificações. O
+repo no GitHub é `holo` (nome decidido em 10/12/2026); no código, no binário,
+no serviço e nas pastas do servidor o nome continua `habit-idle`. (Até dez/2026 era
+o Rasko, um jogo idle de torre; o git guarda.)
 
 As regras estão em **`docs/regras.md`**, e os números delas em
 `internal/cards/balance.go`. Mudou um, muda o outro no mesmo commit.

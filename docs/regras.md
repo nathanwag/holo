@@ -1,4 +1,4 @@
-# Regras do Rasko
+# Regras do Holo
 
 Fonte da verdade da coleção. Os números moram em `internal/cards/balance.go`;
 mudou lá, muda aqui no mesmo commit.

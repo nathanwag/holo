@@ -2,7 +2,7 @@
   <img src="web/assets/icons/icon-512.png" width="112" alt="">
 </p>
 
-<h1 align="center">Rasko</h1>
+<h1 align="center">Holo</h1>
 
 <p align="center">
   Tracker de hábitos que vira uma coleção de cartas: dia cumprido ganha uma
@@ -17,7 +17,7 @@
   <a href="LICENSE.md"><img src="https://img.shields.io/badge/licen%C3%A7a-PolyForm_Noncommercial-blue" alt="Licença PolyForm Noncommercial"></a>
 </p>
 
-O Rasko é um app web que você instala na Tela de Início do celular. Você marca
+O Holo é um app web que você instala na Tela de Início do celular. Você marca
 os hábitos do dia; na virada, o dia vira uma carta de Pokémon do TCG ganha (se
 cumpriu tudo) ou perdida (se faltou algo). A meta é completar a Pokédex.
 
@@ -44,7 +44,7 @@ As regras completas, com todos os números, estão em
 ```mermaid
 flowchart LR
   subgraph Celular
-    app["Rasko instalado<br/>JS puro, sem build"]
+    app["Holo instalado<br/>JS puro, sem build"]
   end
   subgraph Servidor["servidor (ou qualquer máquina)"]
     bin["habit-idle<br/>Go, porta 3002"]
@@ -94,7 +94,7 @@ O [`scripts/deploy.sh`](scripts/deploy.sh) faz isso e roda o
 systemd, backup semanal e proxy. Ajuste os caminhos para a sua máquina.
 
 **No iPhone:** abra o endereço no Safari, toque em **Compartilhar › Adicionar à
-Tela de Início** e abra o Rasko pelo ícone.
+Tela de Início** e abra o Holo pelo ícone.
 
 ## Desenvolvimento
 
@@ -103,7 +103,7 @@ go test ./...                                                 # testes
 go run ./cmd/habit-idle                                       # servidor local
 HABIT_IDLE_DB=./data/demo.db go run ./cmd/habit-idle demo     # banco novo com 20 dias de dados
 go run ./cmd/habit-idle catalog                               # baixa de novo o catálogo do TCGdex
-go run ./scripts/icon                                         # regera os ícones do app
+go run ./scripts/icon                                         # redesenha o ícone (duas cartas em leque)
 ```
 
 Os números da coleção ficam em
@@ -119,6 +119,5 @@ o aviso de copyright. Pra uso comercial, fale comigo.
 Pokémon e as imagens das cartas são da Nintendo, Creatures, GAME FREAK e The
 Pokémon Company; este projeto não tem ligação com elas e é para uso pessoal.
 Os dados do catálogo vêm do [TCGdex](https://github.com/tcgdex/cards-database)
-(MIT). A arte pixel é do [0x72 DungeonTileset II](https://0x72.itch.io/dungeontileset-ii)
-(CC0). As fontes em `web/assets/fonts/` (Inter e Pixelify Sans) seguem a
+(MIT). A fonte em `web/assets/fonts/` (Chakra Petch) segue a
 [SIL Open Font License 1.1](https://openfontlicense.org).

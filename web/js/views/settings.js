@@ -21,7 +21,7 @@ export async function view(ctx) {
             <button type="button" class="row" data-click="reset"><span style="flex:1;color:var(--bad)">Recomeçar a coleção do zero</span><span class="chev" aria-hidden="true">›</span></button>
           </div></div>
         <div class="card small muted" style="padding:12px;line-height:1.6">
-          <div style="display:flex;justify-content:space-between"><span style="font-size:15px;color:var(--text);font-weight:700">Rasko</span><span>protótipo</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="font-size:15px;color:var(--text);font-weight:700">Holo</span><span>protótipo</span></div>
           <div>Cartas e imagens: TCGdex. Pokémon é marca da Nintendo, Creatures, GAME FREAK e The Pokémon Company; uso pessoal.</div>
         </div>
       </div></div>${nav('#/ajustes')}`,
