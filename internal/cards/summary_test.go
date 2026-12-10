@@ -42,3 +42,18 @@ func TestFalhaComColecaoVaziaTambemZeraASequencia(t *testing.T) {
 		t.Fatalf("got %+v", got)
 	}
 }
+
+func TestRecentesSaoAsUltimasCartasGanhasQueAindaTem(t *testing.T) {
+	pulls := []Pull{
+		{Day: "2026-12-01", Kind: DayPack, Card: "c", Delta: 1},
+		{Day: "2026-12-02", Kind: DayPack, Card: "u", Delta: 1},
+		{Day: "2026-12-03", Kind: DayPack, Card: "r", Delta: 1},
+		{Day: "2026-12-04", Kind: DayPack, Card: "u", Delta: -1},
+		{Day: "2026-12-05", Kind: WeekPack, Card: "x", Delta: 1},
+		{Day: "2026-12-06", Kind: DayPack, Card: "c", Delta: 1},
+	}
+	got := Summarize(pulls, oneEach()).Recent
+	if want := []string{"c", "x", "r"}; !reflect.DeepEqual(got, want) {
+		t.Fatalf("recentes = %v", got)
+	}
+}

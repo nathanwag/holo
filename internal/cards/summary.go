@@ -13,11 +13,12 @@ type Summary struct {
 	DexTotal int            `json:"dexTotal"`
 	Streak   int            `json:"streak"` // dias completos seguidos
 	Sets     []SetProgress  `json:"sets"`
+	Recent   []string       `json:"recent"` // cartas que tem, da ganha mais recente para a mais antiga
 }
 
 // Summarize soma as viradas na coleção atual.
 func Summarize(pulls []Pull, cat *Catalog) Summary {
-	s := Summary{Owned: map[string]int{}, DexTotal: DexTotal, Sets: []SetProgress{}}
+	s := Summary{Owned: map[string]int{}, DexTotal: DexTotal, Sets: []SetProgress{}, Recent: []string{}}
 	for _, p := range pulls {
 		if p.Card != "" {
 			s.Owned[p.Card] += p.Delta
@@ -31,6 +32,14 @@ func Summarize(pulls []Pull, cat *Catalog) Summary {
 			} else {
 				s.Streak = 0
 			}
+		}
+	}
+	seen := map[string]bool{}
+	for i := len(pulls) - 1; i >= 0; i-- {
+		id := pulls[i].Card
+		if pulls[i].Delta > 0 && s.Owned[id] > 0 && !seen[id] {
+			seen[id] = true
+			s.Recent = append(s.Recent, id)
 		}
 	}
 	dex := map[int]bool{}

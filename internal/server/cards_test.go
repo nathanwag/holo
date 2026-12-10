@@ -146,3 +146,42 @@ func TestRecomecarAColecaoMantemOsHabitos(t *testing.T) {
 		t.Fatalf("estado %+v, hoje %+v", st, today)
 	}
 }
+
+func TestEstadoEAlbumTrazemAsCartasRecentes(t *testing.T) {
+	a := ganharUmPikachu(t)
+	var st struct {
+		Recent []struct{ Name string } `json:"recent"`
+	}
+	a.do("GET", "/api/state", nil, &st)
+	if len(st.Recent) != 1 || st.Recent[0].Name != "Pikachu" {
+		t.Fatalf("state recent = %+v", st.Recent)
+	}
+	var c struct {
+		Recent []struct{ Name string } `json:"recent"`
+	}
+	a.do("GET", "/api/collection", nil, &c)
+	if len(c.Recent) != 1 || c.Recent[0].Name != "Pikachu" {
+		t.Fatalf("collection recent = %+v", c.Recent)
+	}
+}
+
+func TestSetMostraTodasAsCartasDeleComQuantasTem(t *testing.T) {
+	a := ganharUmPikachu(t)
+	var s struct {
+		Set   struct{ Name string } `json:"set"`
+		Slots []struct {
+			ID     string `json:"id"`
+			Number string `json:"number"`
+			Count  int    `json:"count"`
+		} `json:"slots"`
+	}
+	if code := a.do("GET", "/api/collection?set=base1", nil, &s); code != 200 {
+		t.Fatalf("set = %d", code)
+	}
+	if s.Set.Name != "Base Set" || len(s.Slots) != 1 || s.Slots[0].Number != "58" || s.Slots[0].Count != 1 {
+		t.Fatalf("set = %+v", s)
+	}
+	if code := a.do("GET", "/api/collection?set=nao-existe", nil, nil); code != 404 {
+		t.Fatalf("set desconhecido = %d", code)
+	}
+}

@@ -3,6 +3,7 @@ package server
 import (
 	"database/sql"
 	"net/http"
+	"strings"
 
 	"habit-idle/internal/cards"
 	"habit-idle/internal/core"
@@ -109,8 +110,22 @@ func (s *srv) state(w http.ResponseWriter, r *http.Request) {
 		"day": day, "items": items, "missions": missions, "done": done,
 		"streak": sum.Streak, "dex": sum.Dex, "dexTotal": sum.DexTotal,
 		"owned": len(sum.Owned), "catalogSize": len(s.Catalog.Cards),
-		"unseen": unseen,
+		"unseen": unseen, "recent": s.cardsOf(sum.Recent, 3),
 	})
+}
+
+// cardsOf: as primeiras n cartas dos ids, inteiras.
+func (s *srv) cardsOf(ids []string, n int) []cards.Card {
+	out := []cards.Card{}
+	for _, id := range ids {
+		if len(out) == n {
+			break
+		}
+		if c, ok := s.Catalog.Card(id); ok {
+			out = append(out, c)
+		}
+	}
+	return out
 }
 
 func (s *srv) show(p cards.Pull) shownPull {
@@ -134,8 +149,15 @@ type ownedCard struct {
 	Count int `json:"count"`
 }
 
-// collection: o álbum. Os sets todos (com quantas cartas o jogador tem) e as
-// cartas dele, na ordem do catálogo.
+type slot struct {
+	cards.Card
+	Number string `json:"number"` // número da carta no set
+	Count  int    `json:"count"`
+}
+
+// collection: o álbum. Os sets todos (com quantas cartas o jogador tem), as
+// cartas dele na ordem do catálogo e as mais recentes. Com ?set=<id>, todas
+// as cartas daquele set, com quantas ele tem de cada.
 func (s *srv) collection(w http.ResponseWriter, r *http.Request) {
 	ps, err := db.Pulls(s.DB)
 	if err != nil {
@@ -143,13 +165,34 @@ func (s *srv) collection(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	sum := cards.Summarize(plain(ps), s.Catalog)
+	if id := r.URL.Query().Get("set"); id != "" {
+		s.setPage(w, id, sum)
+		return
+	}
 	list := []ownedCard{}
 	for _, c := range s.Catalog.Cards {
 		if n := sum.Owned[c.ID]; n > 0 {
 			list = append(list, ownedCard{Card: c, Count: n})
 		}
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"sets": sum.Sets, "cards": list, "dex": sum.Dex, "dexTotal": sum.DexTotal})
+	writeJSON(w, http.StatusOK, map[string]any{"sets": sum.Sets, "cards": list, "dex": sum.Dex, "dexTotal": sum.DexTotal, "recent": s.cardsOf(sum.Recent, 9)})
+}
+
+func (s *srv) setPage(w http.ResponseWriter, id string, sum cards.Summary) {
+	for _, p := range sum.Sets {
+		if p.ID != id {
+			continue
+		}
+		slots := []slot{}
+		for _, c := range s.Catalog.Cards {
+			if c.Set == id {
+				slots = append(slots, slot{Card: c, Number: strings.TrimPrefix(c.ID, id+"-"), Count: sum.Owned[c.ID]})
+			}
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"set": p, "slots": slots})
+		return
+	}
+	writeJSON(w, http.StatusNotFound, map[string]string{"error": "set não existe"})
 }
 
 func (s *srv) resetCards(w http.ResponseWriter, r *http.Request) {
