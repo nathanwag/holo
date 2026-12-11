@@ -2,9 +2,7 @@
 
 Atualizado: 2026-12-11 por Claude Code
 
-Nenhuma tarefa em andamento. O `main` está no GitHub e no servidor: Hoje na
-opção F, app em preto e branco (paleta do ícone) e perda semanal por vez que
-faltou. O usuário aprovou Hoje, Hábitos e Coleção no iPhone.
+Nenhuma tarefa em andamento; `main` no GitHub e no servidor.
 
 ## Esperando o usuário
 - Confirmar depois de usar o app: ritmo da coleção (o demo perde mais do que
