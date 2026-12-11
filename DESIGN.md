@@ -202,6 +202,10 @@ O que o usuário aprovou e rejeitou, com a data. Siga sem perguntar de novo; dec
 - Rejeitadas: A · Fichário (branca, lista estilo Things) e C · Placar (estilo Duolingo). Motivo: o usuário gostou mais da B; da A só a grade.
 - O usuário enjoou do pixel art escuro com dourado (Apollo) e quis algo mais prático e direto, ainda com cara de jogo.
 
+### iPhone na tela inicial (11/12/2026)
+
+- **Barra de status preta sólida (`black`), aprovada depois de testada no iPhone.** Com a translúcida a barra de abas ficava fora do lugar (subia ou era cortada embaixo). Não voltar para `black-translucent`; detalhe em `docs/ARQUITETURA.md`.
+
 ### Direção anterior (até 10/12/2026, substituída)
 
 O visual é o "L1 Apollo" do canvas de design (telas `M-*`): https://claude.ai/artifact/EMqnb19jYs5aef2X51kq2f
