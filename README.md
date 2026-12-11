@@ -103,7 +103,7 @@ go test ./...                                                 # testes
 go run ./cmd/habit-idle                                       # servidor local
 HABIT_IDLE_DB=./data/demo.db go run ./cmd/habit-idle demo     # banco novo com 20 dias de dados
 go run ./cmd/habit-idle catalog                               # baixa de novo o catálogo do TCGdex
-go run ./scripts/icon                                         # redesenha o ícone (duas cartas em leque)
+go run ./scripts/icon                                         # redesenha o ícone (contorno de carta com brilho, sobre preto)
 ```
 
 Os números da coleção ficam em

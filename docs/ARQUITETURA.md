@@ -17,7 +17,7 @@
   toque, perdas embaixo) e Coleção (`#/album`; `#/album?set=<id>` mostra o set
   inteiro em 3 colunas, bolso vazio com o número da carta).
 - Ícone do app: `go run ./scripts/icon` desenha em Go (vetorial, 4×4 amostras
-  por pixel) as duas cartas em leque e grava `web/assets/icons/*.png`.
+  por pixel) o contorno de carta com brilho e grava `web/assets/icons/*.png`.
 - Cores e componentes da B · Vitrine (`DESIGN.md`) em `css/app.css`; Chakra
   Petch em `web/assets/fonts` (nada carregado de fora). Input com 16px para o
   Safari não dar zoom.
