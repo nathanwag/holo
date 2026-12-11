@@ -25,3 +25,5 @@
   cada tela rola; a barra de abas é o último filho, fora da rolagem. Não volte
   para `100dvh` com barra `sticky`: no iPhone em tela cheia a barra às vezes
   subia (altura errada no iOS e quique da rolagem).
+- Os arquivos de `web/` saem com `Cache-Control: no-cache`: sem isso o app na
+  tela inicial do iPhone continuava com o CSS/JS de antes do deploy.

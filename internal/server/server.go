@@ -60,7 +60,13 @@ func New(d Deps) http.Handler {
 	mux.HandleFunc("GET /api/backup", s.exportBackup)
 	mux.HandleFunc("PUT /api/backup", s.importBackup)
 	if d.Web != nil {
-		mux.Handle("/", http.FileServerFS(d.Web))
+		files := http.FileServerFS(d.Web)
+		// Os arquivos embutidos não têm data nem ETag: sem no-cache o iPhone
+		// segue com o CSS/JS de antes do deploy.
+		mux.Handle("/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Set("Cache-Control", "no-cache")
+			files.ServeHTTP(w, r)
+		}))
 	}
 	return mux
 }
