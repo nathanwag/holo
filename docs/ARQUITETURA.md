@@ -21,3 +21,7 @@
 - Cores e componentes da B · Vitrine (`DESIGN.md`) em `css/app.css`; Chakra
   Petch em `web/assets/fonts` (nada carregado de fora). Input com 16px para o
   Safari não dar zoom.
+- App shell: `#app` é `position:fixed` na tela inteira e só a `.content` de
+  cada tela rola; a barra de abas é o último filho, fora da rolagem. Não volte
+  para `100dvh` com barra `sticky`: no iPhone em tela cheia a barra às vezes
+  subia (altura errada no iOS e quique da rolagem).

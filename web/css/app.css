@@ -15,7 +15,7 @@
 }
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 'Chakra Petch',system-ui,sans-serif;-webkit-text-size-adjust:100%}
-body{min-height:100dvh}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 ::selection{background:var(--accent);color:var(--accent-ink)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 a{color:var(--accent);text-underline-offset:3px}
@@ -26,30 +26,34 @@ button{cursor:pointer}
 .num{font-variant-numeric:tabular-nums}
 
 /* Em tela cheia no iPhone (status bar black-translucent) a página começa atrás da hora:
-   o recuo vem do próprio iOS, e a faixa fixa esconde o que rola por baixo dela. */
-#app{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+   o recuo vem do próprio iOS, e a faixa fixa esconde o que rola por baixo dela.
+   App shell: #app fixo na tela inteira e só a .content rola. Com 100dvh e a barra
+   sticky, o iOS às vezes calcula a altura sem a faixa da hora (ou após o teclado)
+   e a barra de abas subia; o quique da rolagem também a arrastava. */
+#app{position:fixed;inset:0;max-width:480px;margin:0 auto;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
-#view{flex:1;display:flex;flex-direction:column}
-.content{flex:1;padding-bottom:24px}
+#view{flex:1;min-height:0;display:flex;flex-direction:column}
+.content{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:24px}
+.content:last-child{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))} /* tela sem barra de abas: livra a barrinha do iPhone */
 
 .card{background:var(--surface);border:1.5px solid var(--line);border-radius:14px}
 .sec{font-size:13px;color:var(--muted);margin:0 0 8px 2px}
 .title{font-size:28px;font-weight:700;line-height:1;margin:0}
-.pad{padding:0 var(--gutter)}
+.pad{padding-inline:var(--gutter)}
 .stack{display:flex;flex-direction:column;gap:16px}
 .empty{padding:24px 8px;text-align:center;color:var(--muted)}
 .err{color:var(--bad);font-size:13px;min-height:18px;margin:0}
 
 /* Cabeçalho das telas principais e das internas (com voltar). */
 .head{padding:20px var(--gutter) 14px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-.top{display:flex;align-items:center;gap:4px;padding:6px var(--gutter) 6px 6px;background:var(--bg);border-bottom:1px solid var(--line-soft);position:sticky;top:env(safe-area-inset-top,0px);z-index:2}
+.top{display:flex;align-items:center;gap:4px;padding:6px var(--gutter) 6px 6px;background:var(--bg);border-bottom:1px solid var(--line-soft);flex-shrink:0;z-index:2}
 .top h1{font-size:19px;font-weight:700;margin:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .top a:not(.back){color:var(--accent);text-decoration:none;padding:12px 0}
 .back{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--text);background:none;border:0;border-radius:12px}
 .pill{font-weight:700;font-size:15px;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:4px 12px;white-space:nowrap}
 
 /* Barra de baixo. */
-.nav{position:sticky;bottom:0;z-index:10;margin-top:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;font-size:13px;background:var(--bar);border-top:1px solid var(--line-soft);padding-bottom:env(safe-area-inset-bottom)}
+.nav{flex-shrink:0;z-index:10;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;font-size:13px;background:var(--bar);border-top:1px solid var(--line-soft);padding-bottom:env(safe-area-inset-bottom)}
 .nav a{padding:14px 0 18px;text-decoration:none;color:var(--faint)}
 .nav a[aria-current=page]{color:var(--accent);font-weight:700}
 
