@@ -3,7 +3,8 @@
 Atualizado: 2026-12-11 por Claude Code
 
 Nenhuma tarefa em andamento; `main` no GitHub e no servidor (Pokédex, carta
-cheia, animação da rara, correção de dias passados, README revisado).
+cheia, animação da rara, correção de dias passados, README revisado,
+backup só na versão 2). Servidor sem restos da torre (banco e backups conferidos).
 
 ## Esperando o usuário
 - Confirmar depois de usar o app: ritmo com o pacote de 5 cartas por dia
