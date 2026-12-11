@@ -202,6 +202,12 @@ O que o usuário aprovou e rejeitou, com a data. Siga sem perguntar de novo; dec
 - Rejeitadas: A · Fichário (branca, lista estilo Things) e C · Placar (estilo Duolingo). Motivo: o usuário gostou mais da B; da A só a grade.
 - O usuário enjoou do pixel art escuro com dourado (Apollo) e quis algo mais prático e direto, ainda com cara de jogo.
 
+### Tela Hoje, nova rodada (11/12/2026)
+
+- O usuário não estava gostando da Hoje (cores e estrutura) e pediu opções seguindo o ícone (preto `#111111`, branco, brilho de 4 pontas). Protótipo: `docs/prototipos/2026-12-11-hoje.html` (A Contorno, B Lista direta, C Carta do dia, D Semana em cartas).
+- **Escolhida: mistura.** Topo da **C** (carta em contorno no centro com o progresso dos diários e o brilho quando o dia fecha); **Todo dia** como a lista da **B** (linhas com círculo de marcar, não blocos); **Na semana** como a **D** (blocos com barra segmentada `x/y`), com os rótulos de seção da D ("Todo dia 1/1", "Na semana").
+- Rejeitado: hábitos diários como blocos/cards (A, D); a lista da B para os semanais; a faixa de 7 dias da D (não pedida).
+
 ### iPhone na tela inicial (11/12/2026)
 
 - **Barra de status preta sólida (`black`), aprovada depois de testada no iPhone.** Com a translúcida a barra de abas ficava fora do lugar (subia ou era cortada embaixo). Não voltar para `black-translucent`; detalhe em `docs/ARQUITETURA.md`.
