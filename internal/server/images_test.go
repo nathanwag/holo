@@ -48,3 +48,36 @@ func TestImagemDaCartaVemDoTCGdexUmaVezEFicaGuardada(t *testing.T) {
 		}
 	}
 }
+
+func TestArteDoPokemonVemDaPokeAPIUmaVez(t *testing.T) {
+	hits := 0
+	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/25.png" {
+			http.NotFound(w, r)
+			return
+		}
+		hits++
+		w.Write([]byte("png!"))
+	}))
+	defer up.Close()
+	d, _ := db.Open(":memory:")
+	defer d.Close()
+	h := New(Deps{DB: d, Catalog: cards.NewCatalog(nil, nil), Images: t.TempDir(), Fetch: up.Client(), Artwork: up.URL})
+	for range 2 {
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, httptest.NewRequest("GET", "/api/pokemon/25", nil))
+		if rec.Code != 200 || rec.Body.String() != "png!" || rec.Header().Get("Content-Type") != "image/png" {
+			t.Fatalf("got %d %q", rec.Code, rec.Body.String())
+		}
+	}
+	if hits != 1 {
+		t.Fatalf("baixou %d vezes", hits)
+	}
+	for _, p := range []string{"/api/pokemon/0", "/api/pokemon/1026", "/api/pokemon/abc", "/api/pokemon/..%2f1"} {
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, httptest.NewRequest("GET", p, nil))
+		if rec.Code == 200 {
+			t.Errorf("%s = 200", p)
+		}
+	}
+}

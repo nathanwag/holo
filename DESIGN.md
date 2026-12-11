@@ -162,6 +162,9 @@ Blocos com 14px, vitrine com 18px, cartas com 7px, círculo de marcar de 24px. B
 - **Abertura:** cada carta nova começa virada (verso listrado com DIA, SEMANA ou REPETIDAS) e vira no toque, sem entregar a raridade. Rara e pacote da semana: o verso treme e acende 0,7 s e a carta vira com um pulo e um reflexo. Ultra rara e especial: vai para o centro (fundo escuro), vira grande e balança com o reflexo; toque para guardar. Movimento reduzido: só vira.
 - **Coleção:** grade de 3 colunas; bolso vazio é um retângulo vitrine com o número da carta.
 
+### Pokédex
+- Tela própria (`#/pokedex`), aberta pelo bloco da Pokédex na Coleção. Os 1025 Pokémon por geração (Kanto a Paldea, em seções que abrem e fecham; abre a primeira com algum liberado), grade de 4 colunas com a arte oficial. Quem não foi liberado aparece em silhueta preta, só com o número; liberado mostra a arte e o nome. Pedido em 11/12/2026.
+
 ### Carta cheia
 - Toque numa carta da Coleção (últimas cartas e sets) abre a carta grande num `<dialog>` escuro, com nome e raridade embaixo e ✕ no canto. Ultra rara e especial inclinam com o dedo, com o brilho holo acompanhando (sem inclinar com movimento reduzido). Pedido em 11/12/2026.
 

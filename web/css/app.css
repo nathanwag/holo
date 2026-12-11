@@ -125,6 +125,17 @@ button:disabled{opacity:.5;cursor:default}
 .sleeves .empty-slot{aspect-ratio:245/342;border-radius:7px;background:var(--surface);border:1px solid var(--line-soft);display:grid;place-items:center;color:var(--faint);font-size:12px;font-variant-numeric:tabular-nums}
 .dexbar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:12px}
 .dexbar i{display:block;height:100%;background:var(--accent)}
+.dexcard{display:block;padding:16px;border-radius:18px;color:var(--text);text-decoration:none}
+/* Pokédex: quem não foi liberado fica em silhueta. */
+.gen{border-top:1px solid var(--line-soft)}
+.gen summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;cursor:pointer;list-style:none;font-weight:700}
+.gen summary::-webkit-details-marker{display:none}
+.mons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding-bottom:16px}
+.mon{margin:0;text-align:center;background:var(--surface);border-radius:12px;padding:6px 4px 8px}
+.mon img{display:block;width:100%;height:auto;aspect-ratio:1;filter:brightness(0);opacity:.55}
+.mon.have img{filter:none;opacity:1}
+.mon figcaption{font-size:11px;color:var(--faint);line-height:1.25;min-height:2.5em}
+.mon b{display:block;color:var(--text);font-weight:700;font-size:12px;overflow-wrap:anywhere}
 .more{color:var(--muted);font-size:13px;cursor:pointer;padding:10px 0;list-style:none}
 .more::-webkit-details-marker{display:none}
 

@@ -72,3 +72,15 @@ func TestSequenciaContaDiasNaoCartas(t *testing.T) {
 		t.Fatalf("sequência = %d, quer 2", got.Streak)
 	}
 }
+
+func TestPokedexTemOs1025NomesEMarcaOsQueOJogadorTem(t *testing.T) {
+	names := PokemonNames()
+	if len(names) != DexTotal || names[0] != "Bulbasaur" || names[24] != "Pikachu" || names[1024] != "Pecharunt" {
+		t.Fatalf("nomes: %d %q %q", len(names), names[0], names[len(names)-1])
+	}
+	pulls := []Pull{{Day: "2026-12-08", Kind: DayPack, Card: "r", Delta: 1}, {Day: "2026-12-08", Kind: DayPack, Card: "x", Delta: 1}}
+	got := Summarize(pulls, oneEach()).Species // r e x são do Pokémon 3
+	if len(got) != 1 || !got[3] {
+		t.Fatalf("species = %v", got)
+	}
+}

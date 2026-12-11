@@ -6,6 +6,9 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"strconv"
+
+	"habit-idle/internal/cards"
 )
 
 // cardImage serve a imagem da carta. Na primeira vez baixa do TCGdex e guarda
@@ -55,4 +58,23 @@ func (s *srv) download(url, path string) error {
 		return err
 	}
 	return os.Rename(tmp.Name(), path)
+}
+
+// pokemonArt serve a arte oficial do Pokémon n (PokeAPI), guardada na primeira vez.
+func (s *srv) pokemonArt(w http.ResponseWriter, r *http.Request) {
+	n, err := strconv.Atoi(r.PathValue("n"))
+	if err != nil || n < 1 || n > cards.DexTotal {
+		http.NotFound(w, r)
+		return
+	}
+	path := filepath.Join(s.Images, "pokemon", strconv.Itoa(n)+".png")
+	if _, err := os.Stat(path); err != nil {
+		if err := s.download(s.Artwork+"/"+strconv.Itoa(n)+".png", path); err != nil {
+			http.Error(w, err.Error(), http.StatusBadGateway)
+			return
+		}
+	}
+	w.Header().Set("Content-Type", "image/png")
+	w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+	http.ServeFile(w, r, path)
 }

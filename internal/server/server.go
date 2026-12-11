@@ -20,7 +20,8 @@ type Deps struct {
 	// Catalog: as cartas que os pacotes sorteiam (padrão: o embutido).
 	Catalog *cards.Catalog
 	Images  string       // pasta das imagens de carta já baixadas
-	Fetch   *http.Client // para baixar as imagens do TCGdex
+	Fetch   *http.Client // para baixar as imagens do TCGdex e do PokeAPI
+	Artwork string       // base da arte oficial dos Pokémon ({n}.png)
 }
 
 type srv struct{ Deps }
@@ -34,6 +35,9 @@ func New(d Deps) http.Handler {
 	}
 	if d.Images == "" {
 		d.Images = filepath.Join(os.TempDir(), "habit-idle-cards")
+	}
+	if d.Artwork == "" {
+		d.Artwork = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork"
 	}
 	if d.Fetch == nil {
 		d.Fetch = &http.Client{Timeout: 30 * time.Second}
@@ -56,6 +60,8 @@ func New(d Deps) http.Handler {
 	mux.HandleFunc("PUT /api/seen", s.seen)
 	mux.HandleFunc("GET /api/collection", s.collection)
 	mux.HandleFunc("GET /api/cards/{id}/{size}", s.cardImage)
+	mux.HandleFunc("GET /api/pokedex", s.pokedex)
+	mux.HandleFunc("GET /api/pokemon/{n}", s.pokemonArt)
 	mux.HandleFunc("GET /api/backup", s.exportBackup)
 	mux.HandleFunc("PUT /api/backup", s.importBackup)
 	if d.Web != nil {

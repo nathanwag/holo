@@ -7,11 +7,13 @@ import * as habitForm from './views/habit-form.js';
 import * as settings from './views/settings.js';
 import * as virada from './views/virada.js';
 import * as album from './views/album.js';
+import * as pokedex from './views/pokedex.js';
 
 const routes = {
   '/': today,
   '/virada': virada,
   '/album': album,
+  '/pokedex': pokedex,
   '/habitos': habits,
   '/habito': habit,
   '/habito/novo': habitForm,

@@ -43,9 +43,9 @@ export async function view(ctx) {
     html: html`<div class="content">
       <div class="head"><h1 class="title">Coleção</h1></div>
       <div class="pad stack">
-        <div class="card" style="padding:16px;border-radius:18px"><div class="small muted">Pokédex</div>
+        <a class="card dexcard" href="#/pokedex" aria-label="Abrir a Pokédex: ${c.dex} de ${c.dexTotal}"><div class="small muted" style="display:flex;justify-content:space-between"><span>Pokédex</span><span>abrir ›</span></div>
           <div class="big-num">${c.dex} <span class="small muted" style="font-size:18px;font-weight:400">/ ${c.dexTotal}</span></div>
-          <div class="dexbar" role="img" aria-label="${pct(c.dex, c.dexTotal)}% da Pokédex"><i style="width:${Math.max(pct(c.dex, c.dexTotal), c.dex ? 1 : 0)}%"></i></div></div>
+          <div class="dexbar" aria-hidden="true"><i style="width:${Math.max(pct(c.dex, c.dexTotal), c.dex ? 1 : 0)}%"></i></div></a>
         ${c.recent.length ? html`<div><div class="sec">Últimas cartas</div><div class="sleeves">${c.recent.map((x) => sleeve({ ...x, count: 1 }))}</div></div>`
           : html`<p class="empty">Nenhuma carta ainda. Feche um dia para abrir o primeiro pacote.</p>`}
         ${started.length ? html`<div><div class="sec">Sets começados</div>${started.map(row)}</div>` : ''}

@@ -187,3 +187,33 @@ func TestSetMostraTodasAsCartasDeleComQuantasTem(t *testing.T) {
 		t.Fatalf("set desconhecido = %d", code)
 	}
 }
+
+func TestPokedexMostraOsQueTemComNomeEOsOutrosEmSilhueta(t *testing.T) {
+	a := ganharUmPikachu(t)
+	var p struct {
+		Have  int `json:"have"`
+		Total int `json:"total"`
+		Gens  []struct {
+			Name     string `json:"name"`
+			From, To int
+			Have     int `json:"have"`
+		} `json:"gens"`
+		Species []struct {
+			N    int    `json:"n"`
+			Name string `json:"name"`
+			Have bool   `json:"have"`
+		} `json:"species"`
+	}
+	if code := a.do("GET", "/api/pokedex", nil, &p); code != 200 {
+		t.Fatalf("status %d", code)
+	}
+	if p.Have != 1 || p.Total != 1025 || len(p.Species) != 1025 || len(p.Gens) != 9 || p.Gens[0].Name != "Kanto" || p.Gens[0].Have != 1 {
+		t.Fatalf("pokedex = have %d total %d species %d gens %+v", p.Have, p.Total, len(p.Species), p.Gens)
+	}
+	if s := p.Species[24]; s.N != 25 || !s.Have || s.Name != "Pikachu" {
+		t.Fatalf("pikachu = %+v", s)
+	}
+	if s := p.Species[0]; s.N != 1 || s.Have || s.Name != "" {
+		t.Fatalf("bulbasaur ainda não é dele: %+v", s)
+	}
+}

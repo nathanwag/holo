@@ -12,6 +12,7 @@ type SetProgress struct {
 type Summary struct {
 	Owned    map[string]int `json:"owned"` // id → cópias
 	Dex      int            `json:"dex"`   // Pokémon diferentes em alguma carta
+	Species  map[int]bool   `json:"-"`     // os números desses Pokémon
 	DexTotal int            `json:"dexTotal"`
 	Streak   int            `json:"streak"` // dias completos seguidos
 	Sets     []SetProgress  `json:"sets"`
@@ -61,6 +62,7 @@ func Summarize(pulls []Pull, cat *Catalog) Summary {
 		}
 	}
 	s.Dex = len(dex)
+	s.Species = dex
 	total := map[string]int{}
 	for _, c := range cat.Cards {
 		total[c.Set]++

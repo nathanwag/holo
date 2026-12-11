@@ -192,3 +192,42 @@ func (s *srv) setPage(w http.ResponseWriter, id string, sum cards.Summary) {
 	}
 	writeJSON(w, http.StatusNotFound, map[string]string{"error": "set não existe"})
 }
+
+// pokedex: os 1025 Pokémon por geração. O nome só vai para os que o jogador
+// tem; os outros a tela mostra em silhueta.
+func (s *srv) pokedex(w http.ResponseWriter, r *http.Request) {
+	ps, err := db.Pulls(s.DB)
+	if err != nil {
+		fail(w, err)
+		return
+	}
+	sum := cards.Summarize(plain(ps), s.Catalog)
+	type species struct {
+		N    int    `json:"n"`
+		Name string `json:"name,omitempty"`
+		Have bool   `json:"have"`
+	}
+	type gen struct {
+		cards.Gen
+		Have int `json:"have"`
+	}
+	names := cards.PokemonNames()
+	list := make([]species, len(names))
+	for i, name := range names {
+		n := i + 1
+		list[i] = species{N: n}
+		if sum.Species[n] {
+			list[i].Name, list[i].Have = name, true
+		}
+	}
+	gens := make([]gen, len(cards.Gens))
+	for i, g := range cards.Gens {
+		gens[i].Gen = g
+		for n := g.From; n <= g.To; n++ {
+			if sum.Species[n] {
+				gens[i].Have++
+			}
+		}
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"have": sum.Dex, "total": len(names), "gens": gens, "species": list})
+}
