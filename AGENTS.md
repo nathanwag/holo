@@ -103,6 +103,5 @@ Como as telas são montadas (rotas, `view(ctx)`, eventos, retorno, sprites, cena
 
 ## Verificar o app rodando
 
-Subir uma instância descartável e dirigir a tela com prova (prints, árvore de
-acessibilidade, estado da API): `.claude/skills/verify-habit-idle/SKILL.md`
-(mapa de features em `features/`). Nunca verifique no servidor.
+Localmente, com uma instância do demo (`HABIT_IDLE_DB=./data/demo.db`).
+Nunca verifique no servidor.
