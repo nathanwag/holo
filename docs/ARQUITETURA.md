@@ -25,8 +25,9 @@
   cada tela rola; a barra de abas é o último filho, fora da rolagem. Não volte
   para `100dvh` com barra `sticky`: no iPhone em tela cheia a barra às vezes
   subia (altura errada no iOS e quique da rolagem).
-  Aberto da tela inicial, o iOS às vezes informa `innerHeight` = tela − barra
-  de status (879 em vez de 926): `fitStandalone` (`app.js`) põe em `--app-h`
-  a altura da tela, que vira a altura do `#app`.
+  Barra de status `black`, não `black-translucent`: com a translúcida o iOS
+  às vezes dá à página a altura da tela menos a barra de status (879 de 926)
+  e não pinta os 47 pontos de baixo; nenhum CSS alcança essa faixa. A meta só
+  vale ao pôr o app de novo na tela inicial.
 - Os arquivos de `web/` saem com `Cache-Control: no-cache`: sem isso o app na
   tela inicial do iPhone continuava com o CSS/JS de antes do deploy.

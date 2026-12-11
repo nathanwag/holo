@@ -26,12 +26,12 @@ button{cursor:pointer}
 .small{font-size:13px}
 .num{font-variant-numeric:tabular-nums}
 
-/* Em tela cheia no iPhone (status bar black-translucent) a página começa atrás da hora:
-   o recuo vem do próprio iOS, e a faixa fixa esconde o que rola por baixo dela.
+/* Se a página começar atrás da hora (safe-area-inset-top > 0), o recuo vem do iOS e a
+   faixa fixa esconde o que rola por baixo dela. Com a barra de status black é 0.
    App shell: #app fixo na tela inteira e só a .content rola. Com 100dvh e a barra
    sticky, o iOS às vezes calcula a altura sem a faixa da hora (ou após o teclado)
    e a barra de abas subia; o quique da rolagem também a arrastava. */
-#app{position:fixed;inset:0;height:var(--app-h,auto);max-width:480px;margin:0 auto;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+#app{position:fixed;inset:0;max-width:480px;margin:0 auto;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
 #view{flex:1;min-height:0;display:flex;flex-direction:column}
 .content{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:24px}

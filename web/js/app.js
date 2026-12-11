@@ -21,18 +21,6 @@ const routes = {
 
 const view = document.getElementById('view');
 let actions = {};
-
-// iPhone na tela inicial: o iOS às vezes informa a altura sem a barra de status
-// (innerHeight = tela - 47) e a barra de abas sobe. Lá o app sempre ocupa a tela
-// inteira, então a altura certa é a da tela.
-function fitStandalone() {
-  if (!navigator.standalone) return;
-  const h = matchMedia('(orientation: portrait)').matches
-    ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
-  document.documentElement.style.setProperty('--app-h', `${h}px`);
-}
-fitStandalone();
-addEventListener('resize', fitStandalone);
 let lastPath = null;
 
 // Foco a devolver depois de redesenhar a mesma tela (marcar um hábito recria o botão).
