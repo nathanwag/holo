@@ -8,7 +8,7 @@ export async function view() {
   const row = (h) => html`<a class="row" href="#/habito?id=${h.id}">
       <span style="flex:1;min-width:0"><span style="display:block;font-weight:600">${h.name}</span>
       <span class="small muted">${scheduleText(h.current.schedule)}</span></span>
-      <span style="font-size:16px;color:${h.streak >= 7 ? 'var(--accent)' : 'var(--text)'}">${h.streak}${h.current.schedule.kind === 'weekly' ? ' sem' : 'd'}</span></a>`;
+      <span class="num" style="font-size:16px;color:${h.streak >= 7 ? 'var(--accent)' : 'var(--text)'}">${h.streak}${h.current.schedule.kind === 'weekly' ? ' sem' : 'd'}</span></a>`;
   return {
     html: html`<div class="content">
       <div class="head"><h1 class="title">Hábitos</h1><a class="btn sm" href="#/habito/novo">${icons.plus}Novo</a></div>

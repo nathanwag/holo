@@ -1,5 +1,5 @@
 import { api } from './api.js';
-import { toString, toast } from './ui.js';
+import { html, toString, toast, clearToast } from './ui.js';
 import * as today from './views/today.js';
 import * as habits from './views/habits.js';
 import * as habit from './views/habit.js';
@@ -21,20 +21,48 @@ const routes = {
 
 const view = document.getElementById('view');
 let actions = {};
+let lastPath = null;
+
+// Foco a devolver depois de redesenhar a mesma tela (marcar um hábito recria o botão).
+function focusKey() {
+  const el = document.activeElement;
+  if (!el || !view.contains(el) || !el.dataset.click) return null;
+  return `[data-click="${el.dataset.click}"]${el.dataset.id ? `[data-id="${el.dataset.id}"]` : ''}${el.dataset.v ? `[data-v="${el.dataset.v}"]` : ''}`;
+}
+
+// Troca de tela: título da aba e foco no título da tela, como numa página nova.
+function settle(path, key) {
+  const h1 = view.querySelector('h1');
+  document.title = h1 ? `${h1.textContent.trim()} · Holo` : 'Holo';
+  if (path === lastPath) {
+    if (key) view.querySelector(key)?.focus();
+  } else if (lastPath !== null) clearToast({ onlyError: true }); // o erro era da tela anterior; "Backup importado" fica
+  if (path !== lastPath && lastPath !== null && h1 && !view.contains(document.activeElement)) {
+    h1.tabIndex = -1;
+    h1.focus({ preventScroll: true });
+  }
+  lastPath = path;
+}
 
 async function render() {
   const [path, query = ''] = location.hash.slice(1).split('?');
   const route = routes[path || '/'] ?? today;
   const params = Object.fromEntries(new URLSearchParams(query));
   const ctx = { path: path || '/', params, refresh: render, go: (h) => { if (location.hash === h) render(); else location.hash = h; } };
+  const key = focusKey();
   try {
     const out = await route.view(ctx);
     actions = out.actions ?? {};
     view.innerHTML = toString(out.html);
     out.mount?.(view);
   } catch (e) {
-    view.innerHTML = `<p class="empty">Não deu para carregar: ${e.message}</p>`;
+    actions = { retry: () => render() };
+    view.innerHTML = toString(html`<div class="content pad stack" style="padding-top:48px">
+      <h1 class="title">Não deu para carregar</h1>
+      <p class="muted" style="margin:0">Confira se você está na rede de casa ou no Tailscale e tente de novo. (${e.message})</p>
+      <button type="button" class="btn" data-click="retry">Tentar de novo</button></div>`);
   }
+  settle(path || '/', key);
 }
 
 // Ao abrir (ou voltar ao app): se a virada trouxe cartas ganhas ou perdidas
@@ -57,7 +85,7 @@ for (const type of ['click', 'change', 'submit']) {
     try {
       await fn(el, ev);
     } catch (e) {
-      toast(e.message);
+      toast(`${e.message}. Tente de novo.`, { error: true });
     }
   });
 }

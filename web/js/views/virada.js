@@ -30,13 +30,13 @@ export async function view(ctx) {
   const traded = s.unseen.filter((p) => p.delta < 0 && p.kind === 'dup');
   const title = gains.length ? `${gains.length} ${gains.length === 1 ? 'carta nova' : 'cartas novas'}` : 'Sem carta nova';
   return {
-    html: html`${top('Virada', '#/')}
+    html: html`${top('Virada', '#/', '', false)}
     <div class="content pad stack" style="padding-top:12px">
-      <div class="stage"><h2>${title}</h2><p>${gains.length ? 'Toque para abrir.' : 'Nenhum dia fechou completo.'}</p>
+      <div class="stage"><h1>${title}</h1><p>${gains.length ? 'Toque para abrir.' : 'Nenhum dia fechou completo.'}</p>
         ${gains.length ? html`<div class="duo">${gains.map(pack)}</div>` : ''}</div>
       ${traded.map((p) => html`<p class="small muted" style="margin:0">3 repetidas de ${p.card?.name ?? p.card} viraram um pacote.</p>`)}
       ${losses.map(loss)}
-      <button type="button" class="btn" data-click="done">Pra coleção</button>
+      <button type="button" class="btn" data-click="done">Guardar na coleção</button>
     </div>`,
     actions: {
       flip(el) {
@@ -47,7 +47,7 @@ export async function view(ctx) {
       },
       async done() {
         await api.put('seen');
-        ctx.go('#/');
+        ctx.go('#/album');
       },
     },
   };

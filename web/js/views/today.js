@@ -33,7 +33,7 @@ export async function view(ctx) {
           <div class="fan" aria-hidden="true">${fan.length ? fan.map((c) => cardImg(c, 'low'))
             : html`<span class="slot">1ª carta na virada</span>`}</div>
         </a>
-        ${s.unseen.length ? html`<a class="btn" href="#/virada">Abrir ${s.unseen.length === 1 ? 'a virada' : `as ${s.unseen.length} viradas`}</a>` : ''}
+        ${s.unseen.length ? html`<a class="btn" href="#/virada">Ver a virada</a>` : ''}
         <div><div class="sec">Todo dia</div>
           ${daily.length ? html`<div class="tiles">${daily.map((i) => html`
             <button type="button" class="tile" data-click="toggle" data-id="${i.habit.id}" data-done="${i.done}" aria-pressed="${i.done}"

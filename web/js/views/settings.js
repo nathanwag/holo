@@ -16,8 +16,8 @@ export async function view(ctx) {
         <div><div class="sec">Dados</div>
           <div class="card">
             <a class="row" href="api/backup" download><span style="flex:1"><span style="display:block">Exportar backup</span><span class="small muted">hábitos, histórico e coleção num arquivo .json</span></span><span class="chev" aria-hidden="true">›</span></a>
-            <label class="row" for="importar" style="cursor:pointer"><span style="flex:1"><span style="display:block">Importar backup</span><span class="small muted">substitui tudo o que está aqui</span></span><span class="chev" aria-hidden="true">›</span></label>
-            <input id="importar" type="file" accept="application/json,.json" data-change="restore" style="position:absolute;width:1px;height:1px;opacity:0">
+            <label class="row" style="cursor:pointer"><span style="flex:1"><span style="display:block">Importar backup</span><span class="small muted">substitui tudo o que está aqui</span></span><span class="chev" aria-hidden="true">›</span>
+              <input id="importar" class="file" type="file" accept="application/json,.json" data-change="restore"></label>
             <button type="button" class="row" data-click="reset"><span style="flex:1;color:var(--bad)">Recomeçar a coleção do zero</span><span class="chev" aria-hidden="true">›</span></button>
           </div></div>
         <div class="card small muted" style="padding:12px;line-height:1.6">

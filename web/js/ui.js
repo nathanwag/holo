@@ -24,8 +24,10 @@ export const icons = {
   plus: html`<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M7 1 V13 M1 7 H13" stroke="currentColor" stroke-width="3"></path></svg>`,
 };
 
-export function top(title, backTo, extra = '') {
-  return html`<header class="top"><a class="back" href="${backTo}" aria-label="Voltar">${icons.back}</a><h1>${title}</h1>${extra}</header>`;
+// heading=false quando o título principal da tela é outro (a Virada).
+export function top(title, backTo, extra = '', heading = true) {
+  const t = heading ? html`<h1>${title}</h1>` : html`<div class="t">${title}</div>`;
+  return html`<header class="top"><a class="back" href="${backTo}" aria-label="Voltar">${icons.back}</a>${t}${extra}</header>`;
 }
 
 const TABS = [['#/', 'Hoje'], ['#/album', 'Coleção'], ['#/habitos', 'Hábitos'], ['#/ajustes', 'Ajustes']];
@@ -35,13 +37,22 @@ export function nav(current) {
     html`<a href="${href}" ${href === current ? html`aria-current="page"` : ''}>${label}</a>`)}</nav>`;
 }
 
-export function toast(msg) {
-  const el = document.createElement('div');
-  el.className = 'toast';
-  el.setAttribute('role', 'status');
-  el.textContent = msg;
-  document.body.append(el);
-  setTimeout(() => el.remove(), 2200);
+// A região #toast fica sempre no DOM (index.html): o leitor de tela só anuncia
+// texto que muda dentro de uma região que já existia. Erro fica até o toque.
+const toastEl = document.getElementById('toast');
+let toastTimer;
+export function clearToast({ onlyError = false } = {}) {
+  if (onlyError && !toastEl.classList.contains('bad')) return;
+  clearTimeout(toastTimer);
+  toastEl.textContent = '';
+}
+toastEl.addEventListener('click', () => clearToast());
+
+export function toast(msg, { error = false } = {}) {
+  clearTimeout(toastTimer);
+  toastEl.textContent = msg;
+  toastEl.classList.toggle('bad', error);
+  if (!error) toastTimer = setTimeout(() => { toastEl.textContent = ''; }, 2200);
 }
 
 export const WEEKDAYS = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];

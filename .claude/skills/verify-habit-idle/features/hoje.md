@@ -23,7 +23,7 @@ Preconditions:
 
 - `sh $V launch --demo`, `doctor` SAUDÁVEL. O seed tem 6 hábitos (4 diários, 1 em dias fixos, `Correr` 2x por semana).
 
-- **Abrir.** `sh $V ab open "$URL"`; cai na Virada: `sh $V ab find role button click --name "Pra coleção"` e `sh $V ab wait --text "Todo dia"`.
+- **Abrir.** `sh $V ab open "$URL"`; cai na Virada: `sh $V ab find role button click --name "Guardar na coleção"`, `sh $V ab wait --text "Últimas cartas"`, `sh $V ab find role link click --name "Hoje"` e `sh $V ab wait --text "Todo dia"`.
 - **Antes.** `sh $V snap hoje/01-antes` e `sh $V shot hoje/01-antes`. O link da vitrine se chama `Coleção: <n> de 1025 na Pokédex, <c> cartas`.
 - **Marcar.** `sh $V ab find role button click --name "Marcar Meditar"` e `sh $V ab wait '[aria-label="Desmarcar Meditar"]'`.
 - **Efeito gravado.** `sh $V api backup > "$EVIDENCE/hoje/02-backup.json"`: o último item de `checks` é Meditar, `day` de hoje, `done: true`. `sh $V api state` tem `done` uma unidade maior e nenhuma carta nova (a carta só sai na virada).
@@ -31,6 +31,6 @@ Preconditions:
 
 ## Gotchas
 
-- Logo depois de `Pra coleção` a tela redesenha: espere `Todo dia` e re-snapshot antes do primeiro clique, senão ele se perde.
+- Logo depois de voltar para Hoje a tela redesenha: espere `Todo dia` e re-snapshot antes do primeiro clique, senão ele se perde.
 - Dia é contado a partir da virada (06:00, America/Sao_Paulo): de madrugada "hoje" ainda é o dia anterior.
 - Marcar um dia que já virou não muda a coleção (fica só no histórico).

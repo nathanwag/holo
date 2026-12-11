@@ -79,7 +79,7 @@ export async function view(ctx) {
         leave(back);
       },
       async remove() {
-        if (!confirm(`Apagar "${f.name}" e todo o histórico dele?`)) return;
+        if (!confirm(`Apagar “${f.name}” e todo o histórico dele?`)) return;
         await api.del(`habits/${id}`);
         leave('#/habitos');
       },

@@ -7,6 +7,8 @@ colors:
   vitrine-alta: "#2a1f45"
   linha: "#33284f"
   linha-suave: "#2a2140"
+  linha-forte: "#3a2e58"
+  vitrine-baixa: "#1c1530"
   barra: "#100c18"
   texto: "#f2edfb"
   lavanda: "#a99cc6"
@@ -139,7 +141,7 @@ Coluna única de até 480px com 20px de margem lateral. Hábitos do dia em grade
 
 ## Elevation & Depth
 
-Profundidade por tom (noite → vitrine → vitrine-alta) e borda de 1,5px. A vitrine da Pokédex tem um degradê sutil de vitrine-alta para #1c1530. Sem sombras.
+Profundidade por tom (noite → vitrine → vitrine-alta) e borda de 1,5px. A vitrine da Pokédex tem um degradê sutil de vitrine-alta para vitrine-baixa, com borda linha-forte. Sem sombras. Campo de texto tem borda lavanda-fraca (a linha some sobre a vitrine).
 
 ## Shapes
 
@@ -162,6 +164,13 @@ Blocos com 14px, vitrine com 18px, pílula para a sequência, cartas com 7px. An
 
 ### Navigation
 - Barra de 4 abas em Chakra Petch 13px; a ativa fica limão.
+
+### Grade de 12 semanas
+- Feito: quadrado limão. Falhou: fundo de perda com um risco diagonal rosa (a forma diz "falhou", não só a cor). Hoje: contorno branco.
+
+### Avisos e toque
+- Toast no rodapé, acima da barra; erro tem borda rosa e fica até o toque.
+- Hover só com mouse (`@media (hover:hover)`); sem o cinza de toque do iOS nos blocos.
 
 ## Do's and Don'ts
 
