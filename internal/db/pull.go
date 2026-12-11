@@ -34,12 +34,3 @@ func SeeAllPulls(q Querier) error {
 	_, err := q.Exec("UPDATE pull SET seen = 1 WHERE seen = 0")
 	return err
 }
-
-// ResetCards apaga a coleção; hábitos e checks ficam.
-func ResetCards(q Querier) error {
-	if _, err := q.Exec("DELETE FROM pull"); err != nil {
-		return err
-	}
-	_, err := q.Exec("DELETE FROM setting WHERE key IN ('cardsStart', 'resolvedThrough')")
-	return err
-}

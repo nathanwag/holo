@@ -18,8 +18,9 @@ os hábitos. Decidido com o usuário em 10/12/2026.
 
 ## Virada
 
-A coleção começa vazia no dia em que é aberta pela primeira vez (ou depois de
-recomeçar): os checks antigos não dão carta. A cada abertura do app, cada dia
+A coleção começa vazia no dia em que é aberta pela primeira vez: os checks
+antigos não dão carta. Não há como recomeçar a coleção pelo app (tirado em
+11/12/2026, para não apagar por engano). A cada abertura do app, cada dia
 que virou desde a última é resolvido, em ordem, e **gravado** (`pull`). Marcar
 ou desmarcar um dia que já virou muda o histórico, mas não a coleção.
 

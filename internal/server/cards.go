@@ -192,11 +192,3 @@ func (s *srv) setPage(w http.ResponseWriter, id string, sum cards.Summary) {
 	}
 	writeJSON(w, http.StatusNotFound, map[string]string{"error": "set não existe"})
 }
-
-func (s *srv) resetCards(w http.ResponseWriter, r *http.Request) {
-	if err := db.ResetCards(s.DB); err != nil {
-		fail(w, err)
-		return
-	}
-	w.WriteHeader(http.StatusNoContent)
-}

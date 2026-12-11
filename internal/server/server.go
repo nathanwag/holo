@@ -55,7 +55,6 @@ func New(d Deps) http.Handler {
 	mux.HandleFunc("GET /api/state", s.state)
 	mux.HandleFunc("PUT /api/seen", s.seen)
 	mux.HandleFunc("GET /api/collection", s.collection)
-	mux.HandleFunc("DELETE /api/game", s.resetCards)
 	mux.HandleFunc("GET /api/cards/{id}/{size}", s.cardImage)
 	mux.HandleFunc("GET /api/backup", s.exportBackup)
 	mux.HandleFunc("PUT /api/backup", s.importBackup)

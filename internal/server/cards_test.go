@@ -133,17 +133,16 @@ func TestAlbumMostraSetsECartasDaColecao(t *testing.T) {
 	}
 }
 
-func TestRecomecarAColecaoMantemOsHabitos(t *testing.T) {
+// Recomeçar a coleção saiu do app (11/12/2026): nada apaga as cartas por engano.
+func TestNaoHaComoRecomecarAColecao(t *testing.T) {
 	a := ganharUmPikachu(t)
-	if code := a.do("DELETE", "/api/game", nil, nil); code != 204 {
-		t.Fatalf("delete = %d", code)
+	if code := a.do("DELETE", "/api/game", nil, nil); code == 204 {
+		t.Fatalf("delete = %d, não deveria existir", code)
 	}
 	var st stateResp
 	a.do("GET", "/api/state", nil, &st)
-	var today todayResp
-	a.do("GET", "/api/today", nil, &today)
-	if st.Owned != 0 || len(st.Unseen) != 0 || len(today.Items) != 1 {
-		t.Fatalf("estado %+v, hoje %+v", st, today)
+	if st.Owned != 1 {
+		t.Fatalf("estado %+v, quer o Pikachu ainda lá", st)
 	}
 }
 

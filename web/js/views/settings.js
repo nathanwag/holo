@@ -18,7 +18,6 @@ export async function view(ctx) {
             <a class="row" href="api/backup" download><span style="flex:1"><span style="display:block">Exportar backup</span><span class="small muted">hábitos, histórico e coleção num arquivo .json</span></span><span class="chev" aria-hidden="true">›</span></a>
             <label class="row" style="cursor:pointer"><span style="flex:1"><span style="display:block">Importar backup</span><span class="small muted">substitui tudo o que está aqui</span></span><span class="chev" aria-hidden="true">›</span>
               <input id="importar" class="file" type="file" accept="application/json,.json" data-change="restore"></label>
-            <button type="button" class="row" data-click="reset"><span style="flex:1;color:var(--bad)">Recomeçar a coleção do zero</span><span class="chev" aria-hidden="true">›</span></button>
           </div></div>
         <div class="card small muted" style="padding:12px;line-height:1.6">
           <div style="display:flex;justify-content:space-between"><span style="font-size:15px;color:var(--text);font-weight:700">Holo</span><span>protótipo</span></div>
@@ -36,11 +35,6 @@ export async function view(ctx) {
         if (!file || !confirm('Importar substitui todos os hábitos, o histórico e a coleção daqui. Continuar?')) return;
         await api.put('backup', JSON.parse(await file.text()));
         toast('Backup importado');
-        ctx.go('#/');
-      },
-      async reset() {
-        if (!confirm('Recomeçar a coleção? Todas as cartas somem; hábitos e histórico ficam.')) return;
-        await api.del('game');
         ctx.go('#/');
       },
     },

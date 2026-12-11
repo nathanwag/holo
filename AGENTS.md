@@ -93,8 +93,7 @@ passa por `core.Revise`, que cria versão a partir do dia).
 
 Coleção: `GET /api/state` (resolve as viradas; hoje, Pokédex, sequência,
 `unseen` com as cartas), `PUT /api/seen`, `GET /api/collection` (sets e cartas
-do jogador), `GET /api/cards/{id}/{low|high}` (imagem), `DELETE /api/game`
-(recomeçar a coleção; hábitos ficam) e `/api/backup` (`GET` exporta tudo na
+do jogador), `GET /api/cards/{id}/{low|high}` (imagem) e `/api/backup` (`GET` exporta tudo na
 versão 2, `PUT` substitui tudo; aceita a versão 1 da torre, sem coleção).
 
 ## Telas (`web/`)
