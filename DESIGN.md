@@ -172,6 +172,7 @@ Blocos com 14px, vitrine com 18px, cartas com 7px, círculo de marcar de 24px. B
 - Barra de 4 abas em Chakra Petch 13px; a ativa fica branca e em negrito.
 
 ### Grade de 12 semanas
+- Cada dia que valia para o hábito é um botão: o toque seleciona (contorno branco) e embaixo aparece o dia com "Marcar feito" ou "Desmarcar". Corrige o histórico; a coleção não muda (decidido em 11/12/2026).
 - Feito: quadrado branco. Falhou: fundo de perda com um risco diagonal rosa (a forma diz "falhou", não só a cor). Hoje: contorno branco.
 
 ### Avisos e toque

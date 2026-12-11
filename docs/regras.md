@@ -22,7 +22,10 @@ A coleção começa vazia no dia em que é aberta pela primeira vez: os checks
 antigos não dão carta. Não há como recomeçar a coleção pelo app (tirado em
 11/12/2026, para não apagar por engano). A cada abertura do app, cada dia
 que virou desde a última é resolvido, em ordem, e **gravado** (`pull`). Marcar
-ou desmarcar um dia que já virou muda o histórico, mas não a coleção.
+ou desmarcar um dia que já virou muda o histórico, mas não a coleção. Na tela
+do hábito dá para corrigir qualquer dia que já passou pela grade de 12
+semanas (decidido em 11/12/2026: esquecer de marcar acontece, mas a carta não
+muda depois da virada).
 
 - **Dia** (hábitos `daily` e `days` que valiam nele):
   - todos feitos: **ganha o pacote do dia, de 5 cartas** (era 1 até 11/12/2026:
