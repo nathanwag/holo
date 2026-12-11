@@ -100,7 +100,7 @@ versão 2, `PUT` substitui tudo; aceita a versão 1 da torre, sem coleção).
 
 ## Telas (`web/`)
 
-Como as telas são montadas (rotas, `view(ctx)`, eventos, retorno, sprites, cena de batalha, CSS): `docs/ARQUITETURA.md`. Leia antes de mexer em `web/`.
+Como as telas são montadas (rotas, `view(ctx)`, eventos, cartas, Pokédex, app shell no iPhone, CSS): `docs/ARQUITETURA.md`. Leia antes de mexer em `web/`.
 
 ## Verificar o app rodando
 

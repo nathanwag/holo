@@ -9,16 +9,21 @@
   mostra (`dexTotal`, faixa da carta). Precisa de outro? Exponha na API.
 - Ao abrir o app (ou voltar a ele), `app.js` vai para a Virada (`#/virada`)
   se o `/api/state` tem `unseen`: as cartas ganhas e perdidas que o jogador
-  ainda não viu. "Guardar no álbum" faz `PUT /api/seen`.
+  ainda não viu. "Guardar na coleção" faz `PUT /api/seen`.
 - Cartas: `js/cards.js` (`cardImg`) aponta para `api/cards/{id}/{low|high}`;
-  o servidor baixa do TCGdex na primeira vez. Telas da coleção: Hoje (vitrine
-  da Pokédex com o leque das 3 últimas cartas, hábitos do dia em blocos que se
-  marcam no toque, semanais com anel), Virada (cartas viradas que abrem no
-  toque, perdas embaixo) e Coleção (`#/album`; `#/album?set=<id>` mostra o set
-  inteiro em 3 colunas, bolso vazio com o número da carta).
+  o servidor baixa do TCGdex na primeira vez. A `high` (600px, a maior do
+  TCGdex) vale até na grade: a `low` (245px) fica borrada no iPhone.
+- Telas: Hoje (faixa com a carta do dia e listas de diários e semanais),
+  Virada (cartas que abrem no toque; rara treme antes, ultra rara e especial
+  abrem num `<dialog>` no centro, `spotlight`), Coleção (`#/album`;
+  `?set=<id>` mostra o set em 3 colunas), Pokédex (`#/pokedex`, arte de
+  `api/pokemon/{n}`, silhueta por CSS em quem não foi liberado) e Hábito (a
+  grade de 12 semanas corrige dias passados sem mudar carta).
+- Carta cheia: `js/viewer.js` (`showCard`) abre um `<dialog>`; ultra rara e
+  especial inclinam com o ponteiro.
 - Ícone do app: `go run ./scripts/icon` desenha em Go (vetorial, 4×4 amostras
   por pixel) o contorno de carta com brilho e grava `web/assets/icons/*.png`.
-- Cores e componentes da B · Vitrine (`DESIGN.md`) em `css/app.css`; Chakra
+- Cores (preto e branco do ícone) e componentes do `DESIGN.md` em `css/app.css`; Chakra
   Petch em `web/assets/fonts` (nada carregado de fora). Input com 16px para o
   Safari não dar zoom.
 - App shell: `#app` é `position:fixed` na tela inteira e só a `.content` de

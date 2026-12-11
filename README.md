@@ -24,15 +24,18 @@ os hábitos do dia; na virada, o dia vira um pacote de 5 cartas de Pokémon do T
 ## O que ele faz
 
 - **Dia completo, um pacote.** Todos os hábitos do dia feitos até a virada (06:00)
-  dão um pacote de 5 cartas, sorteada por raridade: comum sai muito, ilustração
+  dão um pacote de 5 cartas, sorteadas por raridade: comum sai muito, ilustração
   especial é raríssima. Faltou um, você perde uma carta da coleção.
 - **Semanais têm meta própria.** Hábitos "X vezes por semana" contam na semana:
   meta batida no domingo dá uma carta com mais chance de ser rara; não batida,
   perde uma.
 - **Sem decisões de jogo.** Não há loja, herói nem escolha: a coleção só
-  reflete os hábitos. Três repetidas viram um pacote novo sozinhas.
-- **Álbum.** A Pokédex (de 1025) e todos os sets do TCG, com quantas cartas
-  você tem de cada.
+  reflete os hábitos. Três repetidas viram uma carta nova sozinhas.
+- **Coleção e Pokédex.** Todos os sets do TCG, com quantas cartas você tem de
+  cada; toque numa carta para vê-la grande. A Pokédex mostra os 1025 Pokémon
+  em silhueta até você liberar cada um.
+- **Esqueceu de marcar?** Na tela do hábito dá para corrigir qualquer dia que
+  passou. O histórico muda; a coleção não.
 - **Seus dados ficam com você.** Um binário com SQLite, rodando na sua máquina.
   Backup em `.json` pela tela de Ajustes.
 
@@ -52,18 +55,21 @@ flowchart LR
     cat["catálogo de cartas<br/>internal/cards"]
   end
   tcgdex["TCGdex<br/>imagens das cartas"]
+  pokeapi["PokeAPI<br/>arte dos Pokémon"]
 
   app -- "PUT /api/checks" --> bin
   app -- "GET /api/state" --> bin
   bin <--> db
   bin --> cat
   bin -- "1ª vez de cada carta" --> tcgdex
+  bin -- "1ª vez de cada Pokémon" --> pokeapi
 ```
 
 O catálogo (nomes, sets e raridades de cerca de 20 mil cartas, do
 [TCGdex](https://tcgdex.dev)) vai embutido no binário. A cada abertura, os dias
 que viraram são resolvidos e gravados. A imagem de uma carta é baixada do TCGdex
-só quando você a ganha, e fica guardada ao lado do banco.
+só quando você a vê pela primeira vez, e fica guardada ao lado do banco; a
+arte de cada Pokémon da Pokédex vem do [PokeAPI](https://pokeapi.co) do mesmo jeito.
 
 Tudo vai num binário só: a interface (`web/`) é embutida com `go:embed` e as
 migrations do banco são aplicadas na abertura.
@@ -119,5 +125,6 @@ o aviso de copyright. Pra uso comercial, fale comigo.
 Pokémon e as imagens das cartas são da Nintendo, Creatures, GAME FREAK e The
 Pokémon Company; este projeto não tem ligação com elas e é para uso pessoal.
 Os dados do catálogo vêm do [TCGdex](https://github.com/tcgdex/cards-database)
-(MIT). A fonte em `web/assets/fonts/` (Chakra Petch) segue a
+(MIT) e os nomes dos Pokémon do [PokeAPI](https://github.com/PokeAPI/pokeapi)
+(BSD-3-Clause). A fonte em `web/assets/fonts/` (Chakra Petch) segue a
 [SIL Open Font License 1.1](https://openfontlicense.org).

@@ -9,7 +9,6 @@
   --text:#f5f5f5;--muted:#a3a3a3;--faint:#8c8c8c;
   --accent:#f5f5f5;--accent-ink:#111111;--accent-dark:#555555;
   --bad:#ff8fa8;--bad-line:#5a2440;--bad-bg:#241327;
-  --holo:linear-gradient(120deg,#ff7ad9,#7af0ff,#c6f432,#ffd36e);
   --gutter:20px;
   color-scheme:dark;
 }

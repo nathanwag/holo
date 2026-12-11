@@ -72,4 +72,4 @@ The **licensor** is the individual or entity offering these terms, and the **sof
 
 **Use** means anything you do with the software requiring one of your licenses.
 
-Required Notice: Copyright (c) 2026 Nathan Wagner (https://github.com/nathanwag/habitdex)
+Required Notice: Copyright (c) 2026 Nathan Wagner (https://github.com/nathanwag/holo)
