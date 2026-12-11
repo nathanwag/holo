@@ -20,8 +20,8 @@ export async function view(ctx) {
               <input id="importar" class="file" type="file" accept="application/json,.json" data-change="restore"></label>
           </div></div>
         <div class="card small muted" style="padding:12px;line-height:1.6">
-          <div style="display:flex;justify-content:space-between"><span style="font-size:15px;color:var(--text);font-weight:700">Holo</span><span>protótipo</span></div>
-          <div>Cartas e imagens: TCGdex. Pokémon é marca da Nintendo, Creatures, GAME FREAK e The Pokémon Company; uso pessoal.</div>
+          <div style="font-size:15px;color:var(--text);font-weight:700">Holo</div>
+          <div>Projeto pessoal, sem fins comerciais. Cartas e imagens: TCGdex. Pokémon é marca da Nintendo, Creatures, GAME FREAK e The Pokémon Company.</div>
         </div>
       </div></div>${nav('#/ajustes')}`,
     actions: {
