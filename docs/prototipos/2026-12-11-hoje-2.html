@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Holo · Hoje · rodada 2</title>
+<style>
+@font-face{font-family:'Chakra Petch';font-weight:400;src:url(../../web/assets/fonts/chakra-petch-400-latin.woff2) format('woff2')}
+@font-face{font-family:'Chakra Petch';font-weight:700;src:url(../../web/assets/fonts/chakra-petch-700-latin.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0}
+body{background:#2b2b2b;color:#eee;font:14px/1.45 system-ui,sans-serif;padding:28px}
+h1{font-size:20px;margin-bottom:4px}
+.intro{color:#aaa;max-width:1000px;margin-bottom:24px}
+.row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.opt{width:390px}
+.opt h2{font-size:17px;margin-bottom:2px}
+.opt p{color:#aaa;font-size:13px;margin-bottom:10px;min-height:96px}
+.phone{width:390px;height:844px;border-radius:44px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 10px #0a0a0a;
+  --bg:#111;--s1:#1a1a1a;--line:#2a2a2a;--line2:#4a4a4a;--text:#f5f5f5;--mut:#9a9a9a;--faint:#8a8a8a;
+  background:var(--bg);color:var(--text);font-family:'Chakra Petch',system-ui,sans-serif}
+.status{height:47px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 30px;font:600 15px system-ui;background:#000}
+.scroll{flex:1;overflow:hidden}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:13px;padding:14px 0 24px;flex:none;border-top:1px solid #222;color:var(--faint)}
+.tabs b{color:var(--text)}
+svg{display:block}
+
+/* topo compacto */
+.top{display:flex;align-items:center;gap:14px;padding:16px 20px 14px}
+.mc{width:54px;aspect-ratio:245/342;border-radius:7px;border:1.6px solid var(--text);position:relative;flex:none;display:grid;place-items:center;font-weight:700;font-size:15px}
+.mc.open{border-style:dashed;border-color:var(--line2)}
+.mc svg{position:absolute;top:5px;right:5px}
+.top .tx{flex:1}
+.top .t{font-size:24px;font-weight:700;line-height:1.05}
+.top small{display:block;color:var(--mut);font-size:13px}
+.top .dex{text-align:right;font-size:12px;color:var(--mut);line-height:1.25}
+.top .dex b{display:block;font-size:17px;color:var(--text)}
+
+.sec{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);padding:10px 20px 6px}
+/* diários em lista */
+ul{list-style:none;padding:0}
+li{display:flex;align-items:center;gap:12px;padding:0 20px;height:48px;border-top:1px solid #1d1d1d;font-size:16px}
+ul li:last-child{border-bottom:1px solid #1d1d1d}
+li .nm{flex:1}
+li.done .nm{color:var(--mut)}
+.ck{width:24px;height:24px;border-radius:50%;border:2px solid var(--line2);flex:none;display:grid;place-items:center}
+.ck.on{background:var(--text);border-color:var(--text)}
+/* semanais */
+.wks{display:flex;flex-direction:column;gap:8px;padding:0 20px}
+.wk{border-radius:12px;background:var(--s1);padding:10px 12px;font-weight:700;font-size:15px}
+.wk.on{box-shadow:inset 0 0 0 1.5px var(--text)}
+.wk .r{display:flex;justify-content:space-between;align-items:baseline}
+.wk small{font-weight:400;color:var(--mut);font-size:13px}
+.seg{display:flex;gap:4px;margin-top:8px}
+.seg i{flex:1;height:5px;border-radius:3px;background:#2e2e2e}
+.seg i.f{background:var(--text)}
+/* semanais em uma linha */
+.wl{display:flex;align-items:center;gap:12px;height:48px;padding:0 20px;border-top:1px solid #1d1d1d;font-size:16px}
+.wl .nm{flex:1}
+.wl .seg{margin:0;width:84px;flex:none}
+.wl small{color:var(--mut);font-size:13px;width:30px;text-align:right}
+/* grade de semanais */
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 20px}
+/* feitos recolhidos */
+.fold{margin:8px 20px 0;padding:12px 14px;border-radius:12px;border:1px dashed var(--line2);color:var(--mut);font-size:14px;display:flex;justify-content:space-between}
+.bigtop{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 0 14px}
+.bigtop .mc{width:96px;font-size:24px}
+.verdict{margin-top:30px;max-width:1000px;color:#ccc}
+.verdict b{color:#fff}
+</style>
+</head>
+<body>
+<h1>Holo · tela Hoje · rodada 2</h1>
+<p class="intro">Parte da mistura escolhida (topo da C, Todo dia em lista, Na semana como a D) e muda só o que você pediu: o topo menor e uma lista que aguenta crescer. Para ver o app cheio, usei <b>9 hábitos de exemplo</b> (6 diários, 3 semanais), não os seus 3. Dia ainda aberto: 2 de 6 diários feitos.</p>
+
+<div class="row">
+
+<!-- E -->
+<div class="opt">
+  <h2>E · Faixa</h2>
+  <p>A carta vira uma miniatura ao lado do título, e o topo cai de ~300 para ~90 pontos. Diários em linhas de 48 pontos, semanais em blocos baixos. Ganha: cabe tudo sem rolar com até ~9 hábitos. Perde: a carta perde destaque.</p>
+  <div class="phone">
+    <div class="status"><span>16:46</span><span>●●● 52</span></div>
+    <div class="scroll">
+      <div class="top"><div class="mc open">2/6</div>
+        <div class="tx"><div class="t">Hoje</div><small>Faltam 4 diários para a carta</small></div>
+        <div class="dex"><b>0</b>de 1025</div></div>
+      <div class="sec"><span>Todo dia</span><span>2/6</span></div>
+      <ul>
+        <li class="done"><span class="nm">Nofap</span><span class="ck on"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" stroke="#111" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+        <li><span class="nm">Ler 10 páginas</span><span class="ck"></span></li>
+        <li class="done"><span class="nm">Beber 2 L de água</span><span class="ck on"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" stroke="#111" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+        <li><span class="nm">Meditar</span><span class="ck"></span></li>
+        <li><span class="nm">Dormir antes da meia-noite</span><span class="ck"></span></li>
+        <li><span class="nm">Sem celular na cama</span><span class="ck"></span></li>
+      </ul>
+      <div class="sec" style="padding-top:16px"><span>Na semana</span></div>
+      <div class="wks">
+        <div class="wk"><div class="r">Treinar<small>0/4</small></div><div class="seg"><i></i><i></i><i></i><i></i></div></div>
+        <div class="wk on"><div class="r">Alongar<small>1/3 · feito hoje</small></div><div class="seg"><i class="f"></i><i></i><i></i></div></div>
+        <div class="wk"><div class="r">Inglês<small>2/5</small></div><div class="seg"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div></div>
+      </div>
+    </div>
+    <div class="tabs"><b>Hoje</b><span>Coleção</span><span>Hábitos</span><span>Ajustes</span></div>
+  </div>
+</div>
+
+<!-- F -->
+<div class="opt">
+  <h2>F · Faixa + semanais em linha</h2>
+  <p>O mesmo topo da E, e os semanais também em linhas de 48 pontos, com a barra segmentada à direita. A tela vira uma lista só, com duas seções. Ganha: a mais compacta (~15 hábitos sem rolar). Perde: os semanais deixam de ser os blocos da D.</p>
+  <div class="phone">
+    <div class="status"><span>16:46</span><span>●●● 52</span></div>
+    <div class="scroll">
+      <div class="top"><div class="mc open">2/6</div>
+        <div class="tx"><div class="t">Hoje</div><small>Faltam 4 diários para a carta</small></div>
+        <div class="dex"><b>0</b>de 1025</div></div>
+      <div class="sec"><span>Todo dia</span><span>2/6</span></div>
+      <ul>
+        <li class="done"><span class="nm">Nofap</span><span class="ck on"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" stroke="#111" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+        <li><span class="nm">Ler 10 páginas</span><span class="ck"></span></li>
+        <li class="done"><span class="nm">Beber 2 L de água</span><span class="ck on"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" stroke="#111" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+        <li><span class="nm">Meditar</span><span class="ck"></span></li>
+        <li><span class="nm">Dormir antes da meia-noite</span><span class="ck"></span></li>
+        <li><span class="nm">Sem celular na cama</span><span class="ck"></span></li>
+      </ul>
+      <div class="sec" style="padding-top:16px"><span>Na semana</span></div>
+      <div class="wl"><span class="nm">Treinar</span><div class="seg"><i></i><i></i><i></i><i></i></div><small>0/4</small></div>
+      <div class="wl"><span class="nm">Alongar <span style="color:var(--mut);font-size:13px">· hoje ✓</span></span><div class="seg"><i class="f"></i><i></i><i></i></div><small>1/3</small></div>
+      <div class="wl" style="border-bottom:1px solid #1d1d1d"><span class="nm">Inglês</span><div class="seg"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div><small>2/5</small></div>
+    </div>
+    <div class="tabs"><b>Hoje</b><span>Coleção</span><span>Hábitos</span><span>Ajustes</span></div>
+  </div>
+</div>
+
+<!-- G -->
+<div class="opt">
+  <h2>G · Feitos saem da frente</h2>
+  <p>Carta média no topo, ainda no centro como a C, mas com metade do tamanho. O que já foi feito hoje desce para uma linha recolhida "Feitos · 3", que abre no toque. Semanais em grade de 2 colunas. Ganha: a carta continua no centro e a lista encolhe ao longo do dia. Perde: o que está feito fica escondido.</p>
+  <div class="phone">
+    <div class="status"><span>16:46</span><span>●●● 52</span></div>
+    <div class="scroll">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 20px 0"><span style="font-size:20px;font-weight:700">Hoje</span><span style="font-size:13px;color:var(--mut)">0 de 1025</span></div>
+      <div class="bigtop"><div class="mc open">2/6</div><small style="color:var(--mut);font-size:13px">Faltam 4 diários para a carta</small></div>
+      <div class="sec"><span>Todo dia</span><span>2/6</span></div>
+      <ul>
+        <li><span class="nm">Ler 10 páginas</span><span class="ck"></span></li>
+        <li><span class="nm">Meditar</span><span class="ck"></span></li>
+        <li><span class="nm">Dormir antes da meia-noite</span><span class="ck"></span></li>
+        <li><span class="nm">Sem celular na cama</span><span class="ck"></span></li>
+      </ul>
+      <div class="sec" style="padding-top:16px"><span>Na semana</span></div>
+      <div class="wg">
+        <div class="wk"><div class="r">Treinar<small>0/4</small></div><div class="seg"><i></i><i></i><i></i><i></i></div></div>
+        <div class="wk"><div class="r">Inglês<small>2/5</small></div><div class="seg"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div></div>
+      </div>
+      <div class="fold"><span>Feitos hoje · 3 <span style="color:var(--faint)">(Nofap, Água, Alongar)</span></span><span>⌄</span></div>
+    </div>
+    <div class="tabs"><b>Hoje</b><span>Coleção</span><span>Hábitos</span><span>Ajustes</span></div>
+  </div>
+</div>
+
+</div>
+<p class="verdict"><b>Minha recomendação: E.</b> Ela resolve os dois pontos sem perder o que você escolheu: a carta continua no topo, menor, e ganha o brilho quando o dia fecha. Os diários seguem em lista e os semanais em blocos como a D. Se a lista passar de uns 10 hábitos, dá para somar o "Feitos hoje" da G depois.</p>
+</body>
+</html>
