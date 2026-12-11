@@ -20,8 +20,10 @@ Nunca publicar o app nem prints com elas fora da rede privada/Tailscale.
 **Repo público**: chame a máquina só de "servidor" (nada de modelo de
 hardware, apelido SSH real, hostname ou usuário Linux). O deploy usa o apelido
 SSH `servidor` (`DEPLOY_HOST` troca) e as units usam `@USER@`/`@HOME@`, que o
-`install.sh` preenche. Decidido em 11/12/2026; o histórico do git foi
-reescrito para tirar o que havia.
+`install.sh` preenche. Commits com o e-mail noreply do GitHub (`git config
+user.email` local), sem trailer `Claude-Session` e sem imagem de Pokémon
+(sprites, prints). Decidido em 11/12/2026; o histórico do git foi reescrito
+para tirar o que havia.
 
 Sistema visual e decisões em `DESIGN.md` (raiz): leia antes de mexer na interface.
 
