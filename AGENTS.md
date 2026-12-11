@@ -17,6 +17,12 @@ As regras estão em **`docs/regras.md`**, e os números delas em
 **App privado**: as imagens das cartas têm copyright da The Pokémon Company.
 Nunca publicar o app nem prints com elas fora da rede privada/Tailscale.
 
+**Repo público**: chame a máquina só de "servidor" (nada de modelo de
+hardware, apelido SSH real, hostname ou usuário Linux). O deploy usa o apelido
+SSH `servidor` (`DEPLOY_HOST` troca) e as units usam `@USER@`/`@HOME@`, que o
+`install.sh` preenche. Decidido em 11/12/2026; o histórico do git foi
+reescrito para tirar o que havia.
+
 Sistema visual e decisões em `DESIGN.md` (raiz): leia antes de mexer na interface.
 
 ## Stack
