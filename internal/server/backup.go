@@ -17,7 +17,7 @@ type backup struct {
 	Settings map[string]string `json:"settings"`
 	Habits   []core.Habit      `json:"habits"`
 	Checks   []core.Touch      `json:"checks"`
-	Pulls    []db.Pull         `json:"pulls"` // a versão 1 (jogo da torre) não tem
+	Pulls    []db.Pull         `json:"pulls"`
 }
 
 // Export monta o backup completo (o mesmo do GET /api/backup).
@@ -43,7 +43,7 @@ func (s *srv) exportBackup(w http.ResponseWriter, r *http.Request) {
 // importBackup troca tudo pelo conteúdo do arquivo, numa transação só.
 func (s *srv) importBackup(w http.ResponseWriter, r *http.Request) {
 	var b backup
-	if err := json.NewDecoder(r.Body).Decode(&b); err != nil || b.App != backupApp || b.Version < 1 || b.Version > 2 {
+	if err := json.NewDecoder(r.Body).Decode(&b); err != nil || b.App != backupApp || b.Version != 2 {
 		badRequest(w, "arquivo de backup inválido")
 		return
 	}

@@ -96,7 +96,7 @@ Coleção: `GET /api/state` (resolve as viradas; hoje, Pokédex, sequência,
 do jogador), `GET /api/cards/{id}/{low|high}` (imagem), `GET /api/pokedex` (os 1025 por
 geração; nome só dos que tem), `GET /api/pokemon/{n}` (arte oficial do PokeAPI,
 guardada como as cartas) e `/api/backup` (`GET` exporta tudo na
-versão 2, `PUT` substitui tudo; aceita a versão 1 da torre, sem coleção).
+versão 2, `PUT` substitui tudo; só aceita a versão 2).
 
 ## Telas (`web/`)
 

@@ -85,15 +85,16 @@ func TestBackupLevaAColecao(t *testing.T) {
 	}
 }
 
-func TestBackupAntigoDaTorreAindaEntra(t *testing.T) {
+// A importação da versão 1 (jogo da torre) saiu em 11/12/2026: não há backup dela.
+func TestBackupAntigoDaTorreNaoEntraMais(t *testing.T) {
 	a := newApp(t, "2026-12-08 09:00")
 	old := map[string]any{
 		"app": "habit-idle", "version": 1, "settings": map[string]string{},
 		"habits": []map[string]any{{"id": 1, "name": "Ler", "effort": 120, "createdDay": "2026-11-01", "versions": []map[string]any{{"from": "2026-11-01", "schedule": map[string]any{"kind": "daily"}}}}},
 		"checks": []any{}, "events": []map[string]any{{"at": "2026-11-01T10:00:00Z", "kind": "start", "data": map[string]string{"hero": "kael"}}},
 	}
-	if code := a.do("PUT", "/api/backup", old, nil); code != 204 {
-		t.Fatalf("import = %d", code)
+	if code := a.do("PUT", "/api/backup", old, nil); code != 400 {
+		t.Fatalf("import = %d, quer 400", code)
 	}
 }
 
