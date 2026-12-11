@@ -5,9 +5,9 @@ Atualizado: 2026-12-11 por Claude Code
 ## Em andamento
 Holo (ex-Rasko) como coleção de cartas (visual B · Vitrine) está no `main` e no ar no servidor
 desde 10/12/2026. Em 11/12 o banco do servidor foi zerado a pedido (app vazio,
-como no 1º uso; o usuário salvou os dados dele). Cópias no servidor em
-`~/data/habit-idle/pre-cartas/` (época da torre) e `pre-reset-20261211/`
-(banco antes do reset); dá para apagar quando o usuário não precisar mais.
+como no 1º uso; o usuário salvou os dados dele). As cópias locais foram
+apagadas e o `homelab-backups` recebeu o backup vazio (o histórico do git de
+lá ainda tem as versões antigas).
 
 ## Esperando o usuário
 - Ritmo: com 4 hábitos diários a ~80% cada, o demo perde mais carta do que
