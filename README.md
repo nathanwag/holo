@@ -46,7 +46,7 @@ flowchart LR
   subgraph Celular
     app["Holo instalado<br/>JS puro, sem build"]
   end
-  subgraph Servidor["Servidor de casa (ou qualquer máquina)"]
+  subgraph Servidor["Servidor (ou qualquer máquina)"]
     bin["habit-idle<br/>Go, porta 3002"]
     db[("SQLite<br/>hábitos, checks, viradas")]
     cat["catálogo de cartas<br/>internal/cards"]

@@ -15,13 +15,13 @@ As regras estão em **`docs/regras.md`**, e os números delas em
 `internal/cards/balance.go`. Mudou um, muda o outro no mesmo commit.
 
 **App privado**: as imagens das cartas têm copyright da The Pokémon Company.
-Nunca publicar o app nem prints com elas fora da rede de casa/Tailscale.
+Nunca publicar o app nem prints com elas fora da rede privada/Tailscale.
 
 Sistema visual e decisões em `DESIGN.md` (raiz): leia antes de mexer na interface.
 
 ## Stack
 
-Um binário Go, sem CGO, que roda no servidor de casa (ver a skill
+Um binário Go, sem CGO, que roda no servidor (ver a skill
 `homelab`).
 
 - `cmd/habit-idle`: o executável (`HOST`, `PORT` padrão 3002,

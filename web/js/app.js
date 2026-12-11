@@ -59,7 +59,7 @@ async function render() {
     actions = { retry: () => render() };
     view.innerHTML = toString(html`<div class="content pad stack" style="padding-top:48px">
       <h1 class="title">Não deu para carregar</h1>
-      <p class="muted" style="margin:0">Confira se você está na rede de casa ou no Tailscale e tente de novo. (${e.message})</p>
+      <p class="muted" style="margin:0">Confira se você está na rede do servidor ou no Tailscale e tente de novo. (${e.message})</p>
       <button type="button" class="btn" data-click="retry">Tentar de novo</button></div>`);
   }
   settle(path || '/', key);

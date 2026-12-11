@@ -10,13 +10,17 @@ SRC="$HOME/apps/$APP/deploy"
 mkdir -p "$HOME/data/$APP"
 install -m 755 "$SRC/backup.sh" "$HOME/apps/$APP/backup.sh"
 
+# As units vêm com @USER@ e @HOME@: o usuário do servidor não fica no repo.
 changed=0
+tmp=$(mktemp)
 for unit in $APP.service $APP-backup.service $APP-backup.timer; do
-  if ! cmp -s "$SRC/$unit" "/etc/systemd/system/$unit"; then
-    sudo install -m 644 "$SRC/$unit" "/etc/systemd/system/$unit"
+  sed -e "s|@USER@|$(id -un)|g" -e "s|@HOME@|$HOME|g" "$SRC/$unit" > "$tmp"
+  if ! cmp -s "$tmp" "/etc/systemd/system/$unit"; then
+    sudo install -m 644 "$tmp" "/etc/systemd/system/$unit"
     changed=1
   fi
 done
+rm -f "$tmp"
 [ "$changed" = 1 ] && sudo systemctl daemon-reload
 sudo systemctl enable -q $APP.service
 sudo systemctl enable -q --now $APP-backup.timer
