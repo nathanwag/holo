@@ -162,6 +162,9 @@ Blocos com 14px, vitrine com 18px, cartas com 7px, círculo de marcar de 24px. B
 - **Abertura:** cada carta nova começa virada (verso listrado com DIA, SEMANA ou REPETIDAS) e vira no toque; a da semana tem borda holo.
 - **Coleção:** grade de 3 colunas; bolso vazio é um retângulo vitrine com o número da carta.
 
+### Carta cheia
+- Toque numa carta da Coleção (últimas cartas e sets) abre a carta grande num `<dialog>` escuro, com nome e raridade embaixo e ✕ no canto. Ultra rara e especial têm a borda holo e inclinam com o dedo, com o brilho holo acompanhando (sem inclinar com movimento reduzido). Pedido em 11/12/2026.
+
 ### Navigation
 - Barra de 4 abas em Chakra Petch 13px; a ativa fica branca e em negrito.
 

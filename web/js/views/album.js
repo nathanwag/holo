@@ -1,6 +1,9 @@
 import { api } from '../api.js';
 import { html, nav, top } from '../ui.js';
 import { cardImg, TIERS, SHINY } from '../cards.js';
+import { showCard } from '../viewer.js';
+
+const actions = { show: (el) => showCard(el.dataset) };
 
 const pct = (a, b) => (b ? Math.round(100 * a / b) : 0);
 
@@ -11,7 +14,8 @@ function ring(have, total) {
 
 function sleeve(c) {
   const img = cardImg(c, 'low');
-  return html`<figure>${c.tier >= SHINY ? html`<div class="holo">${img}</div>` : img}
+  return html`<figure><button type="button" class="sleeve" data-click="show" data-id="${c.id}" data-name="${c.name}" data-tier="${c.tier}" aria-label="Ver ${c.name} grande">
+    ${c.tier >= SHINY ? html`<div class="holo">${img}</div>` : img}</button>
     ${c.count > 1 ? html`<span class="count">×${c.count}</span>` : ''}</figure>`;
 }
 
@@ -24,6 +28,7 @@ async function setView(ctx) {
       <div class="sleeves">${s.slots.map((c) => (c.count ? sleeve(c)
         : html`<div class="empty-slot" title="${c.name} · ${TIERS[c.tier]}">#${c.number}</div>`))}</div>
     </div>`,
+    actions,
   };
 }
 
@@ -47,5 +52,6 @@ export async function view(ctx) {
         <details><summary class="more">Todos os sets (${rest.length}) ›</summary>${rest.map(row)}</details>
       </div>
     </div>${nav('#/album')}`,
+    actions,
   };
 }

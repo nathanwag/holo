@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Holo · abrir carta rara · 3 opções</title>
+<!-- As imagens vêm do TCGdex na hora (nada de imagem de carta guardada no repo). -->
+<style>
+@font-face{font-family:'Chakra Petch';font-weight:400;src:url(../../web/assets/fonts/chakra-petch-400-latin.woff2) format('woff2')}
+@font-face{font-family:'Chakra Petch';font-weight:700;src:url(../../web/assets/fonts/chakra-petch-700-latin.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0}
+body{background:#2b2b2b;color:#eee;font:14px/1.45 system-ui,sans-serif;padding:28px}
+h1{font-size:20px;margin-bottom:4px}
+.intro{color:#aaa;max-width:1000px;margin-bottom:22px}
+.row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.opt{width:390px}
+.opt h2{font-size:17px;margin-bottom:2px}
+.opt p{color:#aaa;font-size:13px;margin-bottom:8px;min-height:78px}
+.again{margin-bottom:10px;background:#f5f5f5;color:#111;border:0;border-radius:10px;padding:6px 12px;font:600 13px system-ui;cursor:pointer}
+.phone{width:390px;height:780px;border-radius:40px;overflow:hidden;position:relative;box-shadow:0 0 0 10px #0a0a0a;background:#111;color:#f5f5f5;font-family:'Chakra Petch',system-ui,sans-serif}
+.scr{position:absolute;inset:0;overflow:auto;padding:20px 20px 30px}
+.stage h3{text-align:center;font-size:24px}
+.stage .sub{text-align:center;color:#a3a3a3;font-size:14px;margin:2px 0 16px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.slot{position:relative;isolation:isolate}
+.flip{display:block;width:100%;aspect-ratio:245/342;padding:0;border:0;background:none;perspective:900px;border-radius:9px;cursor:pointer;position:relative}
+.in{display:block;position:absolute;inset:0;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.face,.back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:7px;overflow:hidden}
+.face{transform:rotateY(180deg)}
+.face img{width:100%;height:100%;display:block}
+.back{display:grid;place-items:center;background:repeating-linear-gradient(135deg,#222 0 10px,#333 10px 20px);color:#f5f5f5;font-weight:700;letter-spacing:.06em;font-size:14px}
+.flip.open .in{transform:rotateY(180deg)}
+.cap{text-align:center;font-size:13px;color:#a3a3a3;margin-top:6px;min-height:2.6em}
+.cap b{color:#f5f5f5}
+.ring{position:absolute;inset:-3px;border-radius:11px;background:linear-gradient(120deg,#ff7ad9,#7af0ff,#c6f432,#ffd36e);opacity:0;transition:opacity .4s .2s;z-index:-1}
+.slot.shine .ring{opacity:1}
+.sheen{position:absolute;inset:0;border-radius:7px;pointer-events:none;overflow:hidden;transform:rotateY(180deg);backface-visibility:hidden}
+.sheen::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 48%,rgba(122,240,255,.35) 52%,transparent 60%);transform:translateX(-80%)}
+.slot.sweep .sheen::after{animation:sweep 1.1s .35s ease-out 2}
+@keyframes sweep{to{transform:translateX(80%)}}
+
+/* A · Brilho */
+.A .flash{position:absolute;inset:-6px;border-radius:12px;background:#fff;opacity:0;pointer-events:none}
+.A .slot.boom .flash{animation:flash .5s ease-out}
+@keyframes flash{0%{opacity:0}25%{opacity:.85}100%{opacity:0}}
+.spark{position:absolute;width:18px;height:18px;opacity:0;pointer-events:none;color:#fff}
+.A .slot.boom .spark{animation:pop .9s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:scale(.2) rotate(0)}40%{opacity:1;transform:scale(1.2) rotate(45deg)}100%{opacity:0;transform:scale(.6) rotate(90deg)}}
+
+/* B · Suspense */
+.B .slot.charge .flip{animation:shake .7s linear}
+.B .slot.charge .back{box-shadow:inset 0 0 0 2px #fff,0 0 22px rgba(255,255,255,.55);transition:box-shadow .7s}
+@keyframes shake{0%,100%{transform:translate(0)}10%{transform:translate(-2px,1px) rotate(-1deg)}20%{transform:translate(2px,-1px) rotate(1deg)}30%{transform:translate(-3px,0) rotate(-1.5deg)}40%{transform:translate(3px,1px) rotate(1.5deg)}50%{transform:translate(-3px,-1px) rotate(-2deg)}60%{transform:translate(3px,0) rotate(2deg)}70%{transform:translate(-4px,1px) rotate(-2deg)}80%{transform:translate(4px,-1px) rotate(2deg)}90%{transform:translate(-2px,0) rotate(-1deg)}}
+.B .slot.pop .flip{animation:popin .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes popin{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
+
+/* C · Destaque */
+.C .veil{position:absolute;inset:0;background:rgba(0,0,0,.86);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:5;cursor:pointer}
+.C .veil.on{display:flex}
+.C .big{width:250px;aspect-ratio:245/342;perspective:1000px;position:relative}
+.C .big .in{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.C .big.open .in{transform:rotateY(180deg)}
+.C .big.open .tilt{animation:tilt 4s ease-in-out infinite}
+.C .tilt{position:absolute;inset:0;transform-style:preserve-3d}
+@keyframes tilt{0%,100%{transform:rotateX(4deg) rotateY(-8deg)}50%{transform:rotateX(-4deg) rotateY(8deg)}}
+.C .big .ring{inset:-4px;border-radius:12px}
+.C .big.open .ring{opacity:1}
+.C .big.open .sheen::after{animation:sweep 2.4s .9s ease-in-out infinite}
+.C .label{font-weight:700;letter-spacing:.1em;font-size:13px;opacity:0;transition:opacity .4s .9s;display:flex;gap:8px;align-items:center}
+.C .veil.shown .label{opacity:1}
+.C .hint{color:#8c8c8c;font-size:12px;opacity:0;transition:opacity .4s 1.4s}
+.C .veil.shown .hint{opacity:1}
+
+/* D · carta cheia na coleção */
+.D .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.D .grid img{width:100%;border-radius:6px;display:block;cursor:pointer}
+.D .grid .h{padding:2px;border-radius:8px;background:linear-gradient(120deg,#ff7ad9,#7af0ff,#c6f432,#ffd36e)}
+.D .lb{position:absolute;inset:0;background:rgba(0,0,0,.9);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:5;touch-action:none}
+.D .lb.on{display:flex}
+.D .card3d{width:300px;aspect-ratio:245/342;position:relative;transform-style:preserve-3d;transition:transform .08s linear;border-radius:12px}
+.D .card3d img{width:100%;height:100%;border-radius:12px;display:block}
+.D .card3d.rare{padding:3px;background:linear-gradient(120deg,#ff7ad9,#7af0ff,#c6f432,#ffd36e)}
+.D .card3d .glare{position:absolute;inset:0;border-radius:12px;pointer-events:none;mix-blend-mode:screen;opacity:0}
+.D .card3d.rare .glare{opacity:1}
+.D .meta{text-align:center;font-size:14px}
+.D .meta small{display:block;color:#a3a3a3}
+.D .x{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1.5px solid #444;background:none;color:#f5f5f5;font-size:18px;cursor:pointer}
+.verdict{margin-top:28px;max-width:1000px;color:#ccc}
+.verdict b{color:#fff}
+</style>
+</head>
+<body>
+<h1>Holo · abrir carta rara · 3 opções (+ carta cheia na coleção)</h1>
+<p class="intro">É o pacote que você abriu: 4 comuns e a <b>Machamp V</b> (ultra rara), na 3ª posição. Toque nas cartas para abrir, e use "Repetir" para ver de novo. Nas três opções as cartas comuns abrem como hoje. A diferença está só na rara, e o verso não entrega mais que ela é rara: a borda holo só aparece depois de abrir. As imagens vêm do TCGdex na hora e não ficam guardadas aqui.</p>
+
+<div class="row">
+  <div class="opt A"><h2>A · Brilho</h2><p>A rara vira um pouco mais devagar e, ao abrir, solta um flash branco, estrelinhas de quatro pontas (as do ícone) e um reflexo holo que passa pela carta. Ganha: rápido e alegre, sem tirar você da tela. Perde: dá para não reparar se você abrir rápido.</p><button class="again">Repetir</button><div class="phone"><div class="scr"></div></div></div>
+  <div class="opt B"><h2>B · Suspense</h2><p>Ao tocar na rara, o verso treme e acende por 0,7 s, como se segurasse a surpresa, e só então vira com um pulo, ganha a borda holo e um reflexo. Ganha: a sensação de "vem coisa boa". Perde: mais devagar.</p><button class="again">Repetir</button><div class="phone"><div class="scr"></div></div></div>
+  <div class="opt C"><h2>C · Destaque</h2><p>A rara sai da grade para o centro da tela, com o fundo escuro, e vira lá grande. Depois fica balançando devagar, com o reflexo passando e o nome da raridade embaixo. Toque para voltar. Ganha: o momento mais especial. Perde: interrompe a abertura.</p><button class="again">Repetir</button><div class="phone"><div class="scr"></div><div class="veil"></div></div></div>
+  <div class="opt D"><h2>Coleção · carta cheia</h2><p>Toque numa carta da coleção para abrir grande. Na rara, arrastar o dedo (ou o mouse) inclina a carta e move o brilho holo, como segurar a carta na luz. Esta parte eu já ia fazer de qualquer jeito.</p><button class="again" style="visibility:hidden">.</button><div class="phone"><div class="scr"></div><div class="lb"></div></div></div>
+</div>
+
+<p class="verdict"><b>Minha recomendação: B + C juntas, por raridade.</b> A rara (e o pacote da semana) usa a B: o verso treme e a carta vira com um pulo. A ultra rara e a especial, que são as que fazem você ficar feliz, usam a C e vão para o centro da tela. As comuns e incomuns abrem como hoje. Assim a surpresa cresce com a carta, e as comuns não cansam. Se preferir uma só, a B é a que funciona para todas.</p>
+
+<script>
+const IMG = (base) => base + '/high.webp';
+const PACK = [
+  { name: 'Electrike', tier: 'incomum', img: 'https://assets.tcgdex.net/en/ex/ex1/30' },
+  { name: 'Roselia', tier: 'rara', img: 'https://assets.tcgdex.net/en/ex/ex3/9' },
+  { name: 'Machamp V', tier: 'ultra rara', img: 'https://assets.tcgdex.net/pt/swsh/swsh10/072', rare: true },
+  { name: 'Rellor', tier: 'comum', img: 'https://assets.tcgdex.net/pt/sv/sv02/025' },
+  { name: 'Patrat', tier: 'comum', img: 'https://assets.tcgdex.net/pt/bw/bw1/77' },
+];
+const STAR = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C12 7 17 12 24 12 17 12 12 17 12 24 12 17 7 12 0 12 7 12 12 7 12 0Z"/></svg>';
+const SPARKS = [[-8,-8],[88,-6],[-10,52],[92,48],[20,98],[70,100]];
+
+function stage(scr) {
+  scr.innerHTML = `<div class="stage"><h3>5 cartas novas</h3><div class="sub">Toque para abrir.</div><div class="duo">${PACK.map((c, i) => `
+    <div class="slot" data-i="${i}"><span class="ring"></span><span class="flash"></span>
+      ${SPARKS.map(([x, y], k) => `<span class="spark" style="left:${x}%;top:${y}%;animation-delay:${k * 60}ms">${STAR}</span>`).join('')}
+      <button class="flip"><span class="in"><span class="back">DIA</span><span class="face"><img src="${IMG(c.img)}" alt="${c.name}"></span><span class="sheen"></span></span></button>
+      <div class="cap">dia 10/12</div></div>`).join('')}</div></div>`;
+}
+const caption = (slot, c) => { slot.querySelector('.cap').innerHTML = c.rare ? `<b>${c.name}</b><br>${c.tier.toUpperCase()}` : `${c.name} · ${c.tier}`; };
+const openPlain = (slot, c) => { slot.querySelector('.flip').classList.add('open'); caption(slot, c); };
+
+const behave = {
+  A(slot, c) {
+    if (!c.rare) return openPlain(slot, c);
+    const f = slot.querySelector('.flip'); f.querySelector('.in').style.transitionDuration = '.9s'; f.classList.add('open');
+    setTimeout(() => { slot.classList.add('boom', 'shine', 'sweep'); caption(slot, c); }, 650);
+  },
+  B(slot, c) {
+    if (!c.rare) return openPlain(slot, c);
+    slot.classList.add('charge');
+    setTimeout(() => { slot.classList.remove('charge'); slot.classList.add('pop'); slot.querySelector('.flip').classList.add('open');
+      setTimeout(() => { slot.classList.add('shine', 'sweep'); caption(slot, c); }, 450); }, 700);
+  },
+  C(slot, c, opt) {
+    if (!c.rare) return openPlain(slot, c);
+    const veil = opt.querySelector('.veil');
+    veil.innerHTML = `<div class="big"><div class="tilt"><span class="ring"></span><span class="in"><span class="back">DIA</span><span class="face"><img src="${IMG(c.img)}" alt="${c.name}"></span><span class="sheen"></span></span></div></div>
+      <div class="label">${STAR.replace('<svg', '<svg width="12" height="12"')}${c.tier.toUpperCase()} · ${c.name}</div><div class="hint">toque para guardar</div>`;
+    veil.classList.add('on');
+    requestAnimationFrame(() => requestAnimationFrame(() => { veil.querySelector('.big').classList.add('open'); veil.classList.add('shown'); }));
+    veil.onclick = () => { veil.classList.remove('on', 'shown'); openPlain(slot, c); slot.classList.add('shine'); };
+  },
+};
+
+for (const k of ['A', 'B', 'C']) {
+  const opt = document.querySelector('.' + k), scr = opt.querySelector('.scr');
+  const run = () => { stage(scr); scr.querySelectorAll('.slot').forEach((slot) => slot.querySelector('.flip').onclick = () => {
+    if (slot.querySelector('.flip').classList.contains('open') || slot.classList.contains('charge')) return;
+    behave[k](slot, PACK[slot.dataset.i], opt); }); };
+  opt.querySelector('.again').onclick = run; run();
+}
+
+// D · coleção
+{
+  const opt = document.querySelector('.D'), scr = opt.querySelector('.scr'), lb = opt.querySelector('.lb');
+  scr.innerHTML = `<div style="font-size:28px;font-weight:700">Coleção</div><div style="color:#a3a3a3;font-size:13px;margin-top:14px">Últimas cartas · toque para ver grande</div>
+    <div class="grid">${PACK.map((c, i) => c.rare ? `<div class="h"><img data-i="${i}" src="${IMG(c.img).replace('high', 'low')}" alt="${c.name}"></div>` : `<img data-i="${i}" src="${IMG(c.img).replace('high', 'low')}" alt="${c.name}">`).join('')}</div>`;
+  scr.querySelectorAll('img').forEach((im) => im.onclick = () => {
+    const c = PACK[im.dataset.i];
+    lb.innerHTML = `<button class="x" aria-label="Fechar">✕</button><div class="card3d ${c.rare ? 'rare' : ''}"><img src="${IMG(c.img)}" alt="${c.name}"><span class="glare"></span></div>
+      <div class="meta"><b>${c.name}</b><small>${c.tier}${c.rare ? ' · arraste para inclinar' : ''}</small></div>`;
+    lb.classList.add('on');
+    const card = lb.querySelector('.card3d'), glare = lb.querySelector('.glare');
+    const move = (e) => { if (!c.rare) return; const r = card.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      card.style.transform = `perspective(800px) rotateY(${x * 22}deg) rotateX(${-y * 22}deg)`;
+      glare.style.background = `radial-gradient(circle at ${(x + .5) * 100}% ${(y + .5) * 100}%, rgba(255,255,255,.55), transparent 45%), linear-gradient(${115 + x * 60}deg, transparent 30%, rgba(255,122,217,.25), rgba(122,240,255,.25), rgba(198,244,50,.2), transparent 70%)`; };
+    lb.onpointermove = move;
+    lb.onpointerleave = () => { card.style.transform = ''; };
+    lb.querySelector('.x').onclick = () => lb.classList.remove('on');
+  });
+}
+</script>
+</body>
+</html>
