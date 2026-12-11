@@ -21,7 +21,7 @@ Sistema visual e decisões em `DESIGN.md` (raiz): leia antes de mexer na interfa
 
 ## Stack
 
-Um binário Go, sem CGO, que roda na servidor (ver a skill
+Um binário Go, sem CGO, que roda no servidor de casa (ver a skill
 `homelab`).
 
 - `cmd/habit-idle`: o executável (`HOST`, `PORT` padrão 3002,

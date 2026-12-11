@@ -9,7 +9,7 @@ Fonte mantida para verificar o comportamento que o usuário vê. Leia este
 - Instância própria deste run: `sh $V launch --demo` (ou sem `--demo`, quando
   o roteiro pede banco vazio) e `sh $V doctor` termina em `SAUDÁVEL`.
 - `. ./.verify/current` no shell para ter `$URL` e `$EVIDENCE`.
-- Nunca dirija uma instância que este run não subiu, nem o servidor.
+- Nunca dirija uma instância que este run não subiu, nem a do servidor.
 
 ## Convenções
 

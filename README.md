@@ -12,7 +12,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Go-sem_CGO-00add8?logo=go&logoColor=white" alt="Go, sem CGO">
   <img src="https://img.shields.io/badge/SQLite-embutido-003b57?logo=sqlite&logoColor=white" alt="SQLite embutido">
-  <img src="https://img.shields.io/badge/Linux arm64-c51a4a?logo=linux&logoColor=white" alt="Linux arm64">
+  <img src="https://img.shields.io/badge/Linux-arm64-555?logo=linux&logoColor=white" alt="Linux arm64">
   <img src="https://img.shields.io/badge/JS_puro-sem_build-ffc53d" alt="JavaScript puro, sem build">
   <a href="LICENSE.md"><img src="https://img.shields.io/badge/licen%C3%A7a-PolyForm_Noncommercial-blue" alt="Licença PolyForm Noncommercial"></a>
 </p>
@@ -46,7 +46,7 @@ flowchart LR
   subgraph Celular
     app["Holo instalado<br/>JS puro, sem build"]
   end
-  subgraph Servidor["servidor (ou qualquer máquina)"]
+  subgraph Servidor["Servidor de casa (ou qualquer máquina)"]
     bin["habit-idle<br/>Go, porta 3002"]
     db[("SQLite<br/>hábitos, checks, viradas")]
     cat["catálogo de cartas<br/>internal/cards"]
@@ -82,7 +82,7 @@ go run ./cmd/habit-idle   # http://127.0.0.1:3002
 | `PORT` | `3002` | porta HTTP |
 | `HABIT_IDLE_DB` | `./data/habit-idle.db` | arquivo do banco |
 
-Para rodar num servidor (ou outro Linux arm64), compile sem CGO e copie o
+Para rodar num servidor Linux arm64, compile sem CGO e copie o
 binário:
 
 ```bash
@@ -90,7 +90,7 @@ GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go build -trimpath -ldflags=-s -o bin/habi
 ```
 
 O [`scripts/deploy.sh`](scripts/deploy.sh) faz isso e roda o
-[`deploy/install.sh`](deploy/install.sh) no servidor (host SSH `servidor`): serviço
+[`deploy/install.sh`](deploy/install.sh) no servidor (por SSH): serviço
 systemd, backup semanal e proxy. Ajuste os caminhos para a sua máquina.
 
 **No iPhone:** abra o endereço no Safari, toque em **Compartilhar › Adicionar à
