@@ -10,6 +10,7 @@ var (
 )
 
 const (
-	DupTrade = 3    // repetidas (cópias além da primeira) que viram um pacote
-	DexTotal = 1025 // Pokémon na Pokédex nacional
+	DayPackSize = 5    // cartas no pacote do dia completo
+	DupTrade    = 3    // repetidas (cópias além da primeira) que viram um pacote
+	DexTotal    = 1025 // Pokémon na Pokédex nacional
 )

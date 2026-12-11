@@ -5,7 +5,7 @@ Lido pelo Claude Code (via `CLAUDE.md`) e pelo Codex.
 ## O que é
 
 **Holo**: tracker de hábitos que vira uma coleção de cartas de Pokémon. Dia
-completo dá uma carta, dia incompleto tira uma; a meta é a Pokédex. Sem decisão
+completo dá um pacote de 5 cartas, dia incompleto tira uma; a meta é a Pokédex. Sem decisão
 de jogo: a coleção só reflete os hábitos. Um usuário só, sem notificações. O
 repo no GitHub é `holo` (nome decidido em 10/12/2026); no código, no binário,
 no serviço e nas pastas do servidor o nome continua `habit-idle`. (Até dez/2026 era

@@ -31,7 +31,9 @@ func TestViradaDoDiaCompletoDaCartaEFalhaTira(t *testing.T) {
 
 	a.setNow("2026-12-09 07:00")
 	a.do("GET", "/api/state", nil, &st)
-	if st.Owned != 1 || st.Dex != 1 || st.Streak != 1 || len(st.Unseen) != 1 ||
+	// Pacote de 5 Pikachus (o catálogo de teste só tem ele): 4 cópias trocam 3
+	// por uma nova no meio, e ficam 3 cópias de uma carta.
+	if st.Owned != 1 || st.Dex != 1 || st.Streak != 1 || len(st.Unseen) != 7 ||
 		st.Unseen[0].Delta != 1 || st.Unseen[0].Card == nil || st.Unseen[0].Card.Name != "Pikachu" {
 		t.Fatalf("depois do dia completo: %+v", st)
 	}
@@ -41,7 +43,7 @@ func TestViradaDoDiaCompletoDaCartaEFalhaTira(t *testing.T) {
 
 	a.setNow("2026-12-10 07:00") // dia 9 sem marcar
 	a.do("GET", "/api/state", nil, &st)
-	if st.Owned != 0 || st.Streak != 0 || len(st.Unseen) != 1 || st.Unseen[0].Delta != -1 || st.Unseen[0].Day != "2026-12-09" {
+	if st.Owned != 1 || st.Streak != 0 || len(st.Unseen) != 1 || st.Unseen[0].Delta != -1 || st.Unseen[0].Day != "2026-12-09" {
 		t.Fatalf("depois da falha: %+v", st)
 	}
 }
@@ -78,7 +80,7 @@ func TestBackupLevaAColecao(t *testing.T) {
 	}
 	var st stateResp
 	b.do("GET", "/api/state", nil, &st)
-	if st.Owned != 1 || st.Streak != 1 || len(st.Unseen) != 1 {
+	if st.Owned != 1 || st.Streak != 1 || len(st.Unseen) != 7 {
 		t.Fatalf("restaurado: %+v", st)
 	}
 }
@@ -108,6 +110,7 @@ type collectionResp struct {
 	} `json:"cards"`
 }
 
+// ganharUmPikachu: um dia completo; o pacote de 5 deixa 3 cópias do Pikachu.
 func ganharUmPikachu(t *testing.T) *app {
 	a := newApp(t, "2026-12-08 09:00")
 	var h struct{ ID int }
@@ -128,7 +131,7 @@ func TestAlbumMostraSetsECartasDaColecao(t *testing.T) {
 	if len(c.Sets) != 1 || c.Sets[0].Have != 1 || c.Sets[0].Total != 1 {
 		t.Fatalf("sets = %+v", c.Sets)
 	}
-	if len(c.Cards) != 1 || c.Cards[0].Name != "Pikachu" || c.Cards[0].Count != 1 {
+	if len(c.Cards) != 1 || c.Cards[0].Name != "Pikachu" || c.Cards[0].Count != 3 {
 		t.Fatalf("cartas = %+v", c.Cards)
 	}
 }
@@ -177,7 +180,7 @@ func TestSetMostraTodasAsCartasDeleComQuantasTem(t *testing.T) {
 	if code := a.do("GET", "/api/collection?set=base1", nil, &s); code != 200 {
 		t.Fatalf("set = %d", code)
 	}
-	if s.Set.Name != "Base Set" || len(s.Slots) != 1 || s.Slots[0].Number != "58" || s.Slots[0].Count != 1 {
+	if s.Set.Name != "Base Set" || len(s.Slots) != 1 || s.Slots[0].Number != "58" || s.Slots[0].Count != 3 {
 		t.Fatalf("set = %+v", s)
 	}
 	if code := a.do("GET", "/api/collection?set=nao-existe", nil, nil); code != 404 {

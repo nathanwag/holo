@@ -18,17 +18,17 @@
 </p>
 
 O Holo é um app web que você instala na Tela de Início do celular. Você marca
-os hábitos do dia; na virada, o dia vira uma carta de Pokémon do TCG ganha (se
-cumpriu tudo) ou perdida (se faltou algo). A meta é completar a Pokédex.
+os hábitos do dia; na virada, o dia vira um pacote de 5 cartas de Pokémon do TCG
+(se cumpriu tudo) ou uma carta perdida (se faltou algo). A meta é completar a Pokédex.
 
 ## O que ele faz
 
-- **Dia completo, uma carta.** Todos os hábitos do dia feitos até a virada (06:00)
-  dão um pacote de 1 carta, sorteada por raridade: comum sai muito, ilustração
+- **Dia completo, um pacote.** Todos os hábitos do dia feitos até a virada (06:00)
+  dão um pacote de 5 cartas, sorteada por raridade: comum sai muito, ilustração
   especial é raríssima. Faltou um, você perde uma carta da coleção.
 - **Semanais têm meta própria.** Hábitos "X vezes por semana" contam na semana:
   meta batida no domingo dá uma carta com mais chance de ser rara; não batida,
-  perde uma carta por vez que faltou (treino 1 de 4: perde 3).
+  perde uma.
 - **Sem decisões de jogo.** Não há loja, herói nem escolha: a coleção só
   reflete os hábitos. Três repetidas viram um pacote novo sozinhas.
 - **Álbum.** A Pokédex (de 1025) e todos os sets do TCG, com quantas cartas

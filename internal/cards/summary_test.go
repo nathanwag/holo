@@ -3,6 +3,8 @@ package cards
 import (
 	"reflect"
 	"testing"
+
+	"habit-idle/internal/core"
 )
 
 func TestResumoDaColecao(t *testing.T) {
@@ -55,5 +57,18 @@ func TestRecentesSaoAsUltimasCartasGanhasQueAindaTem(t *testing.T) {
 	got := Summarize(pulls, oneEach()).Recent
 	if want := []string{"c", "x", "r"}; !reflect.DeepEqual(got, want) {
 		t.Fatalf("recentes = %v", got)
+	}
+}
+
+// O pacote do dia tem 5 cartas, mas a sequência conta dias.
+func TestSequenciaContaDiasNaoCartas(t *testing.T) {
+	var pulls []Pull
+	for _, d := range []core.Day{"2026-12-08", "2026-12-09"} {
+		for range 5 {
+			pulls = append(pulls, Pull{Day: d, Kind: DayPack, Card: "c", Delta: 1})
+		}
+	}
+	if got := Summarize(pulls, oneEach()); got.Streak != 2 {
+		t.Fatalf("sequência = %d, quer 2", got.Streak)
 	}
 }

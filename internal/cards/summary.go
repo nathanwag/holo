@@ -1,5 +1,7 @@
 package cards
 
+import "habit-idle/internal/core"
+
 type SetProgress struct {
 	ID    string `json:"id"`
 	Name  string `json:"name"`
@@ -19,6 +21,7 @@ type Summary struct {
 // Summarize soma as viradas na coleção atual.
 func Summarize(pulls []Pull, cat *Catalog) Summary {
 	s := Summary{Owned: map[string]int{}, DexTotal: DexTotal, Sets: []SetProgress{}, Recent: []string{}}
+	var lastDay core.Day // o pacote do dia tem várias cartas: a sequência conta o dia uma vez
 	for _, p := range pulls {
 		if p.Card != "" {
 			s.Owned[p.Card] += p.Delta
@@ -28,7 +31,10 @@ func Summarize(pulls []Pull, cat *Catalog) Summary {
 		}
 		if p.Kind == DayPack {
 			if p.Delta > 0 {
-				s.Streak++
+				if p.Day != lastDay {
+					s.Streak++
+				}
+				lastDay = p.Day
 			} else {
 				s.Streak = 0
 			}

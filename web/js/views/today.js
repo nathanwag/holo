@@ -10,8 +10,8 @@ const hour = (hhmm) => { const [h, m] = hhmm.split(':').map(Number); return `${h
 function goal(s, dayStart) {
   if (!s.missions) return 'Nenhum diário hoje';
   const left = s.missions - s.done;
-  if (!left) return `Dia fechado: carta na virada, às ${hour(dayStart)}`;
-  return left === 1 ? 'Falta 1 diário para a carta' : `Faltam ${left} diários para a carta`;
+  if (!left) return `Dia fechado: pacote na virada, às ${hour(dayStart)}`;
+  return left === 1 ? 'Falta 1 diário para o pacote' : `Faltam ${left} diários para o pacote`;
 }
 
 function daily(i) {

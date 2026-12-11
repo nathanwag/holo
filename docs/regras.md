@@ -25,25 +25,26 @@ que virou desde a última é resolvido, em ordem, e **gravado** (`pull`). Marcar
 ou desmarcar um dia que já virou muda o histórico, mas não a coleção.
 
 - **Dia** (hábitos `daily` e `days` que valiam nele):
-  - todos feitos: **ganha 1 carta** do pacote do dia;
+  - todos feitos: **ganha o pacote do dia, de 5 cartas** (era 1 até 11/12/2026:
+    a 1 por dia a Pokédex levaria ~20 anos; com 5, ~80% em um ano);
   - faltou algum: **perde 1 carta** e a sequência zera;
   - nenhum hábito do dia: nada acontece e a sequência segue.
 - **Semana** (resolvida no domingo, só para semanas que começaram depois da
   coleção; contam os hábitos `weekly` a semana inteira):
   - todos na meta: **ganha 1 carta** do pacote da semana;
-  - algum abaixo da meta: **perde 1 carta por vez que faltou**, somando os
-    hábitos (treino 1 de 4 perde 3; alongamento 3 de 4 perde 1; os dois juntos,
-    4). Para quando a coleção acaba. Decidido em 11/12/2026, para ser mais duro;
+  - algum abaixo da meta: **perde 1 carta** (a perda por vez que faltou durou
+    um dia e saiu em 11/12/2026, a pedido; sem bônus de sequência);
   - nenhum semanal: nada.
 - **Perder**: sorteia uma entre as cartas diferentes que o jogador tem, todas
   com a mesma chance, e tira uma cópia. Com a coleção vazia, só zera a sequência.
 - **Repetidas**: quando uma carta chega a **3 repetidas** (4 cópias), as 3
-  saem e viram **1 pacote** (do dia).
+  saem e viram **1 carta** nova (sorteada com os pesos do dia).
 - **Sequência**: dias completos seguidos (a semana não entra).
 
 ## Pacotes
 
-Todo pacote é **1 carta**. Primeiro sorteia a faixa de raridade pelo peso,
+O pacote do dia tem **5 cartas** (`DayPackSize`); o da semana e o de
+repetidas, **1 carta**. Cada carta: primeiro sorteia a faixa de raridade pelo peso,
 depois uma carta da faixa, todas com a mesma chance. Faixa sem carta no
 catálogo sai do sorteio. O sorteio usa semente do dia (`seed`).
 

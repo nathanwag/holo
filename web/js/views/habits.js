@@ -14,7 +14,7 @@ export async function view() {
       <div class="head"><h1 class="title">Hábitos</h1><a class="btn sm" href="#/habito/novo">${icons.plus}Novo</a></div>
       <div class="pad stack">
         ${active.length ? html`<div><div class="sec" style="display:flex;justify-content:space-between"><span>${active.length} ativos</span><span>sequência</span></div><div class="card">${active.map(row)}</div></div>`
-          : html`<p class="empty">Crie o primeiro hábito: cada dia cumprido vira uma carta para a coleção.</p>`}
+          : html`<p class="empty">Crie o primeiro hábito: cada dia cumprido vira um pacote de cartas para a coleção.</p>`}
         ${archived.length ? html`<div><div class="sec">Arquivados</div><div class="card">${archived.map(row)}</div></div>` : ''}
       </div></div>${nav('#/habitos')}`,
   };
