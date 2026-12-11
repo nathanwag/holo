@@ -117,11 +117,11 @@ Preto em camadas (preto, superfície, superfície-alta) com linhas cinza; o bran
 - **Cinza** (cinza, cinza-fraco): texto secundário e rótulos (contraste ≥ 4,5 sobre a superfície).
 
 ### Accent
-- **Holo** (holo-rosa, holo-ciano, holo-limao, holo-ouro): só a borda holográfica do pacote da semana e de carta ultra rara ou especial.
+- **Holo** (holo-rosa, holo-ciano, holo-limao, holo-ouro): só o reflexo que passa na carta rara e o brilho ao inclinar a ultra rara ou especial. Nunca como borda em volta da carta (rejeitada em 11/12/2026).
 - **Perda** (perda, perda-borda, perda-fundo): só carta perdida, dia falhado e erro.
 
 ### Named Rules
-**A Regra da Carta.** A carta é a imagem mais forte da tela: nada de sombra colorida, filtro ou moldura sobre ela além do holo das raras. Carta perdida aparece em cinza.
+**A Regra da Carta.** A carta é a imagem mais forte da tela: nada de sombra colorida, filtro ou moldura sobre ela; nas raras, só o reflexo holo passando. Carta perdida aparece em cinza.
 
 ## Typography
 
@@ -159,11 +159,11 @@ Blocos com 14px, vitrine com 18px, cartas com 7px, círculo de marcar de 24px. B
 - **Na semana:** a mesma linha, com a barra segmentada (um traço por vez da meta) e o `x/y` à direita; "· hoje ✓" quando marcado hoje.
 
 ### Cartas
-- **Abertura:** cada carta nova começa virada (verso listrado com DIA, SEMANA ou REPETIDAS) e vira no toque; a da semana tem borda holo.
+- **Abertura:** cada carta nova começa virada (verso listrado com DIA, SEMANA ou REPETIDAS) e vira no toque, sem entregar a raridade. Rara e pacote da semana: o verso treme e acende 0,7 s e a carta vira com um pulo e um reflexo. Ultra rara e especial: vai para o centro (fundo escuro), vira grande e balança com o reflexo; toque para guardar. Movimento reduzido: só vira.
 - **Coleção:** grade de 3 colunas; bolso vazio é um retângulo vitrine com o número da carta.
 
 ### Carta cheia
-- Toque numa carta da Coleção (últimas cartas e sets) abre a carta grande num `<dialog>` escuro, com nome e raridade embaixo e ✕ no canto. Ultra rara e especial têm a borda holo e inclinam com o dedo, com o brilho holo acompanhando (sem inclinar com movimento reduzido). Pedido em 11/12/2026.
+- Toque numa carta da Coleção (últimas cartas e sets) abre a carta grande num `<dialog>` escuro, com nome e raridade embaixo e ✕ no canto. Ultra rara e especial inclinam com o dedo, com o brilho holo acompanhando (sem inclinar com movimento reduzido). Pedido em 11/12/2026.
 
 ### Navigation
 - Barra de 4 abas em Chakra Petch 13px; a ativa fica branca e em negrito.
@@ -184,7 +184,7 @@ Blocos com 14px, vitrine com 18px, cartas com 7px, círculo de marcar de 24px. B
 ### Don't:
 - **Don't** voltar para pixel art, Pixelify ou o dourado da torre.
 - **Don't** voltar para o roxo-noite com verde-limão (trocado em 11/12/2026).
-- **Don't** usar o holo fora do pacote da semana e das cartas raras.
+- **Don't** pôr borda colorida (holo) em volta da carta; o holo é só reflexo, nas raras.
 - **Don't** usar marca ou logo Pokémon; só as imagens das cartas.
 
 ## Decisões
@@ -213,6 +213,14 @@ O que o usuário aprovou e rejeitou, com a data. Siga sem perguntar de novo; dec
 - Rejeitado: hábitos diários como blocos/cards (A, D); a lista da B para os semanais; a faixa de 7 dias da D (não pedida).
 - **Rodada 2** (`docs/prototipos/2026-12-11-hoje-2.html`), pedida porque o topo da C ocupava muito e a lista ia crescer: **escolhida a F**. Topo em faixa (miniatura da carta do dia com `feitos/diários` ao lado do título, brilho quando fecha; Pokédex à direita), **Todo dia** e **Na semana** como linhas de 48 pontos; o semanal tem a barra segmentada e o `x/y` à direita. Recusadas: E (semanais em blocos) e G (feitos recolhidos, carta no centro).
 - **Paleta do ícone no app inteiro** (escolhido 11/12/2026): preto, branco e cinzas em todas as telas; as outras telas só trocam de cor, sem mudar de estrutura. Sai o roxo-noite com verde-limão.
+
+### Abrir carta rara (11/12/2026)
+
+- Protótipo: `docs/prototipos/2026-12-11-carta-rara.html` (A Brilho, B Suspense, C Destaque, e a carta cheia na coleção).
+- **Escolhida: B + C por raridade.** Rara e pacote da semana: o verso treme e acende, depois a carta vira com um pulo e um reflexo passa (B). Ultra rara e especial: a carta vai para o centro com o fundo escuro, vira grande e fica balançando com o reflexo (C). Comum e incomum abrem como antes. O verso não entrega a raridade.
+- **Rejeitada a borda colorida (holo arco-íris) em volta da carta**: "fica muito estranha". Sai da virada, da coleção e da carta cheia; a raridade aparece na animação, no reflexo e no brilho ao inclinar.
+- Carta cheia na coleção aprovada ("bem top").
+- Qualidade: o TCGdex vai até 600×825; a grade passa a usar essa imagem (a de 245 ficava borrada no iPhone).
 
 ### iPhone na tela inicial (11/12/2026)
 

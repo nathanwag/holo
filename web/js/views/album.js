@@ -13,9 +13,9 @@ function ring(have, total) {
 }
 
 function sleeve(c) {
-  const img = cardImg(c, 'low');
+  const img = cardImg(c, 'high'); // a de 245px fica borrada no iPhone
   return html`<figure><button type="button" class="sleeve" data-click="show" data-id="${c.id}" data-name="${c.name}" data-tier="${c.tier}" aria-label="Ver ${c.name} grande">
-    ${c.tier >= SHINY ? html`<div class="holo">${img}</div>` : img}</button>
+    ${img}${c.tier >= SHINY ? html`<span class="shiny" aria-hidden="true">✦</span>` : ''}</button>
     ${c.count > 1 ? html`<span class="count">×${c.count}</span>` : ''}</figure>`;
 }
 
