@@ -42,7 +42,7 @@ export async function view(ctx) {
           html`<button type="button" aria-pressed="${f.times === n}" data-click="times" data-v="${n}">${n}x</button>`)}</div>` : ''}
       </div>
       <p class="small muted" style="margin:0">${f.kind === 'weekly'
-        ? 'Semanal conta na meta da semana: bateu, ganha uma carta no domingo; faltou, perde uma.'
+        ? 'Semanal conta na meta da semana: bateu, ganha uma carta no domingo; cada vez que faltar custa uma carta.'
         : 'Conta para o dia: todos os do dia feitos, ganha uma carta na virada; faltou um, perde uma.'}</p>
       <p class="err" id="err" role="alert"></p>
       <div class="stack" style="margin-top:auto">

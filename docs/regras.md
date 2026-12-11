@@ -31,7 +31,9 @@ ou desmarcar um dia que já virou muda o histórico, mas não a coleção.
 - **Semana** (resolvida no domingo, só para semanas que começaram depois da
   coleção; contam os hábitos `weekly` a semana inteira):
   - todos na meta: **ganha 1 carta** do pacote da semana;
-  - algum abaixo da meta: **perde 1 carta**;
+  - algum abaixo da meta: **perde 1 carta por vez que faltou**, somando os
+    hábitos (treino 1 de 4 perde 3; alongamento 3 de 4 perde 1; os dois juntos,
+    4). Para quando a coleção acaba. Decidido em 11/12/2026, para ser mais duro;
   - nenhum semanal: nada.
 - **Perder**: sorteia uma entre as cartas diferentes que o jogador tem, todas
   com a mesma chance, e tira uma cópia. Com a coleção vazia, só zera a sequência.

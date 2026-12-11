@@ -108,6 +108,46 @@ func TestSemanaComMetaPerdidaPerdeUmaCarta(t *testing.T) {
 	}
 }
 
+// Cada vez que faltou na meta custa uma carta (decidido em 11/12/2026):
+// treino 1 de 4 perde 3, alongamento 3 de 4 perde 1.
+func TestSemanaPerdeUmaCartaPorVezQueFaltou(t *testing.T) {
+	in := Input{
+		Habits: []core.Habit{habit(1, "2026-12-01", weekly(4)), habit(2, "2026-12-01", weekly(4))},
+		Checks: []core.Check{{HabitID: 1, Day: "2026-12-08"},
+			{HabitID: 2, Day: "2026-12-08"}, {HabitID: 2, Day: "2026-12-09"}, {HabitID: 2, Day: "2026-12-10"}},
+		Start: "2026-12-07", From: "2026-12-07", To: "2026-12-13",
+		Owned: map[string]int{"c": 3, "u": 3}, Catalog: oneEach(),
+	}
+	got := Resolve(in)
+	lost := 0
+	for _, p := range got {
+		if p.Day != "2026-12-13" || p.Kind != WeekPack || p.Delta != -1 || p.Card == "" {
+			t.Fatalf("pull inesperado %+v em %+v", p, got)
+		}
+		lost++
+	}
+	if lost != 4 {
+		t.Fatalf("perdeu %d, quer 4: %+v", lost, got)
+	}
+}
+
+// Sem cartas para tirar, a perda para: um aviso só, não um por vez que faltou.
+func TestSemanaPerdeAteAColecaoAcabar(t *testing.T) {
+	in := Input{
+		Habits: []core.Habit{habit(1, "2026-12-01", weekly(4))},
+		Start:  "2026-12-07", From: "2026-12-07", To: "2026-12-13",
+		Owned: map[string]int{"u": 1}, Catalog: oneEach(),
+	}
+	got := Resolve(in)
+	if len(got) != 1 || got[0] != (Pull{Day: "2026-12-13", Kind: WeekPack, Card: "u", Delta: -1}) {
+		t.Fatalf("got %+v", got)
+	}
+	in.Owned = nil
+	if got := Resolve(in); len(got) != 1 || got[0] != (Pull{Day: "2026-12-13", Kind: WeekPack}) {
+		t.Fatalf("coleção vazia: got %+v", got)
+	}
+}
+
 func TestSemanaQueComecouAntesDaColecaoNaoConta(t *testing.T) {
 	in := Input{
 		Habits: []core.Habit{habit(1, "2026-12-01", weekly(1))},

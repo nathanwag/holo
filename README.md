@@ -28,7 +28,7 @@ cumpriu tudo) ou perdida (se faltou algo). A meta é completar a Pokédex.
   especial é raríssima. Faltou um, você perde uma carta da coleção.
 - **Semanais têm meta própria.** Hábitos "X vezes por semana" contam na semana:
   meta batida no domingo dá uma carta com mais chance de ser rara; não batida,
-  perde uma.
+  perde uma carta por vez que faltou (treino 1 de 4: perde 3).
 - **Sem decisões de jogo.** Não há loja, herói nem escolha: a coleção só
   reflete os hábitos. Três repetidas viram um pacote novo sozinhas.
 - **Álbum.** A Pokédex (de 1025) e todos os sets do TCG, com quantas cartas

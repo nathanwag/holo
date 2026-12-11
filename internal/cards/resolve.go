@@ -81,10 +81,20 @@ func (r *run) week(sunday core.Day) {
 	if monday < r.in.Start || len(core.WeekGoals(r.in.Habits, monday)) == 0 {
 		return
 	}
-	if len(core.WeekMisses(r.in.Habits, r.in.Checks, monday)) == 0 {
+	misses := core.WeekMisses(r.in.Habits, r.in.Checks, monday)
+	if len(misses) == 0 {
 		r.gain(sunday, WeekPack, WeekWeights)
-	} else {
-		r.lose(sunday, WeekPack)
+		return
+	}
+	// Uma carta por vez que faltou, somando os hábitos; para quando a coleção acaba.
+	n := 0
+	for _, m := range misses {
+		n += m.Missing
+	}
+	for range n {
+		if !r.lose(sunday, WeekPack) {
+			return
+		}
 	}
 }
 
@@ -112,8 +122,8 @@ func (r *run) gain(d core.Day, k Kind, w [nTiers]int) {
 }
 
 // lose tira uma cópia de uma carta sorteada entre as diferentes que o jogador
-// tem, todas com a mesma chance.
-func (r *run) lose(d core.Day, k Kind) {
+// tem, todas com a mesma chance. Devolve false quando não havia o que tirar.
+func (r *run) lose(d core.Day, k Kind) bool {
 	var ids []string
 	for id, n := range r.owned {
 		if n > 0 {
@@ -121,12 +131,26 @@ func (r *run) lose(d core.Day, k Kind) {
 		}
 	}
 	if len(ids) == 0 {
-		r.add(Pull{Day: d, Kind: k})
-		return
+		if !r.lostAll(d, k) {
+			r.add(Pull{Day: d, Kind: k})
+		}
+		return false
 	}
 	slices.Sort(ids)
 	rng := seed(d, string(k)+"-perda", len(r.out))
 	r.add(Pull{Day: d, Kind: k, Card: ids[rng.IntN(len(ids))], Delta: -1})
+	return true
+}
+
+// lostAll: já tirou carta neste dia e pacote, então a coleção acabou agora e
+// não precisa do aviso de coleção vazia.
+func (r *run) lostAll(d core.Day, k Kind) bool {
+	for _, p := range r.out {
+		if p.Day == d && p.Kind == k && p.Delta < 0 {
+			return true
+		}
+	}
+	return false
 }
 
 func (r *run) add(p Pull) {
