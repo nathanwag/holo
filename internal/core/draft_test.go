@@ -22,7 +22,7 @@ func TestRascunhoInvalidoDizOMotivo(t *testing.T) {
 		"nome vazio":                   func(d *Draft) { d.Name = "   " },
 		"escolha pelo menos um dia":    func(d *Draft) { d.Schedule = Schedule{Kind: Days} },
 		"dia da semana inválido":       func(d *Draft) { d.Schedule = Schedule{Kind: Days, Days: []int{7}} },
-		"vezes por semana entre 1 e 7": func(d *Draft) { d.Schedule = Schedule{Kind: Weekly, Times: 8} },
+		"vezes por semana entre 1 e 6": func(d *Draft) { d.Schedule = Schedule{Kind: Weekly, Times: 7} },
 		"frequência inválida":          func(d *Draft) { d.Schedule = Schedule{Kind: "mensal"} },
 	}
 	for want, change := range bad {

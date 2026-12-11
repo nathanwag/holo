@@ -23,8 +23,8 @@ func (d Draft) Clean() (Draft, error) {
 		return d, errors.New("frequência inválida")
 	case s.Kind == Days && len(s.Days) == 0:
 		return d, errors.New("escolha pelo menos um dia")
-	case s.Kind == Weekly && (s.Times < 1 || s.Times > 7):
-		return d, errors.New("vezes por semana entre 1 e 7")
+	case s.Kind == Weekly && (s.Times < 1 || s.Times > 6):
+		return d, errors.New("vezes por semana entre 1 e 6")
 	}
 	for _, day := range s.Days {
 		if day < 0 || day > 6 {

@@ -12,7 +12,7 @@ os hábitos. Decidido com o usuário em 10/12/2026.
   `America/Sao_Paulo`). "Que dia é" sempre passa por `DayOf(instante)`.
 - A semana começa na segunda.
 - Frequência do hábito: `daily`, `days` (dias da semana fixos, 0 = domingo) ou
-  `weekly` (X vezes por semana). Mudar a frequência ou arquivar cria uma versão
+  `weekly` (X vezes por semana, de 1 a 6: 7 é o `daily`; decidido em 11/12/2026). Mudar a frequência ou arquivar cria uma versão
   a partir do dia; dias anteriores seguem a versão antiga.
 - Todo hábito vale igual (não há esforço).
 
