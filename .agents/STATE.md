@@ -3,10 +3,9 @@
 Atualizado: 2026-12-16 por Claude Code
 
 Lembrete diário (Web Push, `remindAt` padrão 22:00) pronto e commitado em
-`main`, ainda **sem deploy** nem push.
+`main`, no GitHub e no servidor (16/12/2026).
 
 ## Próximo passo
-- Deploy (`sh scripts/deploy.sh`) quando o usuário pedir.
 - No iPhone: abrir o Holo pelo endereço https do Tailscale (porta 10000),
   adicionar à tela de início e, em Ajustes > Lembrete, "Ativar neste
   aparelho" e "Enviar teste". Não testado num iPhone de verdade ainda.
