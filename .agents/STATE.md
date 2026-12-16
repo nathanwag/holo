@@ -2,13 +2,8 @@
 
 Atualizado: 2026-12-16 por Claude Code
 
-Lembrete diário (Web Push, `remindAt` padrão 22:00) pronto e commitado em
-`main`, no GitHub e no servidor (16/12/2026).
-
-## Próximo passo
-- No iPhone: abrir o Holo pelo endereço https do Tailscale (porta 10000),
-  adicionar à tela de início e, em Ajustes > Lembrete, "Ativar neste
-  aparelho" e "Enviar teste". Não testado num iPhone de verdade ainda.
+Nenhuma tarefa em andamento. Lembrete diário (Web Push, `remindAt` padrão
+22:00) no servidor e conferido no iPhone em 16/12/2026 (teste chegou).
 
 ## Esperando o usuário
 - Confirmar depois de usar o app: ritmo com o pacote de 5 cartas por dia
