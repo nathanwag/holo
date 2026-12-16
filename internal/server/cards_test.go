@@ -1,6 +1,12 @@
 package server
 
-import "testing"
+import (
+	"fmt"
+	"slices"
+	"testing"
+
+	"habit-idle/internal/cards"
+)
 
 type stateResp struct {
 	Day    string `json:"day"`
@@ -216,5 +222,38 @@ func TestPokedexMostraOsQueTemComNomeEOsOutrosEmSilhueta(t *testing.T) {
 	}
 	if s := p.Species[0]; s.N != 1 || s.Have || s.Name != "" {
 		t.Fatalf("bulbasaur ainda não é dele: %+v", s)
+	}
+}
+
+func TestViradaMostraAsCartasGanhasDaMaisComumParaAMaisRara(t *testing.T) {
+	var catalog []cards.Card
+	for tier := cards.Common; tier <= cards.Special; tier++ {
+		n := 25 + int(tier)
+		catalog = append(catalog, cards.Card{ID: fmt.Sprintf("base1-%d", n), Name: fmt.Sprintf("Carta %d", tier), Set: "base1", Tier: tier, Dex: []int{n}})
+	}
+	a := newAppWith(t, "2026-12-01 09:00", catalog)
+	var h struct{ ID int }
+	a.do("POST", "/api/habits", map[string]any{"name": "Ler", "schedule": map[string]any{"kind": "daily"}}, &h)
+	a.do("GET", "/api/state", nil, nil)
+	for d := 1; d <= 6; d++ {
+		a.setNow(fmt.Sprintf("2026-12-%02d 09:00", d))
+		a.do("PUT", "/api/checks", map[string]any{"habitId": h.ID, "day": fmt.Sprintf("2026-12-%02d", d), "done": true}, nil)
+	}
+	a.setNow("2026-12-07 07:00")
+	var st struct {
+		Unseen []struct {
+			Delta int
+			Card  *struct{ Tier int }
+		}
+	}
+	a.do("GET", "/api/state", nil, &st)
+	var tiers []int
+	for _, p := range st.Unseen {
+		if p.Delta > 0 && p.Card != nil {
+			tiers = append(tiers, p.Card.Tier)
+		}
+	}
+	if len(tiers) < 30 || !slices.IsSorted(tiers) || tiers[0] == tiers[len(tiers)-1] {
+		t.Fatalf("raridades na ordem da virada: %v", tiers)
 	}
 }

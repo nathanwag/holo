@@ -94,7 +94,7 @@ criar e editar é um `core.Draft` (`Clean` normaliza e valida; `Apply`
 passa por `core.Revise`, que cria versão a partir do dia).
 
 Coleção: `GET /api/state` (resolve as viradas; hoje, Pokédex, sequência,
-`unseen` com as cartas), `PUT /api/seen`, `GET /api/collection` (sets e cartas
+`unseen` com as cartas, as ganhas da mais comum para a mais rara), `PUT /api/seen`, `GET /api/collection` (sets e cartas
 do jogador), `GET /api/cards/{id}/{low|high}` (imagem), `GET /api/pokedex` (os 1025 por
 geração; nome só dos que tem), `GET /api/pokemon/{n}` (arte oficial do PokeAPI,
 guardada como as cartas) e `/api/backup` (`GET` exporta tudo na

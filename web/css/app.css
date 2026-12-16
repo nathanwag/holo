@@ -146,6 +146,9 @@ button:disabled{opacity:.5;cursor:default}
 .stage{text-align:center}
 .stage h1{font-size:28px;margin:6px 0 4px}
 .stage p{color:var(--muted);margin:0 0 16px}
+[hidden]{display:none!important}
+.solo{width:min(72%,300px);margin:0 auto}
+.stage .btn{margin-top:4px}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .flip{display:block;width:100%;padding:0;border:0;background:none;perspective:900px;aspect-ratio:245/342;border-radius:9px}
 .flip .in{display:block;position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}

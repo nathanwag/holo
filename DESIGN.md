@@ -230,6 +230,10 @@ O que o usuário aprovou e rejeitou, com a data. Siga sem perguntar de novo; dec
 
 - Pedido do usuário: a aba Hábitos separa **Todo dia** e **Na semana**, como a Hoje, e dá para **reordenar**; a Hoje segue essa ordem. Reordenar é um modo à parte (botão "Ordenar"/"Concluir" ao lado do "Novo"), arrastando pela alça de três traços à direita.
 
+### Virada uma carta por vez (16/12/2026)
+
+- Pedido do usuário: as cartas da virada aparecem **uma de cada vez, da mais comum para a mais rara** (a rara fica para o fim). Carta grande no centro com "1 de N"; toque abre, "Próxima" passa; depois da última, todas em grade com as perdas e o "Guardar na coleção". Substitui a grade de versos de 2 colunas.
+
 ### iPhone na tela inicial (11/12/2026)
 
 - **Barra de status preta sólida (`black`), aprovada depois de testada no iPhone.** Com a translúcida a barra de abas ficava fora do lugar (subia ou era cortada embaixo). Não voltar para `black-translucent`; detalhe em `docs/ARQUITETURA.md`.

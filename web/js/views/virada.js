@@ -12,13 +12,23 @@ const SPARK = html`<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="
 // Como a carta abre (DESIGN.md › Abrir carta rara): o verso nunca entrega a raridade.
 const reveal = (p) => (p.card.tier >= SHINY ? 'stage' : p.card.tier >= RARE || p.kind === 'week' ? 'charge' : 'plain');
 
-function pack(p, i) {
-  return html`<div>
-    <button type="button" class="flip" data-click="flip" data-i="${i}" aria-pressed="false" aria-label="Abrir carta: ${BACK[p.kind].toLowerCase()} ${date(p.day)}">
+function pack(p) {
+  return html`<button type="button" class="flip" data-click="flip" aria-pressed="false" aria-label="Abrir carta: ${BACK[p.kind].toLowerCase()} ${date(p.day)}">
       <span class="in"><span class="back-face" aria-hidden="true">${BACK[p.kind]}</span><span class="face">${cardImg(p.card, 'high')}<span class="sheen" aria-hidden="true"></span></span></span>
-    </button>
+    </button>`;
+}
+
+// Uma carta por vez, na ordem do servidor (da mais comum para a mais rara).
+function single(gains, i) {
+  const p = gains[i];
+  return html`<p class="small muted" style="margin:0 0 10px">${i + 1} de ${gains.length}</p>
+    <div class="solo">${pack(p)}</div>
     <p class="flip-cap" aria-live="polite">${BACK[p.kind].toLowerCase()} ${date(p.day)}</p>
-  </div>`;
+    <button type="button" class="btn" data-click="next" hidden>${i + 1 < gains.length ? 'Próxima' : 'Ver todas'}</button>`;
+}
+
+function recap(gains) {
+  return html`<div class="duo">${gains.map((p) => html`<div>${cardImg(p.card, 'high')}<p class="flip-cap">${p.card.name} · ${TIERS[p.card.tier]}</p></div>`)}</div>`;
 }
 
 function loss(p) {
@@ -54,38 +64,54 @@ export async function view(ctx) {
   const losses = s.unseen.filter((p) => p.delta <= 0 && p.kind !== 'dup');
   const traded = s.unseen.filter((p) => p.delta < 0 && p.kind === 'dup');
   const title = gains.length ? `${gains.length} ${gains.length === 1 ? 'carta nova' : 'cartas novas'}` : 'Sem carta nova';
-  const show = (el, p) => {
-    el.setAttribute('aria-pressed', 'true');
-    el.nextElementSibling.textContent = `${p.card.name} · ${TIERS[p.card.tier]}`;
-  };
+  let i = 0;
+  const done = !gains.length;
   return {
     html: html`${top('Virada', '#/', '', false)}
     <div class="content pad stack" style="padding-top:12px">
-      <div class="stage"><h1>${title}</h1><p>${gains.length ? 'Toque para abrir.' : 'Nenhum dia fechou completo.'}</p>
-        ${gains.length ? html`<div class="duo">${gains.map(pack)}</div>` : ''}</div>
-      ${traded.map((p) => html`<p class="small muted" style="margin:0">3 repetidas de ${p.card?.name ?? p.card} viraram uma carta nova.</p>`)}
-      ${losses.map(loss)}
-      <button type="button" class="btn" data-click="done">Guardar na coleção</button>
+      <div class="stage"><h1>${title}</h1><p>${gains.length ? 'Toque na carta para abrir.' : 'Nenhum dia fechou completo.'}</p>
+        <div id="deck">${gains.length ? single(gains, 0) : ''}</div></div>
+      <div id="rest" class="stack" ${done ? '' : 'hidden'}>
+        ${traded.map((p) => html`<p class="small muted" style="margin:0">3 repetidas de ${p.card?.name ?? p.card} viraram uma carta nova.</p>`)}
+        ${losses.map(loss)}
+        <button type="button" class="btn" data-click="done">Guardar na coleção</button>
+      </div>
     </div>`,
     actions: {
       async flip(el) {
         if (el.getAttribute('aria-pressed') !== 'false') return;
-        const p = gains[Number(el.dataset.i)];
+        const p = gains[i];
         el.setAttribute('aria-pressed', 'mixed'); // abrindo: ignora toques repetidos
         const how = reveal(p);
         if (how === 'stage') {
           await spotlight(p);
           el.classList.add('instant');
-          show(el, p);
-          return;
-        }
-        if (how === 'charge') {
+        } else if (how === 'charge') {
           el.classList.add('charge');
           await wait(700);
           el.classList.remove('charge');
           el.classList.add('pop', 'shine');
         }
-        show(el, p);
+        el.setAttribute('aria-pressed', 'true');
+        const deck = el.closest('#deck');
+        deck.querySelector('.flip-cap').textContent = `${p.card.name} · ${TIERS[p.card.tier]}`;
+        const next = deck.querySelector('[data-click=next]');
+        next.hidden = false;
+        next.focus({ preventScroll: true });
+      },
+      next(el) {
+        const deck = el.closest('#deck');
+        i += 1;
+        if (i < gains.length) {
+          deck.innerHTML = toString(single(gains, i));
+          deck.querySelector('.flip').focus({ preventScroll: true });
+          return;
+        }
+        deck.innerHTML = toString(recap(gains));
+        deck.previousElementSibling.textContent = 'Todas abertas.';
+        const rest = deck.closest('.content').querySelector('#rest');
+        rest.hidden = false;
+        rest.querySelector('[data-click=done]').focus({ preventScroll: true });
       },
       async done() {
         await api.put('seen');

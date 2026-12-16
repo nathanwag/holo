@@ -21,6 +21,10 @@ type app struct {
 }
 
 func newApp(t *testing.T, now string) *app {
+	return newAppWith(t, now, []cards.Card{pikachu})
+}
+
+func newAppWith(t *testing.T, now string, catalog []cards.Card) *app {
 	d, err := db.Open(":memory:")
 	if err != nil {
 		t.Fatal(err)
@@ -29,7 +33,7 @@ func newApp(t *testing.T, now string) *app {
 	a := &app{t: t}
 	a.setNow(now)
 	a.h = New(Deps{DB: d, Now: func() time.Time { return a.now },
-		Catalog: cards.NewCatalog([]cards.Card{pikachu}, []cards.Set{{ID: "base1", Name: "Base Set"}})})
+		Catalog: cards.NewCatalog(catalog, []cards.Set{{ID: "base1", Name: "Base Set"}})})
 	return a
 }
 

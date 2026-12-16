@@ -1,8 +1,11 @@
 package server
 
 import (
+	"cmp"
 	"database/sql"
+	"math"
 	"net/http"
+	"slices"
 	"strings"
 
 	"habit-idle/internal/cards"
@@ -106,6 +109,9 @@ func (s *srv) state(w http.ResponseWriter, r *http.Request) {
 			unseen = append(unseen, s.show(p.Pull))
 		}
 	}
+	// A Virada abre as ganhas uma a uma, da mais comum para a mais rara;
+	// perdas e trocas vêm depois, na ordem em que aconteceram.
+	slices.SortStableFunc(unseen, func(a, b shownPull) int { return cmp.Compare(gainTier(a), gainTier(b)) })
 	writeJSON(w, http.StatusOK, map[string]any{
 		"day": day, "items": items, "missions": missions, "done": done,
 		"streak": sum.Streak, "dex": sum.Dex, "dexTotal": sum.DexTotal,
@@ -126,6 +132,14 @@ func (s *srv) cardsOf(ids []string, n int) []cards.Card {
 		}
 	}
 	return out
+}
+
+// gainTier: a raridade da carta ganha; o que não é ganho vai para o fim.
+func gainTier(p shownPull) int {
+	if p.Delta > 0 && p.Card != nil {
+		return int(p.Card.Tier)
+	}
+	return math.MaxInt
 }
 
 func (s *srv) show(p cards.Pull) shownPull {

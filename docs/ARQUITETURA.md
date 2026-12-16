@@ -14,7 +14,7 @@
   o servidor baixa do TCGdex na primeira vez. A `high` (600px, a maior do
   TCGdex) vale até na grade: a `low` (245px) fica borrada no iPhone.
 - Telas: Hoje (faixa com a carta do dia e listas de diários e semanais),
-  Virada (cartas que abrem no toque; rara treme antes, ultra rara e especial
+  Virada (uma carta por vez, da mais comum para a mais rara, na ordem em que o `unseen` já vem; abre no toque, "Próxima" passa, e no fim aparecem todas, as perdas e o "Guardar na coleção"; rara treme antes, ultra rara e especial
   abrem num `<dialog>` no centro, `spotlight`), Coleção (`#/album`;
   `?set=<id>` mostra o set em 3 colunas), Hábitos (`#/habitos`; "Todo dia" e "Na semana" como na Hoje; `?ordem=1` é o modo Ordenar: arrastar pela alça ou setas no teclado grava `PUT /api/habits/order` a cada troca), Pokédex (`#/pokedex`, arte de
   `api/pokemon/{n}`, silhueta por CSS em quem não foi liberado) e Hábito (a
