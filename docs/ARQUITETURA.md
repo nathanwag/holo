@@ -34,5 +34,14 @@
   às vezes dá à página a altura da tela menos a barra de status (879 de 926)
   e não pinta os 47 pontos de baixo; nenhum CSS alcança essa faixa. A meta só
   vale ao pôr o app de novo na tela inicial.
+- Lembrete (Web Push): `web/sw.js` só recebe o push e abre o app no toque
+  (nada de cache). Ajustes inscreve o aparelho (`POST /api/push`); só existe
+  em HTTPS, então no iPhone o app precisa estar na tela de início pelo
+  endereço do Tailscale (porta 10000), não pelo `http://habit-idle.local`. O
+  `main` chama `Server.Remind` a cada 30 s: manda uma vez por dia no
+  `remindAt`, só até 1 h depois dele (servidor fora do ar ou horário trocado
+  não dão lembrete atrasado), e tira a inscrição que o serviço de push diz que
+  acabou (404/410). Chaves VAPID e inscrições (tabelas `push` e `push_sub`)
+  ficam fora do backup: valem só neste servidor.
 - Os arquivos de `web/` saem com `Cache-Control: no-cache`: sem isso o app na
   tela inicial do iPhone continuava com o CSS/JS de antes do deploy.

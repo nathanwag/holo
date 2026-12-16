@@ -45,7 +45,15 @@ func main() {
 	}
 	addr := env("HOST", "127.0.0.1") + ":" + env("PORT", "3002")
 	log.Printf("habit-idle em http://%s", addr)
-	log.Fatal(http.ListenAndServe(addr, server.New(server.Deps{DB: d, Web: web.FS, Images: filepath.Join(filepath.Dir(db.DefaultPath()), "cards")})))
+	srv := server.New(server.Deps{DB: d, Web: web.FS, Images: filepath.Join(filepath.Dir(db.DefaultPath()), "cards")})
+	go func() {
+		for range time.Tick(30 * time.Second) {
+			if err := srv.Remind(); err != nil {
+				log.Printf("lembrete: %v", err)
+			}
+		}
+	}()
+	log.Fatal(http.ListenAndServe(addr, srv))
 }
 
 func env(k, def string) string {

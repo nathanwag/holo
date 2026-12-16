@@ -34,6 +34,8 @@ os hábitos do dia; na virada, o dia vira um pacote de 5 cartas de Pokémon do T
 - **Coleção e Pokédex.** Todos os sets do TCG, com quantas cartas você tem de
   cada; toque numa carta para vê-la grande. A Pokédex mostra os 1025 Pokémon
   em silhueta até você liberar cada um.
+- **Lembrete às 22h.** Uma notificação por dia no app da tela de início
+  (Web Push), no horário que você escolher em Ajustes.
 - **Esqueceu de marcar?** Na tela do hábito dá para corrigir qualquer dia que
   passou. O histórico muda; a coleção não.
 - **Seus dados ficam com você.** Um binário com SQLite, rodando na sua máquina.

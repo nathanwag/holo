@@ -3,7 +3,6 @@ package server
 import (
 	"bytes"
 	"encoding/json"
-	"net/http"
 	"net/http/httptest"
 	"testing"
 	"time"
@@ -17,7 +16,7 @@ var pikachu = cards.Card{ID: "base1-58", Name: "Pikachu", Set: "base1", Tier: ca
 
 type app struct {
 	t   *testing.T
-	h   http.Handler
+	h   *Server
 	now time.Time
 }
 

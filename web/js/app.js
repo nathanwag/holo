@@ -99,4 +99,6 @@ document.addEventListener('visibilitychange', async () => {
   render();
 });
 arrive().then(render);
+// O service worker só recebe o lembrete (Web Push); o Safari exige HTTPS.
+if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
 

@@ -47,8 +47,7 @@ func (s *srv) importBackup(w http.ResponseWriter, r *http.Request) {
 		badRequest(w, "arquivo de backup inválido")
 		return
 	}
-	// Ajuste inválido derrubaria todas as rotas depois de importado.
-	if _, err := calendarOf(withDefaults(b.Settings)); err != nil {
+	if err := checkSettings(withDefaults(b.Settings)); err != nil {
 		badRequest(w, "ajustes do backup inválidos: "+err.Error())
 		return
 	}

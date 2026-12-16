@@ -11,7 +11,7 @@ import (
 	"habit-idle/internal/db"
 )
 
-var defaults = map[string]string{"dayStart": "06:00", "tz": "America/Sao_Paulo"}
+var defaults = map[string]string{"dayStart": "06:00", "tz": "America/Sao_Paulo", "remindAt": "22:00"}
 
 func (s *srv) settings() (map[string]string, error) {
 	got, err := db.Settings(s.DB)
@@ -62,6 +62,15 @@ func calendarOf(set map[string]string) (core.Calendar, error) {
 	return core.Calendar{Loc: loc, DayStart: m}, nil
 }
 
+// checkSettings: ajuste inválido derrubaria as rotas (ou o lembrete) depois de gravado.
+func checkSettings(set map[string]string) error {
+	if _, err := calendarOf(set); err != nil {
+		return err
+	}
+	_, err := hhmm(set["remindAt"])
+	return err
+}
+
 func hhmm(s string) (int, error) {
 	var h, m int
 	if _, err := fmt.Sscanf(s, "%d:%d", &h, &m); err != nil || h < 0 || h > 23 || m < 0 || m > 59 || len(s) != 5 {
@@ -82,17 +91,25 @@ func (s *srv) getSettings(w http.ResponseWriter, r *http.Request) {
 func (s *srv) putSettings(w http.ResponseWriter, r *http.Request) {
 	var body struct {
 		DayStart *string `json:"dayStart"`
+		RemindAt *string `json:"remindAt"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 		badRequest(w, err.Error())
 		return
 	}
-	if body.DayStart != nil {
-		if _, err := hhmm(*body.DayStart); err != nil {
+	set := map[string]string{}
+	for key, v := range map[string]*string{"dayStart": body.DayStart, "remindAt": body.RemindAt} {
+		if v == nil {
+			continue
+		}
+		if _, err := hhmm(*v); err != nil {
 			badRequest(w, err.Error())
 			return
 		}
-		if err := db.SetSetting(s.DB, "dayStart", *body.DayStart); err != nil {
+		set[key] = *v
+	}
+	for key, v := range set {
+		if err := db.SetSetting(s.DB, key, v); err != nil {
 			fail(w, err)
 			return
 		}

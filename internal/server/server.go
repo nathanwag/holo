@@ -26,7 +26,15 @@ type Deps struct {
 
 type srv struct{ Deps }
 
-func New(d Deps) http.Handler {
+// Server: as rotas HTTP e o lembrete diário (Remind).
+type Server struct {
+	*srv
+	mux *http.ServeMux
+}
+
+func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) { s.mux.ServeHTTP(w, r) }
+
+func New(d Deps) *Server {
 	if d.Now == nil {
 		d.Now = time.Now
 	}
@@ -62,6 +70,10 @@ func New(d Deps) http.Handler {
 	mux.HandleFunc("GET /api/cards/{id}/{size}", s.cardImage)
 	mux.HandleFunc("GET /api/pokedex", s.pokedex)
 	mux.HandleFunc("GET /api/pokemon/{n}", s.pokemonArt)
+	mux.HandleFunc("GET /api/push", s.pushKey)
+	mux.HandleFunc("POST /api/push", s.subscribe)
+	mux.HandleFunc("DELETE /api/push", s.unsubscribe)
+	mux.HandleFunc("POST /api/push/test", s.pushTest)
 	mux.HandleFunc("GET /api/backup", s.exportBackup)
 	mux.HandleFunc("PUT /api/backup", s.importBackup)
 	if d.Web != nil {
@@ -73,7 +85,7 @@ func New(d Deps) http.Handler {
 			files.ServeHTTP(w, r)
 		}))
 	}
-	return mux
+	return &Server{s, mux}
 }
 
 func writeJSON(w http.ResponseWriter, status int, v any) {

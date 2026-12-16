@@ -6,7 +6,9 @@ Lido pelo Claude Code (via `CLAUDE.md`) e pelo Codex.
 
 **Holo**: tracker de hábitos que vira uma coleção de cartas de Pokémon. Dia
 completo dá um pacote de 5 cartas, dia incompleto tira uma; a meta é a Pokédex. Sem decisão
-de jogo: a coleção só reflete os hábitos. Um usuário só, sem notificações. O
+de jogo: a coleção só reflete os hábitos. Um usuário só. Uma notificação por
+dia (Web Push no app da tela inicial, horário `remindAt`, padrão 22:00), que
+vai mesmo com tudo marcado (decidido em 16/12/2026). O
 repo no GitHub é `holo` (nome decidido em 10/12/2026); no código, no binário,
 no serviço e nas pastas do servidor o nome continua `habit-idle`. (Até dez/2026 era
 o Rasko, um jogo idle de torre; o git guarda.)
@@ -87,7 +89,7 @@ HABIT_IDLE_DB=./data/demo.db go run ./cmd/habit-idle demo   # banco novo com 20 
 `/api/today`, `/api/habits` (`GET`, `POST`), `/api/habits/{id}` (`GET` com
 estatísticas de 12 semanas, `PUT`, `DELETE`), `PUT /api/checks`
 (`{habitId, day, done}`; dia futuro dá 400) e `/api/settings` (`dayStart`
-"HH:MM", padrão 06:00; `tz` padrão America/Sao_Paulo). O corpo de
+"HH:MM", padrão 06:00; `remindAt` padrão 22:00; `tz` padrão America/Sao_Paulo). O corpo de
 criar e editar é um `core.Draft` (`Clean` normaliza e valida; `Apply`
 passa por `core.Revise`, que cria versão a partir do dia).
 
@@ -96,7 +98,9 @@ Coleção: `GET /api/state` (resolve as viradas; hoje, Pokédex, sequência,
 do jogador), `GET /api/cards/{id}/{low|high}` (imagem), `GET /api/pokedex` (os 1025 por
 geração; nome só dos que tem), `GET /api/pokemon/{n}` (arte oficial do PokeAPI,
 guardada como as cartas) e `/api/backup` (`GET` exporta tudo na
-versão 2, `PUT` substitui tudo; só aceita a versão 2).
+versão 2, `PUT` substitui tudo; só aceita a versão 2). Lembrete: `/api/push`
+(`GET` chave VAPID, `POST`/`DELETE` inscrição, `POST /api/push/test`); como
+funciona em `docs/ARQUITETURA.md`.
 
 ## Telas (`web/`)
 
