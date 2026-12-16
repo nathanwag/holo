@@ -16,7 +16,7 @@
 - Telas: Hoje (faixa com a carta do dia e listas de diários e semanais),
   Virada (cartas que abrem no toque; rara treme antes, ultra rara e especial
   abrem num `<dialog>` no centro, `spotlight`), Coleção (`#/album`;
-  `?set=<id>` mostra o set em 3 colunas), Pokédex (`#/pokedex`, arte de
+  `?set=<id>` mostra o set em 3 colunas), Hábitos (`#/habitos`; "Todo dia" e "Na semana" como na Hoje; `?ordem=1` é o modo Ordenar: arrastar pela alça ou setas no teclado grava `PUT /api/habits/order` a cada troca), Pokédex (`#/pokedex`, arte de
   `api/pokemon/{n}`, silhueta por CSS em quem não foi liberado) e Hábito (a
   grade de 12 semanas corrige dias passados sem mudar carta).
 - Carta cheia: `js/viewer.js` (`showCard`) abre um `<dialog>`; ultra rara e

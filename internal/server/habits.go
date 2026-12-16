@@ -1,6 +1,7 @@
 package server
 
 import (
+	"database/sql"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -278,6 +279,45 @@ func (s *srv) putCheck(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := db.AddCheck(s.DB, core.Touch{HabitID: b.HabitID, Day: b.Day, At: s.Now(), Done: b.Done}); err != nil {
+		fail(w, err)
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
+// reorder: os ids na ordem nova; hábito que não veio (arquivado, por
+// exemplo) vai para o fim, na ordem em que estava.
+func (s *srv) reorder(w http.ResponseWriter, r *http.Request) {
+	var body struct {
+		IDs []int `json:"ids"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		badRequest(w, err.Error())
+		return
+	}
+	l, err := s.read()
+	if err != nil {
+		fail(w, err)
+		return
+	}
+	exists, seen := map[int]bool{}, map[int]bool{}
+	for _, h := range l.Habits {
+		exists[h.ID] = true
+	}
+	for _, id := range body.IDs {
+		if !exists[id] || seen[id] {
+			badRequest(w, fmt.Sprintf("hábito %d inválido ou repetido", id))
+			return
+		}
+		seen[id] = true
+	}
+	ids := body.IDs
+	for _, h := range l.Habits {
+		if !seen[h.ID] {
+			ids = append(ids, h.ID)
+		}
+	}
+	if err := db.InTx(s.DB, func(tx *sql.Tx) error { return db.SetOrder(tx, ids) }); err != nil {
 		fail(w, err)
 		return
 	}

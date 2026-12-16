@@ -86,7 +86,7 @@ HABIT_IDLE_DB=./data/demo.db go run ./cmd/habit-idle demo   # banco novo com 20 
 
 ## API
 
-`/api/today`, `/api/habits` (`GET`, `POST`), `/api/habits/{id}` (`GET` com
+`/api/today`, `/api/habits` (`GET`, `POST`), `PUT /api/habits/order` (`{ids}`, a ordem da Hoje), `/api/habits/{id}` (`GET` com
 estatísticas de 12 semanas, `PUT`, `DELETE`), `PUT /api/checks`
 (`{habitId, day, done}`; dia futuro dá 400) e `/api/settings` (`dayStart`
 "HH:MM", padrão 06:00; `remindAt` padrão 22:00; `tz` padrão America/Sao_Paulo). O corpo de

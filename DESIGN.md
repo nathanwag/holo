@@ -226,6 +226,10 @@ O que o usuário aprovou e rejeitou, com a data. Siga sem perguntar de novo; dec
 - Carta cheia na coleção aprovada ("bem top").
 - Qualidade: o TCGdex vai até 600×825; a grade passa a usar essa imagem (a de 245 ficava borrada no iPhone).
 
+### Aba Hábitos (16/12/2026)
+
+- Pedido do usuário: a aba Hábitos separa **Todo dia** e **Na semana**, como a Hoje, e dá para **reordenar**; a Hoje segue essa ordem. Reordenar é um modo à parte (botão "Ordenar"/"Concluir" ao lado do "Novo"), arrastando pela alça de três traços à direita.
+
 ### iPhone na tela inicial (11/12/2026)
 
 - **Barra de status preta sólida (`black`), aprovada depois de testada no iPhone.** Com a translúcida a barra de abas ficava fora do lugar (subia ou era cortada embaixo). Não voltar para `black-translucent`; detalhe em `docs/ARQUITETURA.md`.

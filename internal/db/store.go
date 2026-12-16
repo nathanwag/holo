@@ -128,3 +128,14 @@ func CheckLog(q Querier) ([]core.Touch, error) {
 	}
 	return out, rows.Err()
 }
+
+// SetOrder grava a ordem dos hábitos: ids na ordem dada (os ausentes já
+// devem ter sido postos no fim por quem chama).
+func SetOrder(q Querier, ids []int) error {
+	for i, id := range ids {
+		if _, err := q.Exec("UPDATE habit SET ord = ? WHERE id = ?", i+1, id); err != nil {
+			return err
+		}
+	}
+	return nil
+}

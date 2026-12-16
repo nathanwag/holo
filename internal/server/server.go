@@ -60,6 +60,7 @@ func New(d Deps) *Server {
 	mux.HandleFunc("GET /api/today", s.today)
 	mux.HandleFunc("GET /api/habits", s.listHabits)
 	mux.HandleFunc("POST /api/habits", s.createHabit)
+	mux.HandleFunc("PUT /api/habits/order", s.reorder)
 	mux.HandleFunc("GET /api/habits/{id}", s.habitDetail)
 	mux.HandleFunc("PUT /api/habits/{id}", s.updateHabit)
 	mux.HandleFunc("DELETE /api/habits/{id}", s.deleteHabit)

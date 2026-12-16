@@ -61,6 +61,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .btn:active{transform:translateY(1px)}
 .btn.sm{min-height:40px;width:auto;padding:0 14px;font-size:15px;border-radius:12px}
 .ghost{display:flex;align-items:center;justify-content:center;min-height:48px;flex:1;border:1.5px solid var(--line);color:var(--text);background:none;text-decoration:none;font-size:16px;border-radius:14px}
+.ghost.sm{flex:none;min-height:40px;padding:0 14px;font-size:15px;border-radius:12px}
+.sort-row{position:relative;background:var(--surface)}
+.sort-row.dragging{z-index:1;border-radius:12px;box-shadow:0 0 0 1.5px var(--line-strong);transition:none}
+.grip{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-10px;border:0;background:none;color:var(--muted);touch-action:none;cursor:grab}
 .ghost.bad{color:var(--bad);border-color:var(--bad-line)}
 button:disabled{opacity:.5;cursor:default}
 
