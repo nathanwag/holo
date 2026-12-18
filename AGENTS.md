@@ -61,7 +61,7 @@ HABIT_IDLE_DB=./data/demo.db go run ./cmd/habit-idle demo   # banco novo com 20 
 `deploy/install.sh` no servidor, que é idempotente: serviço `habit-idle` (porta
 3002, dados em `~/data/habit-idle`; imagens de carta baixadas em `cards/` ao lado do banco), backup aos domingos 3h20 no
 `homelab-backups` (`habit-idle backup <arquivo>`), Caddy em
-`http://habit-idle.local` e Tailscale Serve na porta 10000. Os arquivos de
+`http://habit-idle.local` e Tailscale Serve na porta 3002 (a mesma do app). Os arquivos de
 `deploy/` e os `.sh` ficam com LF (`.gitattributes`): o servidor não aceita CRLF.
 
 ## Modelo

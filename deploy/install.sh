@@ -4,7 +4,7 @@
 set -eu
 APP=habit-idle
 PORT=3002
-TS_PORT=10000
+TS_PORT=3002  # mesma porta do app (regra do homelab)
 SRC="$HOME/apps/$APP/deploy"
 
 mkdir -p "$HOME/data/$APP"
@@ -34,6 +34,7 @@ if ! grep -q "http://$APP.local" /etc/caddy/Caddyfile; then
   sudo systemctl reload caddy
 fi
 
-if ! sudo tailscale serve status | grep -q ":$TS_PORT"; then
+# Casa o endereço, não ":porta": o status também lista o destino 127.0.0.1:$PORT.
+if ! sudo tailscale serve status | grep -q "ts\.net:$TS_PORT "; then
   sudo tailscale serve --bg --https=$TS_PORT http://127.0.0.1:$PORT
 fi
