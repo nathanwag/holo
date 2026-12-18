@@ -2,7 +2,7 @@
   <img src="web/assets/icons/icon-512.png" width="112" alt="">
 </p>
 
-<h1 align="center">Holo</h1>
+<h1 align="center">Hábitos</h1>
 
 <p align="center">
   Tracker de hábitos que vira uma coleção de cartas: dia cumprido ganha uma

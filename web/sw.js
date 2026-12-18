@@ -1,6 +1,6 @@
 // Só para o lembrete diário (Web Push): nada de cache aqui.
 self.addEventListener('push', (ev) => {
-  const msg = ev.data ? ev.data.json() : { title: 'Holo', body: 'Hora de marcar os hábitos de hoje.' };
+  const msg = ev.data ? ev.data.json() : { title: 'Hábitos', body: 'Hora de marcar os hábitos de hoje.' };
   ev.waitUntil(self.registration.showNotification(msg.title, {
     body: msg.body, icon: 'assets/icons/icon-192.png', tag: 'lembrete',
   }));

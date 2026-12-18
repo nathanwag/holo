@@ -35,7 +35,7 @@ function focusKey() {
 // Troca de tela: título da aba e foco no título da tela, como numa página nova.
 function settle(path, key) {
   const h1 = view.querySelector('h1');
-  document.title = h1 ? `${h1.textContent.trim()} · Holo` : 'Holo';
+  document.title = h1 ? `${h1.textContent.trim()} · Hábitos` : 'Hábitos';
   if (path === lastPath) {
     if (key) view.querySelector(key)?.focus();
   } else if (lastPath !== null) clearToast({ onlyError: true }); // o erro era da tela anterior; "Backup importado" fica

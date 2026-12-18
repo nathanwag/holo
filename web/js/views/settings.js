@@ -16,7 +16,7 @@ function b64url(s) {
 }
 
 function pushControls(sub) {
-  if (!canPush) return html`<p class="small muted" style="margin:10px 0 0">Para receber, abra o Holo pelo endereço https do Tailscale e adicione à tela de início.</p>`;
+  if (!canPush) return html`<p class="small muted" style="margin:10px 0 0">Para receber, abra o Hábitos pelo endereço https do Tailscale e adicione à tela de início.</p>`;
   if (!sub) return html`<button type="button" class="btn sm" style="margin-top:10px" data-click="pushOn">Ativar neste aparelho</button>`;
   return html`<p class="small muted" style="margin:10px 0 8px">Ativo neste aparelho.</p>
     <div style="display:flex;gap:8px"><button type="button" class="ghost" data-click="pushTest">Enviar teste</button>
@@ -49,7 +49,7 @@ export async function view(ctx) {
               <input id="importar" class="file" type="file" accept="application/json,.json" data-change="restore"></label>
           </div></div>
         <div class="card small muted" style="padding:12px;line-height:1.6">
-          <div style="font-size:15px;color:var(--text);font-weight:700">Holo</div>
+          <div style="font-size:15px;color:var(--text);font-weight:700">Hábitos</div>
           <div>Projeto pessoal, sem fins comerciais. Cartas e imagens: TCGdex. Pokémon é marca da Nintendo, Creatures, GAME FREAK e The Pokémon Company.</div>
         </div>
       </div></div>${nav('#/ajustes')}`,

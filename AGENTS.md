@@ -1,4 +1,6 @@
-# Holo (habit-idle): instruções para agentes
+# Hábitos (repo `habit-hub`): instruções para agentes
+
+Nome na tela desde 18/12/2026; antes era Holo (habit-idle). Por dentro (binário, CLI, serviço e pastas na Pi, `.local`, backups e módulo Go) o nome antigo continua, e os docs ainda usam "Holo (habit-idle)" para o app.
 
 Lido pelo Claude Code (via `CLAUDE.md`) e pelo Codex.
 
