@@ -7,7 +7,7 @@ Type=simple
 User=@USER@
 Environment=HABIT_IDLE_DB=@HOME@/data/habit-idle/habit-idle.db
 Environment=HOST=127.0.0.1
-Environment=PORT=3002
+Environment=PORT=3003
 ExecStart=@HOME@/apps/habit-idle/habit-idle
 Restart=on-failure
 RestartSec=5

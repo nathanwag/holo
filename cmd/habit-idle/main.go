@@ -43,7 +43,7 @@ func main() {
 		}
 		return
 	}
-	addr := env("HOST", "127.0.0.1") + ":" + env("PORT", "3002")
+	addr := env("HOST", "127.0.0.1") + ":" + env("PORT", "3003")
 	log.Printf("habit-idle em http://%s", addr)
 	srv := server.New(server.Deps{DB: d, Web: web.FS, Images: filepath.Join(filepath.Dir(db.DefaultPath()), "cards")})
 	go func() {

@@ -37,7 +37,7 @@
 - Lembrete (Web Push): `web/sw.js` só recebe o push e abre o app no toque
   (nada de cache). Ajustes inscreve o aparelho (`POST /api/push`); só existe
   em HTTPS, então no iPhone o app precisa estar na tela de início pelo
-  endereço do Tailscale (porta 3002), não pelo `http://habit-idle.local`. O
+  endereço do Tailscale (porta 3003), não pelo `http://habit-idle.local`. O
   `main` chama `Server.Remind` a cada 30 s: manda uma vez por dia no
   `remindAt`, só até 1 h depois dele (servidor fora do ar ou horário trocado
   não dão lembrete atrasado), e tira a inscrição que o serviço de push diz que

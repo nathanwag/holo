@@ -3,8 +3,8 @@
 # Tailscale. Idempotente.
 set -eu
 APP=habit-idle
-PORT=3002
-TS_PORT=3002  # mesma porta do app (regra do homelab)
+PORT=3003
+TS_PORT=3003  # mesma porta do app (regra do homelab)
 SRC="$HOME/apps/$APP/deploy"
 
 mkdir -p "$HOME/data/$APP"

@@ -52,7 +52,7 @@ flowchart LR
     app["Holo instalado<br/>JS puro, sem build"]
   end
   subgraph Servidor["Servidor (ou qualquer máquina)"]
-    bin["habit-idle<br/>Go, porta 3002"]
+    bin["habit-idle<br/>Go, porta 3003"]
     db[("SQLite<br/>hábitos, checks, viradas")]
     cat["catálogo de cartas<br/>internal/cards"]
   end
@@ -81,13 +81,13 @@ migrations do banco são aplicadas na abertura.
 Você precisa do [Go](https://go.dev/dl/) (versão em `go.mod`).
 
 ```bash
-go run ./cmd/habit-idle   # http://127.0.0.1:3002
+go run ./cmd/habit-idle   # http://127.0.0.1:3003
 ```
 
 | Variável | Padrão | O quê |
 |---|---|---|
 | `HOST` | `127.0.0.1` | interface de rede; use `0.0.0.0` para abrir na rede |
-| `PORT` | `3002` | porta HTTP |
+| `PORT` | `3003` | porta HTTP |
 | `HABIT_IDLE_DB` | `./data/habit-idle.db` | arquivo do banco |
 
 Para rodar num servidor Linux arm64, compile sem CGO e copie o

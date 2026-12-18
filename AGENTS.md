@@ -34,7 +34,7 @@ Sistema visual e decisões em `DESIGN.md` (raiz): leia antes de mexer na interfa
 Um binário Go, sem CGO, que roda no servidor (ver a skill
 `homelab`).
 
-- `cmd/habit-idle`: o executável (`HOST`, `PORT` padrão 3002,
+- `cmd/habit-idle`: o executável (`HOST`, `PORT` padrão 3003,
   `HABIT_IDLE_DB` padrão `./data/habit-idle.db`).
 - `internal/db`: SQLite (`modernc.org/sqlite`) com migrations embutidas em
   `migrations/*.sql`, aplicadas em ordem no `Open`. Migration aplicada não se
@@ -50,7 +50,7 @@ Um binário Go, sem CGO, que roda no servidor (ver a skill
 
 ```bash
 go test ./...
-go run ./cmd/habit-idle          # http://127.0.0.1:3002
+go run ./cmd/habit-idle          # http://127.0.0.1:3003
 go run ./cmd/habit-idle catalog  # baixa o catálogo do TCGdex para internal/cards/catalog.json.gz
 HABIT_IDLE_DB=./data/demo.db go run ./cmd/habit-idle demo   # banco novo com 20 dias de dados (a 1ª abertura resolve as viradas)
 ```
@@ -59,9 +59,9 @@ HABIT_IDLE_DB=./data/demo.db go run ./cmd/habit-idle demo   # banco novo com 20 
 
 `sh scripts/deploy.sh`: testa, compila para arm64, envia e roda
 `deploy/install.sh` no servidor, que é idempotente: serviço `habit-idle` (porta
-3002, dados em `~/data/habit-idle`; imagens de carta baixadas em `cards/` ao lado do banco), backup aos domingos 3h20 no
+3003, dados em `~/data/habit-idle`; imagens de carta baixadas em `cards/` ao lado do banco), backup aos domingos 3h20 no
 `homelab-backups` (`habit-idle backup <arquivo>`), Caddy em
-`http://habit-idle.local` e Tailscale Serve na porta 3002 (a mesma do app). Os arquivos de
+`http://habit-idle.local` e Tailscale Serve na porta 3003 (a mesma do app). Os arquivos de
 `deploy/` e os `.sh` ficam com LF (`.gitattributes`): o servidor não aceita CRLF.
 
 ## Modelo
